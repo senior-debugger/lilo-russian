@@ -2990,13 +2990,13 @@
     },
     {
      "level": 2,
-     "text": "Правка",
-     "slug": ""
+     "text": "Edit",
+     "slug": "edit"
     },
     {
      "level": 2,
-     "text": "Контур",
-     "slug": ""
+     "text": "Shape",
+     "slug": "shape"
     },
     {
      "level": 2,
@@ -3014,7 +3014,7 @@
      "slug": "mouse-and-trackpad"
     }
    ],
-   "body": "# Keyboard shortcuts\n\nThis list is built from the app's tool registry and command list. On Windows and Linux, use **Ctrl** where you see **⌘**. **⇧** is Shift. **⌫** is Backspace.\n\nYou do not have to remember these. Press **⌘K** and type what you want. The search box finds every tool and action.\n\n## Tools\n\n| Action | Keys |\n| --- | --- |\n| Выделение tool | S |\n| Панорама tool | Space |\n| Измерение tool | M |\n| Открытый контур tool | 1 |\n| Замкнутый контур tool | 2 |\n| Круг tool | 3 |\n| Прямоугольник tool | 4 |\n| Перо tool | 5 |\n| Атласные блоки tool | 6 |\n| Текст tool | T |\n| Щелчок для стежка tool | K |\n| Ручной стежок tool | 7 |\n\n## Правка\n\n| Action | Keys |\n| --- | --- |\n| Отменить | ⌘Z |\n| Повторить | ⇧⌘Z |\n| Выделить всё | ⌘A |\n| Снять выделение | Esc |\n| Дублировать | ⌘D |\n| Удалить | ⌫ |\n\n## Контур\n\n| Action | Keys |\n| --- | --- |\n| Разместить по пути | P |\n\n## File\n\n| Action | Keys |\n| --- | --- |\n| Новый дизайн | ⌘N |\n| Открыть… | ⌘O |\n| Сохранить | ⌘S |\n| Сохранить как… | ⇧⌘S |\n\n## Help\n\n| Action | Keys |\n| --- | --- |\n| Open the Help panel | ⌘? |\n| Search every tool and action | ⌘K |\n\n## Mouse and trackpad\n\n- **Scroll** or pinch to zoom the canvas.\n- Hold **Space** and drag to pan with any tool.\n- **Shift**-click adds to a selection.\n- Drag from a ruler to pull out a guide line.\n- **Double-click** a shape to reshape its points.\n"
+   "body": "# Keyboard shortcuts\n\nThis list is built from the app's tool registry and command list. On Windows and Linux, use **Ctrl** where you see **⌘**. **⇧** is Shift. **⌫** is Backspace.\n\nYou do not have to remember these. Press **⌘K** and type what you want. The search box finds every tool and action.\n\n## Tools\n\n| Action | Keys |\n| --- | --- |\n| Выделение tool | S |\n| Панорама tool | Space |\n| Измерение tool | M |\n| Открытый контур tool | 1 |\n| Замкнутый контур tool | 2 |\n| Круг tool | 3 |\n| Прямоугольник tool | 4 |\n| Перо tool | 5 |\n| Атласные блоки tool | 6 |\n| Текст tool | T |\n| Щелчок для стежка tool | K |\n| Ручной стежок tool | 7 |\n\n## Edit\n\n| Action | Keys |\n| --- | --- |\n| Отменить | ⌘Z |\n| Повторить | ⇧⌘Z |\n| Выделить всё | ⌘A |\n| Снять выделение | Esc |\n| Дублировать | ⌘D |\n| Удалить | ⌫ |\n\n## Shape\n\n| Action | Keys |\n| --- | --- |\n| Разместить по пути | P |\n\n## File\n\n| Action | Keys |\n| --- | --- |\n| Новый дизайн | ⌘N |\n| Открыть… | ⌘O |\n| Сохранить | ⌘S |\n| Сохранить как… | ⇧⌘S |\n\n## Help\n\n| Action | Keys |\n| --- | --- |\n| Open the Help panel | ⌘? |\n| Search every tool and action | ⌘K |\n\n## Mouse and trackpad\n\n- **Scroll** or pinch to zoom the canvas.\n- Hold **Space** and drag to pan with any tool.\n- **Shift**-click adds to a selection.\n- Drag from a ruler to pull out a guide line.\n- **Double-click** a shape to reshape its points.\n"
   },
   {
    "id": "formats-reference",

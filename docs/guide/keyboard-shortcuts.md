@@ -32,7 +32,7 @@ You do not have to remember these. Press **⌘K** and type what you want. The se
 | Щелчок для стежка tool | K |
 | Ручной стежок tool | 7 |
 
-## Правка
+## Edit
 
 | Action | Keys |
 | --- | --- |
@@ -43,7 +43,7 @@ You do not have to remember these. Press **⌘K** and type what you want. The se
 | Дублировать | ⌘D |
 | Удалить | ⌫ |
 
-## Контур
+## Shape
 
 | Action | Keys |
 | --- | --- |
