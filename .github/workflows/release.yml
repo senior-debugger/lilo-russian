@@ -1,9 +1,10 @@
 name: Build Windows
 
-# Один job: NSIS-сборка и артефакт `windows/` (папка с *-setup.exe). Без GitHub Release и без тестов.
+# main / вручную: сборка + артефакт windows. Тег v*: то же + установщик прикрепляется к GitHub Release.
 on:
   workflow_dispatch:
   push:
+    tags: ["v*"]
     branches: [main]
     paths:
       - "app/**"
@@ -27,6 +28,10 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v4
+
+      - name: Version matches tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: node scripts/check-versions.mjs "$GITHUB_REF_NAME"
 
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
@@ -68,3 +73,43 @@ jobs:
           path: windows/
           if-no-files-found: error
           retention-days: 30
+
+  publish-release:
+    name: Attach to GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+          path: installer
+
+      - name: Upload installer to Release
+        run: |
+          set -euo pipefail
+          TAG="$GITHUB_REF_NAME"
+          VERSION="${TAG#v}"
+          EXE="$(find installer -name '*-setup.exe' -print -quit)"
+          [ -n "$EXE" ] || { echo "::error::no *-setup.exe in artifact"; exit 1; }
+          BASENAME="$(basename "$EXE")"
+          cp "$EXE" Lilo-windows-setup.exe
+
+          NOTES="Установщик Windows для Lilo ${VERSION}."
+          if node scripts/changelog-section.mjs "$TAG" > notes.md 2>/dev/null && ! grep -q TODO notes.md; then
+            NOTES="$(cat notes.md)"
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" Lilo-windows-setup.exe "$BASENAME" --clobber
+          else
+            gh release create "$TAG" --title "Lilo ${VERSION}" --notes "$NOTES" \
+              Lilo-windows-setup.exe "$BASENAME"
+          fi
+          gh release view "$TAG" --json url,assets --jq '"Release: \(.url)\n" + (.assets | map("  " + .name) | join("\n"))'

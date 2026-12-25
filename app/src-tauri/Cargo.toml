@@ -1,6 +1,6 @@
 [package]
 name = "lilo"
-version = "1.4.3"
+version = "1.4.4"
 description = "Lilo — free, open-source embroidery digitizer with Wi-Fi send to embroidery machines"
 authors = ["Kadwood"]
 edition = "2021"

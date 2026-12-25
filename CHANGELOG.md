@@ -8,11 +8,16 @@ dated section for the release (see [docs/RELEASING.md](docs/RELEASING.md)).
 
 ## [Unreleased]
 
+## [1.4.4] - 2026-12-25
+
+- По тегу `v*` установщик Windows автоматически прикрепляется к GitHub Release (без draft).
+- Файлы: `Lilo-windows-setup.exe` и версионный `*-setup.exe`.
+
 ## [1.4.3] - 2026-12-25
 
 - Удалён workflow **CI** (тесты, guide:check, typecheck на GitHub).
-- Остался только **Build Windows** → артефакт `windows/` с установщиком NSIS.
-- Убраны Site deploy, GitHub Release и автообновление.
+- Остался только **Build Windows** → артефакт `windows/`; по тегу `v*` установщик попадает в **GitHub Release**.
+- Убраны CI, Site deploy и автообновление.
 
 ## [1.4.2] - 2026-12-25
 
