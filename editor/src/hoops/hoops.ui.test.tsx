@@ -102,7 +102,7 @@ describe("hoop picker", () => {
     );
     await loaded();
     act(() => setHoopView({ pickerOpen: true }));
-    const d = screen.getByRole("dialog", { name: "Choose a hoop" });
+    const d = screen.getByRole("dialog", { name: "Выбор пялец" });
     fireEvent.click(within(d).getByRole("button", { name: "Janome" }));
     fireEvent.click(within(d).getByRole("button", { name: "Memory Craft 550E" }));
     expect(within(d).getByRole("button", { name: /RE36b/ })).toBeTruthy();
@@ -115,10 +115,10 @@ describe("hoop picker", () => {
     renderEditor(<HoopDialogs />, { design: testDesign() });
     await loaded();
     act(() => setHoopView({ pickerOpen: true }));
-    const d = screen.getByRole("dialog", { name: "Choose a hoop" });
+    const d = screen.getByRole("dialog", { name: "Выбор пялец" });
     fireEvent.click(within(d).getByRole("button", { name: "Bernina" }));
-    expect(within(d).getAllByText("UNVERIFIED").length).toBeGreaterThan(3);
-    fireEvent.click(within(d).getByLabelText(/Turn the hoop a quarter/));
+    expect(within(d).getAllByText("НЕ ПРОВЕРЕНО").length).toBeGreaterThan(3);
+    fireEvent.click(within(d).getByLabelText(/Повернуть пяльцы/));
     fireEvent.click(within(d).getByRole("button", { name: /Mega \(400 x 150\)/ }));
     expect(lastEditor!.state.design!.hoop).toMatchObject({ widthMm: 150, heightMm: 400 });
   });
@@ -128,12 +128,12 @@ describe("hoop picker", () => {
     renderEditor(<HoopDialogs />, { design: testDesign() });
     await loaded();
     act(() => setHoopView({ pickerOpen: true }));
-    const d = screen.getByRole("dialog", { name: "Choose a hoop" });
-    fireEvent.click(within(d).getByRole("button", { name: /My custom hoops/ }));
+    const d = screen.getByRole("dialog", { name: "Выбор пялец" });
+    fireEvent.click(within(d).getByRole("button", { name: /Мои пяльцы/ }));
     expect(within(d).getByRole("button", { name: /^Mine/ })).toBeTruthy();
-    fireEvent.click(within(d).getByRole("button", { name: "Edit Mine" }));
+    fireEvent.click(within(d).getByRole("button", { name: "Изменить Mine" }));
     expect(hoopViewStore.getState().customEditor).toEqual({ id: "custom-mine" });
-    fireEvent.click(within(d).getByRole("button", { name: "Delete Mine" }));
+    fireEvent.click(within(d).getByRole("button", { name: "Удалить Mine" }));
     await waitFor(() => expect(hoopStore.getState().custom).toEqual([]));
   });
 
@@ -141,8 +141,8 @@ describe("hoop picker", () => {
     renderEditor(<HoopDialogs />, { design: testDesign() }); // 30 x 33 mm: the 130 x 180 NV2700 hoop is the smallest of the pair
     await loaded();
     act(() => setHoopView({ pickerOpen: true }));
-    const d = screen.getByRole("dialog", { name: "Choose a hoop" });
-    fireEvent.click(within(d).getByRole("button", { name: /Smallest that fits: NV2700 130 x 180/ }));
+    const d = screen.getByRole("dialog", { name: "Выбор пялец" });
+    fireEvent.click(within(d).getByRole("button", { name: /Наименьшие подходящие:.*NV2700 130 x 180/ }));
     expect(lastEditor!.state.design!.hoop.widthMm).toBe(130);
   });
 });
@@ -154,8 +154,8 @@ describe("hoop assist", () => {
     renderEditor(<HoopAssist />, { design: d });
     await loaded();
     const note = await screen.findByTestId("hoop-suggestion");
-    expect(note.textContent).toMatch(/doesn't fit Custom 20 x 20/);
-    fireEvent.click(within(note).getByRole("button", { name: "Use it" }));
+    expect(note.textContent).toMatch(/не помещается в Custom 20 x 20/);
+    fireEvent.click(within(note).getByRole("button", { name: "Выбрать" }));
     expect(lastEditor!.state.design!.hoop.widthMm).toBeGreaterThanOrEqual(30);
     expect(screen.queryByTestId("hoop-suggestion")).toBeNull();
   });
@@ -165,7 +165,7 @@ describe("hoop assist", () => {
     d.hoop = { name: "Custom 20 x 20", widthMm: 20, heightMm: 20 };
     renderEditor(<HoopAssist />, { design: d });
     await loaded();
-    fireEvent.click(within(await screen.findByTestId("hoop-suggestion")).getByRole("button", { name: "Not now" }));
+    fireEvent.click(within(await screen.findByTestId("hoop-suggestion")).getByRole("button", { name: "Не сейчас" }));
     expect(screen.queryByTestId("hoop-suggestion")).toBeNull();
   });
 
@@ -173,8 +173,8 @@ describe("hoop assist", () => {
     renderEditor(<HoopAssist />, { design: bigDesign() });
     await loaded();
     const warn = await screen.findByTestId("hoop-rehoop");
-    expect(warn.textContent).toMatch(/Needs re-hooping/);
-    expect(warn.textContent).toMatch(/\d+ mm too (wide|tall)/);
+    expect(warn.textContent).toMatch(/Нужна перенаскивка/);
+    expect(warn.textContent).toMatch(/на \d+ mm (шире|выше)/);
   });
 
   it("is silent when the design fits", async () => {
@@ -223,7 +223,7 @@ describe("rulers and guides", () => {
     setHoopView({ placementId: "cap-front" });
     const { container } = stage(<GuidesLayer view={view} width={800} height={600} units="mm" />);
     expect(container.querySelector(".placement-max")).not.toBeNull();
-    expect(container.textContent).toMatch(/Cap front \(approximate\)/);
+    expect(container.textContent).toMatch(/Перед кепки \(approximate\)/);
     expect(container.textContent).toMatch(/recommended max 110 × 50 mm/);
   });
 });
@@ -243,9 +243,9 @@ describe("actual size and calibration", () => {
   it("the dialog saves the matched card size and remembers it was asked", async () => {
     const onClose = vi.fn();
     render(<CalibrationDialog onClose={onClose} />);
-    const slider = screen.getByLabelText("Card size");
+    const slider = screen.getByLabelText("Размер карты");
     fireEvent.change(slider, { target: { value: "4.5" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Сохранить" }));
     expect(hoopViewStore.getState().calibratedPxPerMm).toBeCloseTo(4.5, 6);
     expect(hoopViewStore.getState().calibrationAsked).toBe(true);
     expect(onClose).toHaveBeenCalled();
@@ -253,7 +253,7 @@ describe("actual size and calibration", () => {
 
   it("cancel still counts as asked, so the prompt does not nag", () => {
     render(<CalibrationDialog onClose={() => {}} />);
-    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    fireEvent.click(screen.getByRole("button", { name: "Отмена" }));
     expect(hoopViewStore.getState().calibrationAsked).toBe(true);
     expect(hoopViewStore.getState().calibratedPxPerMm).toBeNull();
   });
@@ -281,14 +281,14 @@ describe("appearance", () => {
   it("the Reduce transparency toggle persists and the OS setting forces it on", () => {
     render(<AppearanceMenu />);
     fireEvent.click(screen.getByRole("button", { name: "Appearance" }));
-    const box = screen.getByRole("checkbox", { name: /Reduce transparency/ }) as HTMLInputElement;
+    const box = screen.getByRole("checkbox", { name: /Меньше прозрачности/ }) as HTMLInputElement;
     expect(box.checked).toBe(false);
     fireEvent.click(box);
     expect(appearanceStore.getState().reduceTransparency).toBe(true);
     expect(JSON.parse(window.localStorage.getItem("lilo.appearance")!).reduceTransparency).toBe(true);
     setReduceTransparency(false);
     act(() => appearanceStore.setState({ systemReduceTransparency: true }));
-    const forced = screen.getByRole("checkbox", { name: /Reduce transparency/ }) as HTMLInputElement;
+    const forced = screen.getByRole("checkbox", { name: /Меньше прозрачности/ }) as HTMLInputElement;
     expect(forced.checked).toBe(true);
     expect(forced.disabled).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "Dark" }));
@@ -323,9 +323,9 @@ describe("Home", () => {
 
   it("offers the six ways to start as cards, and the Kadwood lockup opens kadwood.com", async () => {
     renderEditor(<HomeView />, { app: app() });
-    const grid = screen.getByRole("list", { name: "Ways to start" });
-    for (const name of ["New design", "Digitize a picture…", "Type a monogram", "Pixel art", "Open…", "Converter"]) expect(within(grid).getByRole("button", { name })).toBeTruthy();
-    expect(screen.getByText("Welcome to Lilo")).toBeTruthy();
+    const grid = screen.getByRole("list", { name: "Способы начать" });
+    for (const name of ["Новый дизайн", "Оцифровать изображение…", "Набрать монограмму", "Пиксель-арт", "Открыть…", "Конвертер"]) expect(within(grid).getByRole("button", { name })).toBeTruthy();
+    expect(screen.getByText("Добро пожаловать в Lilo")).toBeTruthy();
     fireEvent.click(screen.getByTitle("kadwood.com"));
     await waitFor(() => expect(mock.openedUrls).toEqual(["https://kadwood.com"]));
     expect(screen.getByRole("img", { name: "Kadwood" })).toBeTruthy();
@@ -334,11 +334,11 @@ describe("Home", () => {
   it("Pixel art and Converter go to their screens; Type a monogram starts a design with the Text tool", async () => {
     const a = app();
     renderEditor(<HomeView />, { app: a });
-    fireEvent.click(screen.getByRole("button", { name: "Pixel art" }));
+    fireEvent.click(screen.getByRole("button", { name: "Пиксель-арт" }));
     expect(a.go).toHaveBeenCalledWith("pixel");
-    fireEvent.click(screen.getByRole("button", { name: "Converter" }));
+    fireEvent.click(screen.getByRole("button", { name: "Конвертер" }));
     expect(a.go).toHaveBeenCalledWith("converter");
-    fireEvent.click(screen.getByRole("button", { name: "Type a monogram" }));
+    fireEvent.click(screen.getByRole("button", { name: "Набрать монограмму" }));
     await waitFor(() => expect(lastEditor!.state.tool).toBe("text"), T);
     expect(a.go).toHaveBeenCalledWith("editor");
   });

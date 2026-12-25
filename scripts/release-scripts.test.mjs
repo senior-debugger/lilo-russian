@@ -65,3 +65,9 @@ test("latest.json refuses a missing bundle or signature", () => {
   assert.throws(() => buildManifest({ ...base, files: files.filter((f) => f !== "Lilo.app.tar.gz.sig") }), /\.sig is missing/);
   assert.throws(() => buildManifest({ ...base, readSig: () => "  \n" }), /empty/);
 });
+
+test("latest.json can target a single platform", () => {
+  const winOnly = files.filter((f) => f.includes("setup.exe"));
+  const m = buildManifest({ ...base, files: winOnly, include: ["windows"] });
+  assert.deepEqual(Object.keys(m.platforms), ["windows-x86_64"]);
+});

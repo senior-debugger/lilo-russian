@@ -19,16 +19,17 @@ import { fileURLToPath } from "node:url";
  * architectures point at it.
  */
 export const PLATFORMS = [
-  { keys: ["darwin-aarch64", "darwin-x86_64"], match: (n) => n.endsWith(".app.tar.gz"), label: "macOS universal (.app.tar.gz)" },
-  { keys: ["windows-x86_64"], match: (n) => n.endsWith("-setup.exe"), label: "Windows NSIS (-setup.exe)" },
-  { keys: ["linux-x86_64"], match: (n) => n.endsWith(".AppImage"), label: "Linux AppImage" },
+  { id: "mac", keys: ["darwin-aarch64", "darwin-x86_64"], match: (n) => n.endsWith(".app.tar.gz"), label: "macOS universal (.app.tar.gz)" },
+  { id: "windows", keys: ["windows-x86_64"], match: (n) => n.endsWith("-setup.exe"), label: "Windows NSIS (-setup.exe)" },
+  { id: "linux", keys: ["linux-x86_64"], match: (n) => n.endsWith(".AppImage"), label: "Linux AppImage" },
 ];
 
 /** Pure: build the manifest from file names and a way to read a signature. */
-export function buildManifest({ files, readSig, version, repo, tag, notes, pubDate }) {
+export function buildManifest({ files, readSig, version, repo, tag, notes, pubDate, include }) {
+  const want = include ?? PLATFORMS.map((p) => p.id);
   const platforms = {};
   const problems = [];
-  for (const p of PLATFORMS) {
+  for (const p of PLATFORMS.filter((x) => want.includes(x.id))) {
     const bundles = files.filter(p.match);
     if (bundles.length !== 1) {
       problems.push(`${p.label}: expected exactly one bundle, found ${bundles.length}`);
@@ -61,8 +62,10 @@ function main() {
   const version = arg("version")?.replace(/^v/, "");
   const repo = arg("repo");
   const notesFile = arg("notes-file");
+  const platformsArg = arg("platforms");
+  const include = platformsArg ? platformsArg.split(",").map((s) => s.trim()).filter(Boolean) : undefined;
   if (!dir || !version || !repo) {
-    console.error("Usage: make-latest-json.mjs --dir <assets> --version <x.y.z> --repo <owner/name> [--notes-file <file>]");
+    console.error("Usage: make-latest-json.mjs --dir <assets> --version <x.y.z> --repo <owner/name> [--notes-file <file>] [--platforms mac,windows,linux]");
     process.exit(1);
   }
   try {
@@ -74,6 +77,7 @@ function main() {
       tag: arg("tag") ?? `v${version}`,
       notes: notesFile ? readFileSync(notesFile, "utf8").trim() : "",
       pubDate: new Date().toISOString(),
+      include,
     });
     process.stdout.write(JSON.stringify(manifest, null, 2) + "\n");
   } catch (e) {

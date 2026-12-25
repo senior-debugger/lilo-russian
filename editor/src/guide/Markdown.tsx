@@ -36,7 +36,7 @@ const parseHeading = (raw: string): { text: string; slug: string } => {
 export const headingSlug = (text: string): string => parseHeading(text).slug;
 
 type Block =
-  | { kind: "heading"; level: number; text: string }
+  | { kind: "heading"; level: number; text: string; slug: string }
   | { kind: "para"; text: string }
   | { kind: "list"; ordered: boolean; items: string[] }
   | { kind: "table"; head: string[]; rows: string[][] }
@@ -71,8 +71,8 @@ export function parseBlocks(source: string): Block[] {
     }
     const h = /^(#{1,4})\s+(.+?)\s*$/.exec(line);
     if (h) {
-      const { text } = parseHeading(h[2]);
-      out.push({ kind: "heading", level: h[1].length, text });
+      const parsed = parseHeading(h[2]);
+      out.push({ kind: "heading", level: h[1].length, text: parsed.text, slug: parsed.slug });
       i++;
       continue;
     }
@@ -179,7 +179,7 @@ export function Markdown(props: MarkdownProps) {
           case "heading": {
             const Tag = `h${Math.min(4, b.level + 1)}` as "h2" | "h3" | "h4" | "h5"; // the page title (#) is the panel's h2 area; shift everything down one
             return (
-              <Tag key={i} id={`h-${headingSlug(b.text)}`} data-slug={headingSlug(b.text)}>
+              <Tag key={i} id={`h-${b.slug}`} data-slug={b.slug}>
                 {inline(b.text)}
               </Tag>
             );

@@ -6,7 +6,7 @@ import { Hint, HintScope, hintIdFor, sectionHintId, useHintScope } from "../guid
 
 export function HelpTip({ text }: { text: string }) {
   return (
-    <span className="help-tip" title={text} role="img" aria-label={`Справка: ${text}`} tabIndex={0}>
+    <span className="help-tip hint-button" title={text} role="img" aria-label={`Справка: ${text}`} tabIndex={0}>
       ?
     </span>
   );

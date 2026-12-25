@@ -42,33 +42,33 @@ function diskServices(calls: LayoutRequest[] = []): LetteringServices {
 describe("heightWarning", () => {
   const geneva = index.find((f) => f.id === "geneva_simple")!;
   it("warns below a built-in font's designed range and above it", () => {
-    expect(heightWarning({ kind: "builtin", entry: geneva }, geneva.minHeightMm - 3)).toMatch(/sew poorly/);
-    expect(heightWarning({ kind: "builtin", entry: geneva }, geneva.maxHeightMm + 5)).toMatch(/sparse/);
+    expect(heightWarning({ kind: "builtin", entry: geneva }, geneva.minHeightMm - 3)).toMatch(/шить будет плохо/);
+    expect(heightWarning({ kind: "builtin", entry: geneva }, geneva.maxHeightMm + 5)).toMatch(/слишком редко/);
     expect(heightWarning({ kind: "builtin", entry: geneva }, 12)).toBeNull();
   });
   it("suggests a built-in font for custom fonts under 6 mm", () => {
-    expect(heightWarning({ kind: "custom", name: "X" }, 5)).toMatch(/6 mm.*built-in font/);
+    expect(heightWarning({ kind: "custom", name: "X" }, 5)).toMatch(/6 мм.*встроенный/);
     expect(heightWarning({ kind: "custom", name: "X" }, 6)).toBeNull();
   });
   it("a custom font's threshold follows the thread weight: 6 mm at 40 wt, 4 mm at 60 wt", () => {
     expect(heightWarning({ kind: "custom", name: "X" }, 5, 60)).toBeNull();
-    expect(heightWarning({ kind: "custom", name: "X" }, 3, 60)).toMatch(/4 mm/);
+    expect(heightWarning({ kind: "custom", name: "X" }, 3, 60)).toMatch(/4 мм/);
   });
 });
 
 describe("small letters warning (Sewing setup thread weight)", () => {
-  const setHeight = (v: string) => fireEvent.change(screen.getByLabelText("Letter height in millimetres"), { target: { value: v } });
+  const setHeight = (v: string) => fireEvent.change(screen.getByLabelText("Высота букв в миллиметрах"), { target: { value: v } });
   it("shows below 6 mm on 40 wt, and moves to 4 mm when the setup is 60 wt", async () => {
     renderEditor(<TextPanel services={diskServices()} />, { design: { ...testDesign(), sewing: { fabric: "suiting", threadWeight: 40, quality: "standard" } } });
     await waitFor(() => expect(lastEditor?.state.design).not.toBeNull(), T);
     await waitFor(() => expect(screen.getAllByRole("img").length).toBeGreaterThan(50), T);
     expect(screen.queryByTestId("small-letters-warning")).toBeNull();
     setHeight("5");
-    expect(screen.getByTestId("small-letters-warning").textContent).toMatch(/under 6 mm/);
+    expect(screen.getByTestId("small-letters-warning").textContent).toMatch(/ниже 6 мм/);
     act(() => void lastEditor!.actions.setSewing({ threadWeight: 60 }));
     await waitFor(() => expect(screen.queryByTestId("small-letters-warning")).toBeNull());
     setHeight("3.5");
-    expect(screen.getByTestId("small-letters-warning").textContent).toMatch(/under 4 mm/);
+    expect(screen.getByTestId("small-letters-warning").textContent).toMatch(/ниже 4 мм/);
   }, 30_000);
 });
 
@@ -194,9 +194,9 @@ describe("Text tool and panel", () => {
     await waitFor(() => expect(lastEditor?.state.design).not.toBeNull(), T);
     press("t");
     expect(lastEditor!.state.tool).toBe("text");
-    expect(screen.getByLabelText("Text", { selector: "aside" })).toBeTruthy();
-    expect(screen.getByLabelText("Text to stitch")).toBeTruthy();
-    expect(screen.getByText(/Upload font/)).toBeTruthy();
+    expect(screen.getByLabelText("Текст", { selector: "aside" })).toBeTruthy();
+    expect(screen.getByLabelText("Текст для вышивки")).toBeTruthy();
+    expect(screen.getByText(/Загрузить шрифт/)).toBeTruthy();
   });
 
   it("clicking the canvas sets the anchor; Add text puts the word there and selects it; undo removes it", async () => {
@@ -206,10 +206,10 @@ describe("Text tool and panel", () => {
     await waitFor(() => expect(screen.getAllByRole("img").length).toBeGreaterThan(50), T);
     act(() => lastEditor!.actions.setTool("text"));
     act(() => lastEditor!.actions.setTextAnchor([60, 30]));
-    fireEvent.change(screen.getByLabelText("Text to stitch"), { target: { value: "AB" } });
+    fireEvent.change(screen.getByLabelText("Текст для вышивки"), { target: { value: "AB" } });
     fireEvent.click(screen.getByRole("button", { name: "15" }));
     const before = lastEditor!.state.design!.objects.length;
-    fireEvent.click(screen.getByRole("button", { name: "Add text" }));
+    fireEvent.click(screen.getByRole("button", { name: "Добавить текст" }));
     await waitFor(() => expect(lastEditor!.state.design!.objects.length).toBeGreaterThan(before), T);
     expect(calls[0]).toMatchObject({ text: "AB", heightMm: 15, align: "center" });
     const d = lastEditor!.state.design!;
@@ -238,10 +238,10 @@ describe("Text tool and panel", () => {
     act(() => lastEditor!.actions.setSelection([firstLetter.id]));
     const word = lastEditor!.state.design!.objects.filter((o) => o.sourceText).map((o) => o.id);
     expect(lastEditor!.state.selectedIds).toEqual(word);
-    expect(screen.getByRole("heading", { name: "Edit text" })).toBeTruthy();
-    expect((screen.getByLabelText("Text to stitch") as HTMLTextAreaElement).value).toBe("Hi");
-    expect(screen.getByRole("button", { name: "Update text" })).toBeTruthy();
-    expect(screen.getByLabelText("Width (mm)")).toBeTruthy(); // dimensions are right there too
+    expect(screen.getByRole("heading", { name: "Редактировать текст" })).toBeTruthy();
+    expect((screen.getByLabelText("Текст для вышивки") as HTMLTextAreaElement).value).toBe("Hi");
+    expect(screen.getByRole("button", { name: "Обновить текст" })).toBeTruthy();
+    expect(screen.getByLabelText("Ширина (mm)")).toBeTruthy(); // dimensions are right there too
   });
 
   it("text objects move, resize and rotate as one word and duplicate / delete cleanly", async () => {
@@ -273,6 +273,6 @@ describe("Text tool and panel", () => {
     renderEditor(<TextPanel services={diskServices()} />);
     await waitFor(() => expect(screen.getAllByRole("img").length).toBeGreaterThan(10), T);
     fireEvent.click(screen.getByRole("button", { name: "6" }));
-    expect(await screen.findByText(/sew poorly/)).toBeTruthy();
+    expect(await screen.findByText(/шить будет плохо/)).toBeTruthy();
   });
 });
