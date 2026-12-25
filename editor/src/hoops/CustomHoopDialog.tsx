@@ -6,9 +6,9 @@ import { useEditor } from "../state/store";
 import { hoopStore, rememberHoop, saveCustomHoop } from "../state/hoopStore";
 
 const SHAPES: { id: CustomHoopInput["shape"]; label: string }[] = [
-  { id: "rect", label: "Rectangle" },
-  { id: "round", label: "Round" },
-  { id: "oval", label: "Oval" },
+  { id: "rect", label: "Прямоугольник" },
+  { id: "round", label: "Круг" },
+  { id: "oval", label: "Овал" },
 ];
 
 const num = (s: string): number => (s.trim() === "" ? NaN : Number(s));
@@ -21,7 +21,7 @@ function Preview({ w, h, shape, radius }: { w: number; h: number; shape: CustomH
   const pw = ok ? w * k : 0;
   const ph = ok ? h * k : 0;
   return (
-    <svg className="hoop-preview" viewBox={`0 0 ${box + 16} ${box + 16}`} role="img" aria-label="Preview of the hoop">
+    <svg className="hoop-preview" viewBox={`0 0 ${box + 16} ${box + 16}`} role="img" aria-label="Превью пялец">
       {ok &&
         (shape === "rect" || shape === "cap" ? (
           <rect x={8 + (box - pw) / 2} y={8 + (box - ph) / 2} width={pw} height={ph} rx={Math.min(radius * k, pw / 2, ph / 2)} />
@@ -66,7 +66,7 @@ export function CustomHoopDialog({ editingId, onClose }: { editingId: string | n
       }
       onClose();
     } catch (err) {
-      setError(err instanceof HoopError ? err.message : `Could not save: ${err instanceof Error ? err.message : String(err)}`);
+      setError(err instanceof HoopError ? err.message : `Не удалось сохранить: ${err instanceof Error ? err.message : String(err)}`);
     }
   };
 
@@ -76,7 +76,7 @@ export function CustomHoopDialog({ editingId, onClose }: { editingId: string | n
         className="dialog custom-hoop"
         role="dialog"
         aria-modal="true"
-        aria-label={editingId ? "Edit hoop" : "Add a hoop"}
+        aria-label={editingId ? "Редактировать пяльцы" : "Добавить пяльцы"}
         tabIndex={-1}
         ref={ref}
         onSubmit={(e) => void submit(e)}
@@ -87,16 +87,16 @@ export function CustomHoopDialog({ editingId, onClose }: { editingId: string | n
           }
         }}
       >
-        <h2>{editingId ? "Edit hoop" : "Add a hoop"}</h2>
-        <p className="muted small">Use the sewing area printed on the hoop or in your machine's manual: the part the needle can reach.</p>
+        <h2>{editingId ? "Редактировать пяльцы" : "Добавить пяльцы"}</h2>
+        <p className="muted small">Укажите зону вышивки с пялец или из инструкции к машине — область, куда доходит игла.</p>
         <div className="custom-hoop-body">
           <div className="custom-hoop-fields">
             <label className="field">
-              Name
-              <input value={name} onChange={(e) => setName(e.target.value)} autoFocus placeholder="e.g. Jacket back hoop" maxLength={60} />
+              Название
+              <input value={name} onChange={(e) => setName(e.target.value)} autoFocus placeholder="напр. Пяльцы для спины" maxLength={60} />
             </label>
-            <div className="field" role="group" aria-label="Shape">
-              Shape
+            <div className="field" role="group" aria-label="Форма">
+              Форма
               <div className="segmented">
                 {SHAPES.map((s) => (
                   <button type="button" key={s.id} className={shape === s.id ? "active" : ""} aria-pressed={shape === s.id} onClick={() => setShape(s.id)}>
@@ -107,18 +107,18 @@ export function CustomHoopDialog({ editingId, onClose }: { editingId: string | n
             </div>
             <div className="custom-hoop-size">
               <label className="field">
-                {shape === "round" ? "Diameter (mm)" : "Width (mm)"}
+                {shape === "round" ? "Диаметр (мм)" : "Ширина (мм)"}
                 <input type="number" inputMode="decimal" min={10} max={1000} step={1} value={w} onChange={(e) => setW(e.target.value)} />
               </label>
               {shape !== "round" && (
                 <label className="field">
-                  Height (mm)
+                  Высота (мм)
                   <input type="number" inputMode="decimal" min={10} max={1000} step={1} value={h} onChange={(e) => setH(e.target.value)} />
                 </label>
               )}
               {shape === "rect" && (
                 <label className="field">
-                  Corner radius (mm)
+                  Радиус углов (мм)
                   <input type="number" inputMode="decimal" min={0} step={1} value={radius} onChange={(e) => setRadius(e.target.value)} />
                 </label>
               )}
@@ -127,7 +127,7 @@ export function CustomHoopDialog({ editingId, onClose }: { editingId: string | n
           <Preview w={input.widthMm} h={input.heightMm} shape={shape} radius={num(radius) || 0} />
         </div>
         <label className="check">
-          <input type="checkbox" checked={useIt} onChange={(e) => setUseIt(e.target.checked)} /> Use this hoop for the design
+          <input type="checkbox" checked={useIt} onChange={(e) => setUseIt(e.target.checked)} /> Использовать для дизайна
         </label>
         {error && (
           <p className="error" role="alert">
@@ -137,10 +137,10 @@ export function CustomHoopDialog({ editingId, onClose }: { editingId: string | n
         <div className="dialog-actions">
           <span className="spacer" />
           <button type="button" onClick={onClose}>
-            Cancel
+            Отмена
           </button>
           <button type="submit" className="primary">
-            {editingId ? "Save" : "Add hoop"}
+            {editingId ? "Сохранить" : "Добавить"}
           </button>
         </div>
       </form>

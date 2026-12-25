@@ -1,7 +1,7 @@
 ---
 id: "opening-files"
-title: "Opening files"
-summary: "Which files Lilo can open, how to open them and what happens to an embroidery file (PES, DST and more) you open."
+title: "Открытие файлов"
+summary: "Какие файлы открывает Lilo, как их открыть и что происходит с файлом вышивки (PES, DST и др.), который вы открываете."
 section: "tools"
 order: 3
 keywords: ["open", "import", "drop", "png", "jpg", "webp", "svg", "pes", "dst", "jef", "vp3", "exp", "xxx", "u01", "pec", "hus", "vip", "tbf", "lilo", "file", "drag", "existing design", "double-click", "open with", "stitch file", "add as layer"]
@@ -9,54 +9,54 @@ appContext: ["view.home", "panel.digitize"]
 status: "ready"
 ---
 
-# Opening files
+# Открытие файлов
 
-Lilo opens three kinds of files.
+Lilo открывает три вида файлов.
 
-## Pictures: PNG, JPG, WEBP, SVG
+## Картинки: PNG, JPG, WEBP, SVG
 
-Open a picture to digitize it. Use **Digitize a picture…** on Home, **Open image…** in the left panel, or drop the file on the canvas. Read [Turn a picture into stitches](auto-digitize.md).
+Откройте картинку, чтобы оцифровать её. Используйте **Оцифровать картинку…** на главном экране, **Открыть изображение…** на левой панели или перетащите файл на холст. Читайте [Превратить картинку в стежки](auto-digitize.md).
 
-SVG files are drawings. They trace more cleanly than photos.
+Файлы SVG — это векторные рисунки. Их обводить проще, чем фотографии.
 
-## Lilo projects: .lilo
+## Проекты Lilo: .lilo
 
-A **.lilo** file is a full project: shapes, settings, reference images and version history. Open with **Open…** on Home or **⌘O**. Double-clicking a .lilo file opens it in Lilo. Read [Projects and autosave](projects-and-autosave.md).
+Файл **.lilo** — это полный проект: фигуры, настройки, исходные изображения и история версий. Откройте через **Открыть…** на главном экране или **⌘O**. Двойной щелчок по файлу .lilo открывает его в Lilo. Читайте [Проекты и автосохранение](projects-and-autosave.md).
 
-## Embroidery files (PES, DST and friends)
+## Файлы вышивки (PES, DST и др.)
 
-Lilo opens PES, DST, JEF, VP3, EXP, XXX, U01, PEC, HUS, VIP and TBF straight in the editor. You do not need the converter first.
+Lilo открывает PES, DST, JEF, VP3, EXP, XXX, U01, PEC, HUS, VIP и TBF сразу в редакторе. Конвертер для этого не нужен.
 
-**Ways to open one:**
+**Как открыть:**
 
-- **Open…** on Home, or **File, then Open…**, or **⌘O**. Pick the file.
-- Drop the file on Home. It opens, like Open….
-- Double-click it in Finder, or right-click and choose **Open With, then Lilo**.
-- Drop it on the editor canvas when a design is already open. Read the next part.
+- **Открыть…** на главном экране, **Файл → Открыть…** или **⌘O**. Выберите файл.
+- Перетащите файл на главный экран — откроется так же, как через Открыть….
+- Двойной щелчок в Finder или правый щелчок → **Открыть с помощью → Lilo**.
+- Перетащите на холст редактора, когда дизайн уже открыт. См. следующий раздел.
 
-**What you get:**
+**Что вы получите:**
 
-- A **new project** named after the file. A file called `rooster.pes` becomes a project called "rooster".
-- One **stitch layer** with the same name. Read [Layers](layers.md).
-- The thread colours from the file. PES and PEC colours get Brother thread names.
-- The **smallest hoop** that fits it, from your machine's hoops.
+- **Новый проект** с именем файла. Файл `rooster.pes` станет проектом «rooster».
+- Один **слой стежков** с тем же именем. Читайте [Слои](layers.md).
+- Цвета нитей из файла. Для PES и PEC подставляются названия нитей Brother.
+- **Наименьшие пяльцы**, в которые дизайн помещается, из набора вашей машины.
 
-**Dropping a file on a design you already have open** does not replace it. The file's stitches arrive as a **new layer on top**. One **⌘Z** takes it away again.
+**Если перетащить файл на уже открытый дизайн**, он не заменится. Стежки из файла появятся как **новый слой сверху**. Один **⌘Z** снова уберёт его.
 
-**Your original file is never changed.** The first **Save** asks where to put a new `.lilo` project, like Save As. The original PES stays exactly as it was.
+**Исходный файл никогда не меняется.** При первом **Сохранить** Lilo спросит, куда положить новый проект `.lilo`, как «Сохранить как». Исходный PES остаётся без изменений.
 
-A file that has already been stitched has fixed needle points. Lilo shows them as **Manual stitch** shapes. You can move, resize and re-colour them, but you cannot change a fill's pattern, because the pattern is gone. If you do not edit them, saving the design back to the same format gives the same needle points.
+Уже прошитый файл имеет фиксированные точки иглы. Lilo показывает их как фигуры **Ручной стежок**. Их можно двигать, масштабировать и перекрашивать, но узор заливки изменить нельзя — узор уже потерян. Если их не трогать, сохранение в том же формате даёт те же точки иглы.
 
-To change a file's format without opening it, use the [converter](converter.md).
+Чтобы сменить формат файла без открытия в редакторе, используйте [конвертер](converter.md).
 
-## When a file will not open
+## Если файл не открывается
 
-- Check the ending. Lilo does not read every format. See [File formats](formats-reference.md).
-- If Lilo says **"Lilo couldn't read this file"**, the file is damaged or is a format we don't support. Try the original from where you got it.
-- Files over 32 MB are refused. A real stitch file is far smaller than that.
-- Very large files may be slow. Close other windows.
-- If a file is damaged, try the original from where you got it.
+- Проверьте расширение. Lilo читает не все форматы. См. [Форматы файлов](formats-reference.md).
+- Если Lilo пишет **«Lilo не смог прочитать этот файл»**, файл повреждён или формат не поддерживается. Возьмите оригинал из источника.
+- Файлы больше 32 МБ отклоняются. Настоящий файл стежков намного меньше.
+- Очень большие файлы могут открываться долго. Закройте лишние окна.
+- При повреждении попробуйте оригинал из источника.
 
-## Where projects live
+## Где лежат проекты
 
-New projects save to **Documents, then Lilo**. Home shows the most recent ones as cards with a thumbnail.
+Новые проекты сохраняются в **Документы → Lilo**. На главном экране недавние показаны карточками с миниатюрой.

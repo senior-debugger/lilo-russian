@@ -27,14 +27,14 @@ export function AppearanceMenu() {
 
   return (
     <div className="appearance" ref={ref}>
-      <button className="appearance-button" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((v) => !v)} title="Appearance">
+      <button className="appearance-button" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((v) => !v)} title="Оформление">
         Appearance
       </button>
       {open && (
         <AnchoredPopover anchor={ref} align="end" onClose={() => setOpen(false)}>
-        <div className="appearance-pop popover" role="dialog" aria-label="Appearance">
-          <div className="field-label small">Theme</div>
-          <div className="segmented" role="group" aria-label="Theme">
+        <div className="appearance-pop popover" role="dialog" aria-label="Оформление">
+          <div className="field-label small">Тема</div>
+          <div className="segmented" role="group" aria-label="Тема">
             {THEMES.map((t) => (
               <button key={t.id} className={theme === t.id ? "active" : ""} aria-pressed={theme === t.id} onClick={() => setTheme(t.id)}>
                 {t.label}
@@ -43,7 +43,7 @@ export function AppearanceMenu() {
           </div>
           <label className="toggle-line">
             <input type="checkbox" checked={reduce || system} disabled={system} onChange={(e) => setReduceTransparency(e.target.checked)} />
-            <span>Reduce transparency</span>
+            <span>Меньше прозрачности</span>
           </label>
           <p className="muted small">
             {system ? "On because your computer's accessibility settings ask for it. " : "Makes panels solid. Turns on by itself if your computer's accessibility settings ask for it. "}

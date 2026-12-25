@@ -1,7 +1,7 @@
 ---
 id: "licence-and-credits"
-title: "Licence and credits"
-summary: "Lilo is free software under GPL-3.0. Here is what it is built on and where the full notices are."
+title: "Лицензия и благодарности"
+summary: "Lilo — свободное ПО по GPL-3.0. На чём построен и где полные уведомления."
 section: "help"
 order: 5
 keywords: ["licence", "license", "gpl", "credits", "open source", "notice", "fonts", "trademark", "stitchjs", "vtracer", "thread palettes"]
@@ -9,37 +9,37 @@ appContext: ["panel.help"]
 status: "ready"
 ---
 
-# Licence and credits
+# Лицензия и благодарности
 
-## Licence
+## Лицензия
 
-Lilo is free software under the **GNU General Public Licence version 3 (GPL-3.0)**. You can use it, study it, change it and share it. If you share a changed version, you must share its source under the same licence. The full text is in the **LICENSE** file.
+Lilo — свободное ПО по **GNU General Public Licence version 3 (GPL-3.0)**. Можно использовать, изучать, менять и распространять. Если распространяете изменённую версию, исходный код — под той же лицензией. Полный текст — в файле **LICENSE**.
 
-## Trademarks
+## Товарные знаки
 
-The Kadwood name and logo, and the Lilo name and hibiscus logo, are trademarks of Kadwood. The GPL does not cover them. You may not use them to identify a modified version without permission.
+Имя и логотип Kadwood, имя и логотип гибискуса Lilo — товарные знаки Kadwood. GPL их не охватывает. Нельзя использовать их для обозначения изменённой версии без разрешения.
 
-## What Lilo is built on
+## На чём построен Lilo
 
-Lilo stands on other people's open-source work. Thanks to everyone behind it.
+Lilo опирается на чужую работу с открытым кодом. Спасибо всем участникам.
 
-- **The Wi-Fi bridge** behind Lilo Link. MIT licence.
-- **stitchjs**, which writes the stitch patterns. MIT licence.
-- **vtracer**, which traces pictures into shapes. MIT licence.
-- **Ink/Stitch**, for thread palettes and the built-in embroidery fonts. GPL-3.0. Each font comes with its own licence file.
-- **jsts**, for shape geometry. EDL-1.0 or EPL-1.0.
-- Several smaller MIT-licensed libraries.
+- **Wi‑Fi-мост** за Lilo Link. Лицензия MIT.
+- **stitchjs** — генерация узоров стежков. MIT.
+- **vtracer** — обводка картинок в фигуры. MIT.
+- **Ink/Stitch** — палитры нитей и встроенные шрифты вышивки. GPL-3.0. У каждого шрифта свой файл лицензии.
+- **jsts** — геометрия фигур. EDL-1.0 или EPL-1.0.
+- Несколько небольших библиотек с лицензией MIT.
 
-The complete list, with copyright lines and licence texts, is in the **NOTICE.md** file in the project folder.
+Полный список с копирайтами и текстами лицензий — в **NOTICE.md** в папке проекта.
 
-## Brand names
+## Названия брендов
 
-Machine, thread and font names belong to their owners. Lilo is not affiliated with any of them. A name in Lilo only says that a file or product works with it, or matches it.
+Названия машин, нитей и шрифтов принадлежат владельцам. Lilo ни с кем не связан. Имя в Lilo лишь говорит о совместимости файла или продукта.
 
-## No tracking
+## Без отслеживания
 
-Lilo does not collect data about you or your designs.
+Lilo не собирает данные о вас и ваших дизайнах.
 
-## Credits for this guide
+## Авторство этого руководства
 
-This guide is original text written for Lilo.
+Текст руководства написан специально для Lilo.

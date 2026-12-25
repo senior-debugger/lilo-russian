@@ -7,7 +7,7 @@ import type { Units } from "../state/units";
 export interface Tick {
   /** Screen pixels from the start of the ruler. */
   px: number;
-  /** Design position, mm. */
+  /** Design position, мм. */
   mm: number;
   /** Major ticks carry a label. */
   major: boolean;

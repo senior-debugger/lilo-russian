@@ -1,7 +1,7 @@
 ---
 id: "stitch-safety"
-title: "Stitch safety and machine speed"
-summary: "The green and amber stitch ranges, what each amber note means, and the machine speed Lilo suggests."
+title: "Безопасность стежков и скорость машины"
+summary: "Зелёный и янтарный диапазоны, что означает янтарь и какую скорость предлагает Lilo."
 section: "stitches"
 order: 7
 keywords: ["stitch safety", "safe range", "green", "amber", "speed", "spm", "stitches a minute", "thin satin", "long stitch", "snag", "sew time", "thread break", "pucker", "metallic"]
@@ -9,99 +9,99 @@ appContext: ["dialog.before-you-sew", "panel.settings", "panel.satin", "panel.st
 status: "ready"
 ---
 
-# Stitch safety and machine speed
+# Безопасность стежков и скорость машины
 
-Some stitch settings sew well. Some make thread break or cloth pucker. Lilo shows you which is which, with a **green band** behind each slider.
+Одни настройки шьются хорошо, другие рвут нить или мнут ткань. Lilo показывает это **зелёной полосой** за каждым ползунком.
 
-Amber is a heads up. It is never a block. Lilo still makes the file and you can still export it.
+Янтарь — предупреждение, не блокировка. Файл всё равно создаётся и экспортируется.
 
-## Where you see it
+## Где это видно
 
-- **Before you sew:** open Export or Send and scroll to **Stitch safety**. It has one row for each setting your design uses.
-- **On a shape:** select it. The sliders for spacing, stitch length, width and pull compensation carry the same green band.
+- **Before you sew:** Export или Send, прокрутите до **Stitch safety**. Строка на каждый параметр в дизайне.
+- **У фигуры:** выделите её. У ползунков шага, длины стежка, ширины и компенсации стягивания та же зелёная полоса.
 
-![The Stitch safety card in the Send window, with a green band behind each slider and "All in the green" at the top](screenshots/stitch-safety-card.png)
+![Карточка Stitch safety в окне Send: зелёная полоса за ползунками и «All in the green» вверху](screenshots/stitch-safety-card.png)
 
-Inside the green, the dot is green. Outside it, the dot and the box turn amber and one short sentence says why. For example, a satin spacing of 0.30 mm says: "Too tight. The fabric puckers and the thread can break."
+В зелёной зоне маркер зелёный. Вне — маркер и рамка янтарные и короткая фраза почему. Например, шаг атласа 0,30 мм: «Too tight. The fabric puckers and the thread can break.»
 
-## Change many shapes at once
+## Много фигур сразу
 
-A slider in the **Stitch safety** card changes every shape of that kind. One undo puts them all back.
+Ползунок в **Stitch safety** меняет все фигуры этого типа. Одна отмена вернёт все.
 
-A satin shape's width is its drawing, so the card cannot widen it. Reshape it, or turn it into a running stitch.
+Ширину атласной фигуры карточка не меняет — это форма рисунка. Измените контур или сделайте беговой стежок.
 
 ## What will this change?
 
-Under a slider you see how the change moved the design, like "+1,240 stitches · +1 min 30 s". It counts from where you started moving that slider. Lilo works it out in the background, so the screen stays smooth.
+Под ползунком — как сдвинулся дизайн, например «+1,240 stitches · +1 min 30 s». Счёт от начала движения ползунка. Lilo считает в фоне, интерфейс не подвисает.
 
-## The ranges
+## Диапазоны
 
-These are for 40 wt thread on cloth you wear. 60 wt and towel move a few numbers, noted below.
+Для нити 40 wt на носимой ткани. 60 wt и махра немного сдвигают числа — ниже пометки.
 
-| Setting | Green range | Where the numbers come from |
+| Параметр | Зелёный диапазон | Откуда числа |
 | --- | --- | --- |
-| Satin width | 1.5 to 10 mm (60 wt: 1 to 10) | Lilo default. The 1.5 mm floor matches the calibration table. |
-| Satin spacing | 0.35 to 0.60 mm (60 wt: from 0.30, towel: to 0.70) | Researched |
-| Fill row spacing | 0.35 to 0.60 mm (60 wt: from 0.30) | Researched |
-| Fill stitch length | 3 to 4.5 mm | Researched |
-| Running stitch length | 1.5 to 4 mm (towel: to 5) | Lilo default |
-| Pull compensation | 0.1 to 0.4 mm | Lilo default |
-| Longest stitch | up to 7 mm on cloth you wear | Researched |
+| Ширина атласа | 1,5–10 мм (60 wt: 1–10) | Значение Lilo. Нижняя граница 1,5 мм — калибровочная таблица. |
+| Шаг атласа | 0,35–0,60 мм (60 wt: от 0,30, махра: до 0,70) | По исследованиям |
+| Шаг рядов заливки | 0,35–0,60 мм (60 wt: от 0,30) | По исследованиям |
+| Длина стежка заливки | 3–4,5 мм | По исследованиям |
+| Длина бегового стежка | 1,5–4 мм (махра: до 5) | Значение Lilo |
+| Компенсация стягивания | 0,1–0,4 мм | Значение Lilo |
+| Самый длинный стежок | до 7 мм на носимой ткани | По исследованиям |
 
-**Researched** means it comes from the sourced calibration table behind Lilo's defaults and from Brother and digitizing guides. **Lilo default** means it is Lilo's own choice, with no source behind it. Treat those as a good start, not a rule.
+**По исследованиям** — из калибровочной таблицы Lilo и руководств Brother/оцифровки. **Значение Lilo** — свой выбор без внешнего источника. Считайте хорошей отправной точкой, не правилом.
 
-## Amber notes, in plain words
+## Янтарь простыми словами
 
-- **Satin too thin:** the column is narrower than the thread can cover. It will not look shiny. Use a running stitch, or switch to 60 wt thread.
-- **Spacing too tight:** the cloth puckers and the thread can break.
-- **Spacing too loose:** gaps. The cloth shows through.
-- **Fill stitch too short:** the fill goes stiff and sews slowly.
-- **Fill or running stitch too long:** it can snag on fingers and buttons.
-- **Pull compensation too low:** edges may leave gaps. **Too high:** shapes come out fat.
+- **Атлас слишком узкий:** колонка уже, чем покроет нить. Не будет блеска. Беговой стежок или 60 wt.
+- **Слишком плотно:** сборка и обрыв нити.
+- **Слишком редко:** щели, просвечивает ткань.
+- **Стежок заливки слишком короткий:** заливка жёсткая, шьётся медленно.
+- **Заливка или беговой слишком длинный:** цепляется за пальцы и пуговицы.
+- **Мало компенсации:** щели по краям. **Много:** фигуры толще нарисованного.
 
-Lilo also warns when a stitch is over 7 mm on cloth you wear. It still splits anything over 12.1 mm on its own. See [What the warnings mean](warnings-explained.md).
+Lilo также предупреждает о стежке длиннее 7 мм на носимой ткани. Сам делит всё длиннее 12,1 мм. См. [Что означают предупреждения](warnings-explained.md).
 
-## Lilo's own settings are always green
+## Настройки Lilo всегда в зелёной зоне
 
-A design made only with Lilo's settings, for any quality, thread weight and fabric, has no amber items. To keep it that way Lilo:
+Дизайн только из настроек Lilo для любого качества, толщины нити и ткани — без янтарных пунктов. Чтобы так и было, Lilo:
 
-- splits satin columns wider than 6.8 mm into halves, so no stitch passes 7 mm,
-- swaps a zig-zag underlay for edge and centre walks under columns that are wider than 5.5 mm,
-- keeps satin columns at 1.5 mm or wider with 40 wt thread (1 mm with 60 wt) and sews thinner strokes as a running stitch,
-- keeps satin spacing at or above 0.35 mm with 40 wt thread.
+- делит атлас шире 6,8 мм на половины, чтобы стежок не превышал 7 мм,
+- меняет зигзаг-подложку на edge и centre walk под колонками шире 5,5 мм,
+- держит атлас от 1,5 мм при 40 wt (1 мм при 60 wt), тоньше — беговой стежок,
+- держит шаг атласа не ниже 0,35 мм при 40 wt.
 
-The "too dense" warning now ignores a single 1 mm spot where two lines cross. That is normal. It still warns when thread piles up over two or more touching spots, or twice the limit in one spot.
+Предупреждение «too dense» игнорирует одиночное пятно 1 мм, где пересекаются две линии — это норма. Предупреждает, когда нить скапливается в двух и более соседних пятнах или вдвое выше лимита в одном.
 
-## Letters and thin lines
+## Буквы и тонкие линии
 
-With 40 wt thread and Premium quality, custom-font letters now never use a satin column under 1.5 mm. Thinner strokes become a running stitch. A 1 mm column is too thin to look shiny, and it breaks thread. 60 wt thread still allows 1 mm.
+При 40 wt и Premium буквы со своего шрифта не используют атласную колонку уже 1,5 мм. Тоньше — беговой стежок. Колонка 1 мм слишком тонка для блеска и рвёт нить. При 60 wt допускается 1 мм.
 
-## Machine speed
+## Скорость машины
 
-A file cannot set your machine's speed. You set it on the machine. Lilo suggests a speed for the design in **Before you sew**:
+Файл не задаёт скорость машины — вы на машине. Lilo предлагает скорость в **Before you sew**:
 
 > Set your machine to **450** stitches a minute (thin lines in this design).
 
-Lilo starts from the middle of the range for your fabric, then slows down for what is in the design.
+Lilo берёт середину диапазона для ткани и замедляет под содержимое дизайна.
 
-| What is in the design | Suggested speed |
+| В дизайне | Предлагаемая скорость |
 | --- | --- |
-| Satin columns under 2 mm, or letters under 5 mm tall | 450 |
-| Metallic thread | 400 |
-| Very dense stitching | 550 |
-| Leather, towel, denim | Their own slower range |
+| Атлас уже 2 мм или буквы ниже 5 мм | 450 |
+| Металлизированная нить | 400 |
+| Очень плотная прошивка | 550 |
+| Кожа, махра, джинса | Свой более медленный диапазон |
 
-It never goes above the machine's top speed, 850 stitches a minute on the Brother NV2700. The caps are rules of thumb from Brother's FAQ and hobbyist guides. No maker publishes an exact table, so sew a test first.
+Не выше верхней скорости машины — 850 стежков в минуту на Brother NV2700. Потолки — эмпирика из FAQ Brother и гайдов; точной таблицы от производителей нет — сначала проба.
 
-On a Brother machine, look in Settings for **Max embroidery speed**. Menu names differ between models, so Lilo does not give exact steps.
+На Brother ищите в Settings **Max embroidery speed**. Названия меню различаются — Lilo не даёт пошаговых инструкций по моделям.
 
-## Sew time
+## Время шитья
 
-**Before you sew** shows the time at 850 stitches a minute and the time at the suggested speed. The time counts:
+**Before you sew** показывает время при 850 стежках в минуту и при предложенной скорости. Учитываются:
 
-- the stitches at that speed,
-- 7 seconds for each thread cut,
-- 45 seconds for each colour change,
-- and a quarter extra for real life: checking, re-threading and the odd thread break.
+- стежки на этой скорости,
+- 7 с на каждую обрезку нити,
+- 45 с на каждую смену цвета,
+- +25 % «на жизнь»: проверки, перетягивание, обрывы.
 
-The estimate is a guide. Your machine and your cloth decide.
+Оценка ориентировочная. Решают машина и ткань.

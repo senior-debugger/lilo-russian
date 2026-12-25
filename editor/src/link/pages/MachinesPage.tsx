@@ -78,16 +78,16 @@ export function MachinesPage({
       {actionError && <ErrorNote>{actionError}</ErrorNote>}
 
       <Section
-        title="Saved machines"
+        title="Сохранённые машины"
         actions={
           <button onClick={scan} disabled={scanning}>
-            {scanning ? "Scanning network…" : "Scan network"}
+            {scanning ? "Сканирование сети…" : "Сканировать сеть"}
           </button>
         }
       >
         {saved.length === 0 ? (
           <EmptyState>
-            No machines saved yet. Scan the network, or add one by IP below.
+            Пока нет сохранённых машин. Сканируйте сеть или добавьте по IP ниже.
           </EmptyState>
         ) : (
           <ul className="machine-list">
@@ -99,7 +99,7 @@ export function MachinesPage({
                 <button
                   className="machine-main"
                   onClick={() => setSelectedIp(m.ip)}
-                  title="Select this machine for sending"
+                  title="Выбрать эту машину для отправки"
                 >
                   <span className="machine-name">
                     {machineLabel({ nickname: m.nickname, ip: m.ip })}
@@ -107,7 +107,7 @@ export function MachinesPage({
                   {m.manufacturer && (
                     <Pill tone="muted">{manufacturerLabel(m.manufacturer)}</Pill>
                   )}
-                  {selectedIp === m.ip && <Pill tone="ok">selected</Pill>}
+                  {selectedIp === m.ip && <Pill tone="ok">выбрана</Pill>}
                 </button>
                 <div className="machine-actions">
                   <button
@@ -117,13 +117,13 @@ export function MachinesPage({
                       onSend();
                     }}
                   >
-                    Send
+                    Отправка
                   </button>
                   <button
                     onClick={() => testConnection(m.ip)}
                     disabled={testingIp !== null}
                   >
-                    {testingIp === m.ip ? "Testing…" : "Test"}
+                    {testingIp === m.ip ? "Проверка…" : "Проверить"}
                   </button>
                   <button
                     className="danger"
@@ -134,7 +134,7 @@ export function MachinesPage({
                       })
                     }
                   >
-                    Remove
+                    Удалить
                   </button>
                 </div>
               </li>
@@ -144,7 +144,7 @@ export function MachinesPage({
       </Section>
 
       {discovered.length > 0 && (
-        <Section title="Discovered on the network">
+        <Section title="Найдено в сети">
           <ul className="machine-list">
             {discovered.map((d) => (
               <li key={d.info.identity.ip} className="machine-row">
@@ -172,7 +172,7 @@ export function MachinesPage({
                       )
                     }
                   >
-                    Save
+                    Сохранить
                   </button>
                 </div>
               </li>
@@ -181,7 +181,7 @@ export function MachinesPage({
         </Section>
       )}
 
-      <Section title="Add machine manually">
+      <Section title="Добавить машину вручную">
         <form
           className="inline-form"
           onSubmit={(e) => {
@@ -198,47 +198,47 @@ export function MachinesPage({
           }}
         >
           <input
-            placeholder="IP address, e.g. 192.168.1.120"
+            placeholder="IP-адрес, напр. 192.168.1.120"
             value={manualIp}
             onChange={(e) => setManualIp(e.target.value)}
           />
           <input
-            placeholder="Nickname (optional)"
+            placeholder="Имя (необязательно)"
             value={manualNickname}
             onChange={(e) => setManualNickname(e.target.value)}
           />
           <button type="submit" disabled={!manualIp.trim()}>
-            Add
+            Добавить
           </button>
         </form>
       </Section>
 
       {testResult && (
         <Section
-          title="Connection test"
-          actions={<button onClick={() => setTestResult(null)}>Dismiss</button>}
+          title="Проверка соединения"
+          actions={<button onClick={() => setTestResult(null)}>Скрыть</button>}
         >
           <dl className="kv">
-            <dt>Machine</dt>
+            <dt>Машина</dt>
             <dd>
               {testResult.identity.name ?? "—"} · {testResult.identity.model}
             </dd>
-            <dt>Firmware</dt>
+            <dt>Прошивка</dt>
             <dd>{testResult.identity.firmware ?? "—"}</dd>
-            <dt>Serial</dt>
+            <dt>Серийный номер</dt>
             <dd>{testResult.identity.serial ?? "—"}</dd>
-            <dt>Embroidery area</dt>
+            <dt>Зона вышивки</dt>
             <dd>
               {testResult.capabilities.embWidthMm ?? "?"} ×{" "}
               {testResult.capabilities.embHeightMm ?? "?"} mm
             </dd>
-            <dt>Max design size</dt>
+            <dt>Макс. размер файла</dt>
             <dd>
               {testResult.capabilities.maxFileBytes
                 ? formatBytes(testResult.capabilities.maxFileBytes)
                 : "—"}
             </dd>
-            <dt>Formats</dt>
+            <dt>Форматы</dt>
             <dd>{testResult.capabilities.formats.join(", ")}</dd>
           </dl>
         </Section>

@@ -17,8 +17,8 @@ export type ExportFormat = FormatExt | "png";
 
 /** Notes that replace the generic colour line for formats with something more to say. */
 const FORMAT_NOTES: Partial<Record<FormatExt, string>> = {
-  hus: "Keeps thread colours, matched to the nearest of Husqvarna's 29.",
-  gcode: "Not a sewing machine file: a stitch path for CNC and plotter tools, with a pause at each colour change.",
+  hus: "Цвета нитей, сопоставленные с ближайшими из 29 Husqvarna.",
+  gcode: "Не файл для машины: путь стежков для ЧПУ/плоттеров с паузой на смену цвета.",
 };
 
 /** Every format Lilo writes, PES first (the default), then the picture. */
@@ -28,10 +28,10 @@ export const EXPORT_CHOICES: { id: ExportFormat; label: string; note: string }[]
     return {
       id: ext as ExportFormat,
       label: f.label,
-      note: FORMAT_NOTES[ext] ?? (f.hasColors ? "Keeps thread colours." : "No thread colours in this format: only the colour changes are kept."),
+      note: FORMAT_NOTES[ext] ?? (f.hasColors ? "Сохраняет цвета нитей." : "Без цветов нитей в файле — только смены цвета."),
     };
   }),
-  { id: "png", label: "PNG image", note: "A picture of the stitches, 1600 px, not a machine file." },
+  { id: "png", label: "Изображение PNG", note: "Изображение стежков 1600 px, не для машины." },
 ];
 
 const PNG_SIZE = 1600;
@@ -80,10 +80,10 @@ export function usePrepared(format: ExportFormat, origin: Origin, label: string)
   const planResult = state.planResult;
   return usePreparedWith(
     async (f, o, l) => {
-      if (!design) throw new Error("There is nothing to export yet.");
+      if (!design) throw new Error("Пока нечего экспортировать.");
       if (f === "png") {
         const bytes = await engine.call("exportImage", design, PNG_SIZE);
-        if (!planResult) throw new Error("Still stitching: try again in a moment.");
+        if (!planResult) throw new Error("Идёт расчёт стежков — повторите чуть позже.");
         return prepared(bytes, planResult.stats, planResult.warnings);
       }
       const r = await engine.call("exportFormat", design, f, { origin: o, label: l });
@@ -103,7 +103,7 @@ export const usePreparedPes = (origin: Origin, label: string) => usePrepared("pe
 export function WarningList({ warnings, extra = [] }: { warnings: PlanWarning[]; extra?: readonly string[] }) {
   if (warnings.length === 0 && extra.length === 0) return null;
   return (
-    <ul className="warnings" aria-label="Warnings">
+    <ul className="warnings" aria-label="Предупреждения">
       {warnings.map((w, i) => (
         <li key={i}>{w.message}</li>
       ))}
@@ -158,11 +158,11 @@ export function ExportPanel({
       const saved = await getPlatform().saveFile(`${label}.${format}`, prepared.bytes);
       if (saved) {
         markExported();
-        onSaved(`Saved ${saved}`);
+        onSaved(`Сохранено: ${saved}`);
         onClose();
       }
     } catch (e) {
-      setSaveError(`Export failed: ${e instanceof Error ? e.message : String(e)}`);
+      setSaveError(`Ошибка экспорта: ${e instanceof Error ? e.message : String(e)}`);
     } finally {
       setSaving(false);
     }
@@ -171,9 +171,9 @@ export function ExportPanel({
   return (
     <div className="dialog-backdrop" role="presentation">
       <div ref={modal} tabIndex={-1} className="dialog dialog-wide" role="dialog" aria-modal="true" aria-labelledby="export-title" onKeyDown={(e) => e.key === "Escape" && onClose()}>
-        <h2 id="export-title">Export</h2>
+        <h2 id="export-title">Экспорт</h2>
 
-        <div className="format-list" role="radiogroup" aria-label="File format">
+        <div className="format-list" role="radiogroup" aria-label="Формат файла">
           {EXPORT_CHOICES.map((c) => (
             <button key={c.id} role="radio" aria-checked={format === c.id} className={`format${format === c.id ? " active" : ""}`} onClick={() => setFormat(c.id)} title={c.note}>
               <strong>{c.id.toUpperCase()}</strong>
@@ -186,18 +186,18 @@ export function ExportPanel({
         </p>
 
         {prepared ? (
-          <dl className="stats" aria-label="Export stats">
-            <div><dt>Stitches</dt><dd>{prepared.stats.stitchCount.toLocaleString()}</dd></div>
-            <div><dt>Objects</dt><dd>{objects}</dd></div>
-            <div><dt>Colour changes</dt><dd>{prepared.stats.colorChanges}</dd></div>
-            <div><dt>Size</dt><dd>{prepared.stats.widthMm.toFixed(1)} × {prepared.stats.heightMm.toFixed(1)} mm</dd></div>
-            <div><dt>Time</dt><dd>≈ {formatDuration(prepared.stats.estimatedSeconds)}</dd></div>
+          <dl className="stats" aria-label="Статистика экспорта">
+            <div><dt>Стежки</dt><dd>{prepared.stats.stitchCount.toLocaleString()}</dd></div>
+            <div><dt>Объекты</dt><dd>{objects}</dd></div>
+            <div><dt>Смены цвета</dt><dd>{prepared.stats.colorChanges}</dd></div>
+            <div><dt>Размер</dt><dd>{prepared.stats.widthMm.toFixed(1)} × {prepared.stats.heightMm.toFixed(1)} mm</dd></div>
+            <div><dt>Время</dt><dd>≈ {formatDuration(prepared.stats.estimatedSeconds)}</dd></div>
           </dl>
         ) : (
-          !error && <p className="muted" role="status">Preparing…</p>
+          !error && <p className="muted" role="status">Подготовка…</p>
         )}
         {error && <p className="error">{error}</p>}
-        <div className="hint-strip" aria-label="Export help">
+        <div className="hint-strip" aria-label="Справка по экспорту">
           <span>
             File format <Hint id="export.format" />
           </span>
@@ -208,18 +208,18 @@ export function ExportPanel({
 
         <label className="field">
           <span className="field-row">
-            File name <Hint id="export.file-name" />
+            Имя файла <Hint id="export.file-name" />
           </span>
           <span className="name-row">
-            <input value={name} onChange={(e) => setName(e.target.value)} aria-label="File name" />
+            <input value={name} onChange={(e) => setName(e.target.value)} aria-label="Имя файла" />
             <span className="muted">.{format}</span>
           </span>
         </label>
 
         {format !== "png" && (
-          <div className="field" role="radiogroup" aria-label="Origin point">
+          <div className="field" role="radiogroup" aria-label="Точка привязки">
             <span>
-              Origin (the point the machine sews around) <Hint id="export.origin" />
+              Привязка (точка, вокруг которой шьёт машина) <Hint id="export.origin" />
             </span>
             <div className="origin-grid">
               {V.map((v) =>
@@ -249,7 +249,7 @@ export function ExportPanel({
 
         <div className="dialog-actions">
           <span className="spacer" />
-          <button onClick={onClose}>Close</button>
+          <button onClick={onClose}>Закрыть</button>
           <Hint id="export.save" />
           <button className="primary" onClick={save} disabled={!prepared || saving}>
             Save {format === "png" ? "PNG" : format.toUpperCase()}
@@ -268,10 +268,10 @@ export function ExportDialog({ onClose, onSaved }: { onClose: () => void; onSave
   const planResult = state.planResult;
   const notes = useMemo(() => safetyNotes(design), [design]);
   const prepare: Prepare = async (f, o, l) => {
-    if (!design) throw new Error("There is nothing to export yet.");
+    if (!design) throw new Error("Пока нечего экспортировать.");
     if (f === "png") {
       const bytes = await engine.call("exportImage", design, PNG_SIZE);
-      if (!planResult) throw new Error("Still stitching: try again in a moment.");
+      if (!planResult) throw new Error("Идёт расчёт стежков — повторите чуть позже.");
       return prepared(bytes, planResult.stats, planResult.warnings);
     }
     const r = await engine.call("exportFormat", design, f, { origin: o, label: l });

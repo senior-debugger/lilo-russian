@@ -24,10 +24,10 @@ const LinkApp = lazy(() => import("./link/LinkApp"));
 export type { View } from "./app/AppContext";
 
 const NAV: { id: View; label: string }[] = [
-  { id: "home", label: "Home" },
-  { id: "editor", label: "Editor" },
-  { id: "pixel", label: "Pixel art" },
-  { id: "converter", label: "Converter" },
+  { id: "home", label: "Главная" },
+  { id: "editor", label: "Редактор" },
+  { id: "pixel", label: "Пиксель-арт" },
+  { id: "converter", label: "Конвертер" },
   { id: "link", label: "Lilo Link" },
 ];
 
@@ -93,7 +93,7 @@ function Shell() {
 
   return (
     <div className="app">
-      <nav className="app-nav" aria-label="Views" data-tauri-drag-region>
+      <nav className="app-nav" aria-label="Разделы" data-tauri-drag-region>
         <span className="app-logo" data-tauri-drag-region>
           <BrandMark size={24} />
           <span className="app-wordmark" data-tauri-drag-region>
@@ -106,14 +106,14 @@ function Shell() {
           </button>
         ))}
         <span className="spacer" data-tauri-drag-region />
-        <button className="nav-help" aria-expanded={helpOpen} aria-keyshortcuts="Control+? Meta+?" title="Open the guide (⌘?)" onClick={() => (helpOpen ? closeHelp() : void openHelpFor(`view.${app.view}`))}>
+        <button className="nav-help" aria-expanded={helpOpen} aria-keyshortcuts="Control+? Meta+?" title="Открыть справку (⌘?)" onClick={() => (helpOpen ? closeHelp() : void openHelpFor(`view.${app.view}`))}>
           Help
         </button>
         {app.view !== "editor" && app.view !== "link" && (
-          <span className="app-doc" title="The design in the editor">
-            {state.projectName || "Untitled design"}
+          <span className="app-doc" title="Дизайн в редакторе">
+            {state.projectName || "Дизайн без названия"}
             {dirty && (
-              <span className="unsaved-dot" role="img" aria-label="Unsaved changes">
+              <span className="unsaved-dot" role="img" aria-label="Несохранённые изменения">
                 {" "}
                 ●
               </span>
@@ -129,7 +129,7 @@ function Shell() {
         {app.view === "pixel" && <PixelView />}
         {app.view === "converter" && <ConverterView />}
         {app.view === "link" && (
-          <Suspense fallback={<div className="app-loading">Loading Lilo Link…</div>}>
+          <Suspense fallback={<div className="app-loading">Загрузка Lilo Link…</div>}>
             <LinkApp />
           </Suspense>
         )}

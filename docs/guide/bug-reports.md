@@ -1,7 +1,7 @@
 ---
 id: "bug-reports"
-title: "Report a bug or a machine"
-summary: "How to report a problem, and how to tell us your machine worked, so others can find out."
+title: "Сообщить об ошибке или о машине"
+summary: "Как сообщить о проблеме и как рассказать, что ваша машина сработала, чтобы другие узнали."
 section: "help"
 order: 4
 keywords: ["bug", "report", "issue", "github", "machine report", "logs", "compatibility", "feedback", "support"]
@@ -9,33 +9,33 @@ appContext: ["link.logs", "panel.help"]
 status: "ready"
 ---
 
-# Report a bug or a machine
+# Сообщить об ошибке или о машине
 
-Lilo is open source. Problems and machine reports go to the Lilo project on GitHub (github.com/Kadwood/lilo, **Issues**). There are two forms.
+Lilo — проект с открытым исходным кодом. Сообщения об ошибках и отчёты о машинах отправляются в проект Lilo на GitHub (github.com/Kadwood/lilo, **Issues**). Есть две формы.
 
-## Report a bug
+## Сообщить об ошибке
 
-Choose **Bug report** and fill in:
+Выберите **Bug report** и заполните:
 
-1. **What happened.** Say what you did, what you expected and what you got.
-2. **Your system.** Mac, Windows or Linux, and the Lilo version. The version is in **Lilo Link**, **Settings**.
-3. **A project file.** If you can, attach the .lilo file. It lets us see the design.
-4. **Logs.** For a send problem, copy the text from **Lilo Link**, **Logs**.
+1. **Что произошло.** Опишите, что вы делали, чего ожидали и что получилось.
+2. **Ваша система.** Mac, Windows или Linux и версия Lilo. Версия указана в **Lilo Link**, **Settings**.
+3. **Файл проекта.** По возможности приложите файл .lilo. Так мы увидим дизайн.
+4. **Логи.** При проблеме с отправкой скопируйте текст из **Lilo Link**, **Logs**.
 
-A screenshot helps a lot.
+Скриншот очень помогает.
 
-## Report a machine
+## Отчёт о машине
 
-Choose **Machine report** to tell us how Lilo worked with your machine. We list machines as **tested** only after a real sew-out. Your report moves a machine from "should work" to "works". Fill in:
+Выберите **Machine report**, чтобы рассказать, как Lilo работал с вашей машиной. Мы помечаем машины как **tested** только после реальной пробной вышивки. Ваш отчёт переводит машину из «должно работать» в «работает». Заполните:
 
-- The **brand and model**.
-- Whether the **Wi-Fi scan** found it.
-- Whether **Send** worked.
-- Whether the design **sewed**.
-- Any error **code** you saw. Read [Wi-Fi troubleshooting](send-troubleshooting.md).
+- **Марку и модель**.
+- Нашла ли **Wi-Fi scan** машину.
+- Сработала ли **Send**.
+- **Прошился** ли дизайн.
+- Любой **код** ошибки, который вы видели. См. [Wi-Fi troubleshooting](send-troubleshooting.md).
 
-## Before you report
+## Перед отправкой
 
-- Check [Wi-Fi troubleshooting](send-troubleshooting.md) or [Fixing sew-out problems](sewout-troubleshooting.md).
-- Update to the newest Lilo.
-- Do not include private information. Lilo does not send anything automatically.
+- Проверьте [Wi-Fi troubleshooting](send-troubleshooting.md) или [Fixing sew-out problems](sewout-troubleshooting.md).
+- Обновите Lilo до последней версии.
+- Не включайте личные данные. Lilo ничего не отправляет автоматически.

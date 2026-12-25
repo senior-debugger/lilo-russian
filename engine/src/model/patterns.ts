@@ -44,14 +44,14 @@ export interface PatternInfo {
   underlay: boolean;
 }
 
-const size = (def: number, label = "Size"): PatternSetting => ({
+const size = (def: number, label = "Размер"): PatternSetting => ({
   key: "size",
   label,
   min: 2,
   max: 20,
   step: 0.5,
   default: def,
-  help: "Width of each repeated shape in millimetres.",
+  help: "Ширина каждой повторяющейся фигуры в миллиметрах.",
 });
 
 const rows = (id: string, label: string, help: string, settings: PatternSetting[] = [], origin: PatternInfo["origin"] = "standard", underlay = true): PatternInfo => ({
@@ -71,7 +71,7 @@ const motif = (id: string, label: string, help: string, def: number, origin: Pat
   family: "motif",
   origin,
   help,
-  settings: [size(def, id === "hexweave" ? "Cell size" : "Size"), ...extra],
+  settings: [size(def, id === "hexweave" ? "Размер ячейки" : "Размер"), ...extra],
   gradient: false,
   defaultAngleDeg: 0,
   underlay: false,
@@ -89,77 +89,77 @@ const path = (id: string, label: string, help: string, settings: PatternSetting[
   ...extra,
 });
 
-const tightness: PatternSetting = { key: "tightness", label: "Tightness", min: 0.5, max: 4, step: 0.1, default: 1, help: "Higher packs the lines closer together." };
+const tightness: PatternSetting = { key: "tightness", label: "Сжатие", min: 0.5, max: 4, step: 0.1, default: 1, help: "Большее значение сближает линии." };
 
 /** Every pattern the picker offers, in picker order. 24 standard, 12 of our own. */
 export const FILL_PATTERNS: readonly PatternInfo[] = [
-  rows("tatami", "Tatami", "The classic fill: parallel rows with each row's stitches offset from its neighbours."),
-  rows("original", "Original", "Parallel rows with a four-step stagger, giving a softer, less regular texture than tatami."),
-  rows("triangle", "Triangle", "Rows that zig-zag in a triangle wave, so stitches form rows of small triangles."),
-  rows("waves", "Waves", "Smooth wavy rows.", [
-    { key: "steps", label: "Steps", min: 2, max: 12, step: 1, default: 4, help: "Needle points per half wave. More steps make smoother curves." },
-    { key: "amplitude", label: "Amplitude", min: 0.2, max: 6, step: 0.1, default: 1, help: "How far each wave swings sideways, in millimetres." },
+  rows("tatami", "Татами", "Классическая заливка: параллельные ряды со смещением стежков в каждом ряду."),
+  rows("original", "Оригинал", "Параллельные ряды с четырёхшаговым смещением — мягче и менее регулярно, чем татами."),
+  rows("triangle", "Треугольник", "Ряды в виде треугольной волны, стежки образуют ряды мелких треугольников."),
+  rows("waves", "Волны", "Плавные волнистые ряды.", [
+    { key: "steps", label: "Шаги", min: 2, max: 12, step: 1, default: 4, help: "Точек иглы на полуволну. Больше шагов — более гладкие кривые." },
+    { key: "amplitude", label: "Амплитуда", min: 0.2, max: 6, step: 0.1, default: 1, help: "Насколько далеко волна отклоняется вбок, в миллиметрах." },
   ]),
-  rows("columns", "Columns", "Rows whose needle points line up, so stitches stack into straight columns."),
-  rows("offset-columns", "Offset columns", "Like Columns, but every other row is shifted by half a stitch."),
-  motif("hearts-s", "Hearts S", "A lattice of small hearts.", 3.5),
-  motif("hearts-m", "Hearts M", "A lattice of medium hearts, each with an inner heart.", 5.5),
-  motif("hearts-l", "Hearts L", "A lattice of large hearts with two inner hearts.", 8),
-  motif("diamonds-s", "Diamonds S", "A lattice of small diamonds.", 3.5),
-  motif("diamonds-m", "Diamonds M", "A lattice of medium diamonds, each with an inner diamond.", 5.5),
-  motif("diamonds-l", "Diamonds L", "A lattice of large diamonds with two inner diamonds.", 8),
-  rows("zigzag", "Zig-zag", "Rows of zig-zag stitches that swing across a band, like a wide satin.", [
-    { key: "width", label: "Band width", min: 0.8, max: 8, step: 0.1, default: 2.5, help: "How wide each zig-zag band is." },
+  rows("columns", "Колонки", "Ряды с совпадающими точками иглы — стежки выстраиваются в прямые колонки."),
+  rows("offset-columns", "Смещённые колонки", "Как «Колонки», но каждый второй ряд сдвинут на полстежка."),
+  motif("hearts-s", "Сердца S", "Решётка из маленьких сердец.", 3.5),
+  motif("hearts-m", "Сердца M", "Решётка из средних сердец с внутренним сердцем.", 5.5),
+  motif("hearts-l", "Сердца L", "Решётка из больших сердец с двумя внутренними сердцами.", 8),
+  motif("diamonds-s", "Ромбы S", "Решётка из маленьких ромбов.", 3.5),
+  motif("diamonds-m", "Ромбы M", "Решётка из средних ромбов с внутренним ромбом.", 5.5),
+  motif("diamonds-l", "Ромбы L", "Решётка из больших ромбов с двумя внутренними ромбами.", 8),
+  rows("zigzag", "Зигзаг", "Ряды зигзагообразных стежков через полосу, как широкий сатин.", [
+    { key: "width", label: "Ширина полосы", min: 0.8, max: 8, step: 0.1, default: 2.5, help: "Ширина каждой зигзагообразной полосы." },
   ]),
-  motif("circles-s", "Circles S", "A lattice of small circles.", 3.5),
-  motif("circles-m", "Circles M", "A lattice of medium circles with an inner ring.", 5.5),
-  motif("circles-l", "Circles L", "A lattice of large circles with two inner rings.", 8),
-  rows("heartbeat", "Heartbeat", "Rows that run flat and then spike like a heart monitor.", [
-    { key: "intensity", label: "Intensity", min: 1, max: 5, step: 0.5, default: 2.5, help: "How tall the spikes are." },
+  motif("circles-s", "Круги S", "Решётка из маленьких кругов.", 3.5),
+  motif("circles-m", "Круги M", "Решётка из средних кругов с внутренним кольцом.", 5.5),
+  motif("circles-l", "Круги L", "Решётка из больших кругов с двумя внутренними кольцами.", 8),
+  rows("heartbeat", "Кардиограмма", "Ряды, которые идут ровно и затем всплесками, как на кардиограмме.", [
+    { key: "intensity", label: "Интенсивность", min: 1, max: 5, step: 0.5, default: 2.5, help: "Высота всплесков." },
   ]),
-  path("spiral", "Spiral", "One or more arms spiralling out from the centre.", [
+  path("spiral", "Спираль", "Одна или несколько спиральных ветвей из центра.", [
     tightness,
-    { key: "rotations", label: "Arms", min: 1, max: 6, step: 1, default: 1, help: "How many spiral arms wind out from the centre." },
+    { key: "rotations", label: "Лучи", min: 1, max: 6, step: 1, default: 1, help: "Сколько спиральных ветвей расходится из центра." },
   ], { centred: true }),
-  rows("staircase", "Staircase", "Rows that climb in steps.", [
-    { key: "stepHeight", label: "Step height", min: 0.2, max: 4, step: 0.1, default: 1, help: "How far each step climbs, in millimetres." },
-    { key: "steps", label: "Steps", min: 1, max: 8, step: 1, default: 2, help: "Stitches along each tread before the next riser." },
+  rows("staircase", "Лестница", "Ряды, поднимающиеся ступеньками.", [
+    { key: "stepHeight", label: "Высота ступени", min: 0.2, max: 4, step: 0.1, default: 1, help: "На сколько поднимается каждая ступень, в миллиметрах." },
+    { key: "steps", label: "Шаги", min: 1, max: 8, step: 1, default: 2, help: "Стежков по проступи перед следующим подъёмом." },
   ]),
-  rows("rainfall", "Rainfall", "Randomly staggered, randomly sized stitches, like rain streaks.", [
-    { key: "chaos", label: "Chaos", min: 0, max: 1, step: 0.05, default: 0.5, help: "How much stitch lengths and starts vary." },
-    { key: "density", label: "Density", min: 0.4, max: 2, step: 0.1, default: 1, help: "Higher packs the rows closer together." },
+  rows("rainfall", "Дождь", "Случайно смещённые и разной длины стежки, как капли дождя.", [
+    { key: "chaos", label: "Хаос", min: 0, max: 1, step: 0.05, default: 0.5, help: "Насколько меняются длины стежков и начала рядов." },
+    { key: "density", label: "Плотность", min: 0.4, max: 2, step: 0.1, default: 1, help: "Большее значение сближает ряды." },
   ]),
-  motif("hexweave", "Hexweave", "A lattice of hexagons, each with three spokes so it reads as woven cubes.", 6),
-  path("tornado", "Tornado", "Curved lines swirling out from the centre.", [
+  motif("hexweave", "Шестиугольное плетение", "Решётка из шестиугольников с тремя спицами, как плетёные кубы.", 6),
+  path("tornado", "Торнадо", "Изогнутые линии, закручивающиеся из центра.", [
     tightness,
-    { key: "rotations", label: "Rotations", min: 0.25, max: 4, step: 0.25, default: 1, help: "How many full turns each line makes on its way out." },
+    { key: "rotations", label: "Витки", min: 0.25, max: 4, step: 0.25, default: 1, help: "Сколько полных оборотов делает каждая линия к краю." },
   ], { centred: true }),
-  path("streamlines", "Streamlines", "Flow lines that follow the stitch angle, and bend toward any guide curves you draw.", [
-    { key: "separation", label: "Separation", min: 0.25, max: 3, step: 0.05, default: 0.5, help: "Distance between neighbouring flow lines, in millimetres." },
+  path("streamlines", "Линии тока", "Линии тока вдоль угла стежка, изгибающиеся к нарисованным направляющим.", [
+    { key: "separation", label: "Расстояние", min: 0.25, max: 3, step: 0.05, default: 0.5, help: "Расстояние между соседними линиями тока, в миллиметрах." },
   ], { guided: true }),
-  path("circular", "Circular", "Concentric rings around a centre you can move.", [], { centred: true }),
+  path("circular", "Концентрические круги", "Концентрические кольца вокруг перемещаемого центра.", [], { centred: true }),
 
-  motif("brick", "Brick", "Brick wall outlines: rectangles with every other row offset.", 5, "lilo"),
-  motif("herringbone", "Herringbone", "Diagonal strokes that alternate direction column by column.", 4, "lilo"),
-  motif("basketweave", "Basketweave", "Square blocks of three parallel lines, alternating across and down.", 6, "lilo"),
-  motif("scales", "Scales", "Overlapping fish scale arcs.", 5, "lilo"),
-  motif("stars", "Stars", "A lattice of five-point stars.", 5, "lilo"),
-  motif("chevrons", "Chevrons", "Stacked V shapes that join into zig-zag lines.", 4, "lilo"),
-  rows("crosshatch", "Crosshatch", "Two sets of thin lines crossing at right angles.", [
-    { key: "pitch", label: "Line pitch", min: 0.6, max: 6, step: 0.1, default: 1.4, help: "Distance between the lines in each direction." },
+  motif("brick", "Кирпичная кладка", "Контуры кирпичей: прямоугольники со смещением в каждом втором ряду.", 5, "lilo"),
+  motif("herringbone", "Ёлочка", "Диагональные штрихи, чередующие направление по столбцам.", 4, "lilo"),
+  motif("basketweave", "Корзинное плетение", "Квадратные блоки из трёх параллельных линий, чередуя горизонталь и вертикаль.", 6, "lilo"),
+  motif("scales", "Чешуя", "Дуги перекрывающейся рыбьей чешуи.", 5, "lilo"),
+  motif("stars", "Звёзды", "Решётка из пятиконечных звёзд.", 5, "lilo"),
+  motif("chevrons", "Шевроны", "Сложенные буквы V, сливающиеся в зигзагообразные линии.", 4, "lilo"),
+  rows("crosshatch", "Перекрёстная штриховка", "Два набора тонких линий под прямым углом.", [
+    { key: "pitch", label: "Шаг линий", min: 0.6, max: 6, step: 0.1, default: 1.4, help: "Расстояние между линиями в каждом направлении." },
   ], "lilo", false),
-  path("sunburst", "Sunburst", "Straight rays fanning out from the centre.", [
-    { key: "pitch", label: "Ray pitch", min: 0.4, max: 5, step: 0.1, default: 1.2, help: "Distance between neighbouring rays at the outer edge." },
+  path("sunburst", "Солнечные лучи", "Прямые лучи, расходящиеся из центра.", [
+    { key: "pitch", label: "Шаг лучей", min: 0.4, max: 5, step: 0.1, default: 1.2, help: "Расстояние между соседними лучами на внешнем крае." },
   ], { centred: true, underlay: false }, "lilo"),
-  path("contour", "Contour", "Echoes of the shape's outline, stepping inward to the middle.", [
-    { key: "pitch", label: "Ring pitch", min: 0.3, max: 4, step: 0.1, default: 0.6, help: "Distance between each ring and the next." },
+  path("contour", "Контур", "Повторы контура фигуры, уходящие к середине.", [
+    { key: "pitch", label: "Шаг колец", min: 0.3, max: 4, step: 0.1, default: 0.6, help: "Расстояние между кольцами." },
   ], {}, "lilo"),
-  path("stipple", "Stipple", "A random scribble of short stitches joined into a mesh.", [
-    { key: "pitch", label: "Dot spacing", min: 0.8, max: 5, step: 0.1, default: 1.8, help: "Average distance between dots." },
+  path("stipple", "Точечная заливка", "Случайная сетка из коротких стежков.", [
+    { key: "pitch", label: "Расстояние точек", min: 0.8, max: 5, step: 0.1, default: 1.8, help: "Среднее расстояние между точками." },
   ], { underlay: false }, "lilo"),
-  motif("honeycomb", "Honeycomb", "Hexagon outlines sharing their edges.", 5, "lilo"),
-  rows("plaid", "Plaid", "Bands of three tight lines, crossing at right angles with open gaps.", [
-    { key: "pitch", label: "Band pitch", min: 2, max: 12, step: 0.5, default: 4, help: "Distance from one band to the next." },
+  motif("honeycomb", "Соты", "Контуры шестиугольников с общими рёбрами.", 5, "lilo"),
+  rows("plaid", "Клетка", "Полосы из трёх плотных линий, пересекающиеся под прямым углом с промежутками.", [
+    { key: "pitch", label: "Шаг полос", min: 2, max: 12, step: 0.5, default: 4, help: "Расстояние от одной полосы до следующей." },
   ], "lilo", false),
 ];
 

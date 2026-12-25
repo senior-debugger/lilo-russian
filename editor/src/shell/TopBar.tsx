@@ -28,13 +28,13 @@ export function TopBar() {
       <FileMenu />
       <input
         className="project-name"
-        aria-label="Project name"
+        aria-label="Название проекта"
         value={state.projectName}
         onChange={(e) => actions.setName(e.target.value)}
       />
       <Hint id="topbar.project-name" />
       {dirty && (
-        <span className="unsaved-dot" role="img" aria-label="Unsaved changes" title="Unsaved changes">
+        <span className="unsaved-dot" role="img" aria-label="Несохранённые изменения" title="Несохранённые изменения">
           ●
         </span>
       )}
@@ -42,16 +42,16 @@ export function TopBar() {
       <span className="topbar-note" role="status" data-tauri-drag-region>
         {projectNotice?.text ?? note}
       </span>
-      <button className="palette-hint" onClick={() => actions.setPaletteOpen(true)} title="Search every tool and action">
-        Search… <kbd>⌘K</kbd>
+      <button className="palette-hint" onClick={() => actions.setPaletteOpen(true)} title="Поиск инструментов и действий">
+        Поиск… <kbd>⌘K</kbd>
       </button>
       <Hint id="topbar.search" />
-      <button onClick={() => actions.setDialog("export")} disabled={!hasDesign} title={hasDesign ? undefined : "Draw or digitize something first"}>
-        Export
+      <button onClick={() => actions.setDialog("export")} disabled={!hasDesign} title={hasDesign ? undefined : "Сначала нарисуйте или оцифруйте"}>
+        Экспорт
       </button>
       <Hint id="topbar.export" />
-      <button className="primary" data-tour="topbar-send" onClick={() => actions.setDialog("send")} disabled={!hasDesign} title={hasDesign ? undefined : "Draw or digitize something first"}>
-        Send
+      <button className="primary" data-tour="topbar-send" onClick={() => actions.setDialog("send")} disabled={!hasDesign} title={hasDesign ? undefined : "Сначала нарисуйте или оцифруйте"}>
+        Отправить
       </button>
       <Hint id="topbar.send" />
     </header>

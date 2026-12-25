@@ -37,25 +37,25 @@ export function HoopAssist() {
     return (
       <div className="hoop-assist" role="status" data-testid="hoop-suggestion">
         <span>
-          This design is {fmtSize({ widthMm: size.w, heightMm: size.h })}: it doesn&apos;t fit {hoop.name}. Smallest hoop that holds it: <strong>{pick.hoop.name}</strong>
-          {pick.rotated ? " (turned a quarter)" : ""}.
+          Дизайн {fmtSize({ widthMm: size.w, heightMm: size.h })} — не помещается в {hoop.name}. Наименьшие подходящие: <strong>{pick.hoop.name}</strong>
+          {pick.rotated ? " (повёрнуты)" : ""}.
         </span>
         <button className="primary" onClick={() => use(pick.hoop)}>
-          Use it
+          Выбрать
         </button>
-        <button onClick={() => setHoopView({ suggestionDismissedKey: key })}>Not now</button>
+        <button onClick={() => setHoopView({ suggestionDismissedKey: key })}>Не сейчас</button>
       </div>
     );
   }
   const x = pick.overflowMm.x;
   const y = pick.overflowMm.y;
-  const parts = [x > 0.05 ? `${fmtMm(x)} too wide` : null, y > 0.05 ? `${fmtMm(y)} too tall` : null].filter(Boolean).join(" and ");
+  const parts = [x > 0.05 ? `на ${fmtMm(x)} шире` : null, y > 0.05 ? `на ${fmtMm(y)} выше` : null].filter(Boolean).join(" и ");
   return (
     <div className="hoop-assist warn" role="alert" data-testid="hoop-rehoop">
       <span>
-        Needs re-hooping: no hoop for this machine holds {fmtSize({ widthMm: size.w, heightMm: size.h })}. {pick.closest ? `The biggest, ${pick.closest.name}, is ${parts || "just too small"}.` : ""} Split the design, shrink it, or use a bigger hoop.
+        Нужна перенаскивка: ни одни пяльцы не вмещают {fmtSize({ widthMm: size.w, heightMm: size.h })}. {pick.closest ? `Самые большие, ${pick.closest.name}, — ${parts || "чуть меньше нужного"}.` : ""} Разделите дизайн, уменьшите или возьмите большие пяльцы.
       </span>
-      <button onClick={() => setHoopView({ pickerOpen: true })}>Browse hoops</button>
+      <button onClick={() => setHoopView({ pickerOpen: true })}>Обзор пялец</button>
     </div>
   );
 }

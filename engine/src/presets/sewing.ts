@@ -104,78 +104,78 @@ export interface FabricPreset {
 export const FABRICS: Readonly<Record<FabricId, FabricPreset>> = {
   suiting: {
     id: "suiting",
-    label: "Suiting (woven wool / blends)",
-    description: "Jacket cloth and other firm wovens. It holds its shape, so it is the easy case.",
-    needle: { size: "75/11", type: "sharp", note: "A fresh sharp needle pierces the tight weave without pushing threads aside." },
-    stabiliser: { type: "cut-away", weight: "medium, about 1.5-2 oz (50-60 g/m2)", note: "Cut-away keeps fine serifs from distorting as the garment is worn; trim close to the stitching." },
+    label: "Костюмная ткань (шерсть / смеси)",
+    description: "Пиджачная и другая плотная ткань. Держит форму — самый простой случай.",
+    needle: { size: "75/11", type: "sharp", note: "Острая новая игла проходит плотное переплетение, не раздвигая нити." },
+    stabiliser: { type: "cut-away", weight: "средняя, около 1,5–2 oz (50–60 г/м²)", note: "Отрезаемая подложка удерживает тонкие засечки при носке; обрежьте близко к строчке." },
     topping: "none",
-    hooping: ["Hoop the fabric together with the stabiliser, drum-tight but not stretched.", "Do not clamp on a finished jacket front: float it on sticky stabiliser instead to avoid hoop marks."],
+    hooping: ["Закрепите ткань вместе с подложкой в пяльцах, натянув как барабан, но без растяжения.", "Не зажимайте готовую полочку пиджака в обруче — лучше фиксируйте на клеевой подложке, чтобы не осталось следов."],
     engine: { pullCompFactor: 1, densityFactor: 1, underlayBias: 1, zigzagUnderlay: true, fillPullCompMm: 0.2, minSatinFloorMm: 0 },
     sources: ["CAL woven baseline 0.40 / pull 0.15-0.20", "EXTRAPOLATED from woven for suiting"],
   },
   shirting: {
     id: "shirting",
-    label: "Shirting / lining (light woven)",
-    description: "Thin cotton, silk or lining fabric. Puckers and shows needle holes easily, so lighter and looser.",
-    needle: { size: "70/10", type: "sharp", note: "Fine point so the holes stay small; 65/9 for the very thinnest silk." },
-    stabiliser: { type: "no-show mesh", weight: "light, about 1 oz (30 g/m2)", note: "Soft mesh cut-away that will not show through or scratch; tear-away leaves holes along the stitching." },
+    label: "Рубашечная / подкладочная (лёгкая ткань)",
+    description: "Тонкий хлопок, шёлк или подкладка. Легко мнётся и заметны отверстия от иглы — настройки мягче и реже.",
+    needle: { size: "70/10", type: "sharp", note: "Тонкое острие — меньше отверстия; 65/9 для самого тонкого шёлка." },
+    stabiliser: { type: "no-show mesh", weight: "лёгкая, около 1 oz (30 г/м²)", note: "Мягкая сетчатая отрезаемая подложка, не просвечивает и не царапает; отрывная оставляет дырки вдоль строчки." },
     topping: "none",
-    hooping: ["Hoop lightly: the fabric should lie flat, not be pulled.", "Keep lining smooth, no ripples in the hoop."],
+    hooping: ["Натягивайте слабо: ткань должна лежать ровно, без натяжения.", "Подкладка без складок и волн в пяльцах."],
     engine: { pullCompFactor: 1, densityFactor: 1, underlayBias: 1.25, zigzagUnderlay: true, fillPullCompMm: 0.2, minSatinFloorMm: 0 },
     sources: ["CAL woven baseline", "EXTRAPOLATED from woven for shirting; UNVERIFIED underlay bias 1.25"],
   },
   twill: {
     id: "twill",
-    label: "Twill / caps",
-    description: "Cotton twill, chinos and structured caps. Stable, but heavier cloth swallows thin lines, so it wants more underlay.",
-    needle: { size: "75/11", type: "sharp", note: "80/12 on thick caps or when the thread keeps shredding." },
-    stabiliser: { type: "cut-away", weight: "medium, 2 oz (60 g/m2)", note: "For caps use a firm tear-away or cap backing and a cap frame." },
+    label: "Саржа / кепки",
+    description: "Хлопковая саржа, чиносы и жёсткие кепки. Стабильная, но плотная ткань «съедает» тонкие линии — нужно больше подложки.",
+    needle: { size: "75/11", type: "sharp", note: "80/12 на толстых кепках или если рвётся нить." },
+    stabiliser: { type: "cut-away", weight: "средняя, 2 oz (60 г/м²)", note: "На кепках — плотная отрывная или кепочная подложка и рамка для кепок." },
     topping: "none",
-    hooping: ["Hoop twill drum-tight.", "Caps: use the cap frame and make sure the seam is centred."],
+    hooping: ["Саржу натяните как барабан.", "Кепки: рамка для кепок, шов по центру."],
     engine: { pullCompFactor: 1, densityFactor: 1.06, underlayBias: 0.85, zigzagUnderlay: true, fillPullCompMm: 0.2, minSatinFloorMm: 0 },
     sources: ["CAL twill density 0.40-0.45 (0.425 used)", "UNVERIFIED underlay bias 0.85"],
   },
   knit: {
     id: "knit",
-    label: "Knit / polo / jersey",
-    description: "Stretchy cloth. It moves under the needle, so it needs a firm backing, more edge compensation and solid underlay.",
-    needle: { size: "75/11", type: "ballpoint", note: "A ballpoint slides between the loops instead of cutting them." },
-    stabiliser: { type: "cut-away", weight: "medium-heavy, 2.5 oz (75 g/m2)", note: "Always cut-away on knits; tear-away lets the design stretch out of shape in the wash." },
+    label: "Трикотаж / поло / джерси",
+    description: "Эластичная ткань. Смещается под иглой — нужна плотная подложка, больше компенсации по краю и надёжная подложка стежками.",
+    needle: { size: "75/11", type: "ballpoint", note: "Шариковая игла проходит между петлями, не разрывая их." },
+    stabiliser: { type: "cut-away", weight: "средне-тяжёлая, 2,5 oz (75 г/м²)", note: "На трикотаже только отрезаемая подложка; отрывная даёт растяжение и деформацию после стирки." },
     topping: "none",
-    hooping: ["Taut but never stretched: stretched knit springs back and puckers around the design.", "A magnetic hoop holds knits without pulling them."],
+    hooping: ["Натянуто, но без растягивания: растянутый трикотаж в пружинит и мнётся вокруг рисунка.", "Магнитные пяльцы держат трикотаж без вытягивания."],
     engine: { pullCompFactor: 1.8, densityFactor: 1.19, underlayBias: 0.8, zigzagUnderlay: true, fillPullCompMm: 0.4, minSatinFloorMm: 1.5 },
     sources: ["CAL knit pull 0.35-0.40 (0.36 = 0.20 x 1.8)", "CAL pique density 0.45-0.50 (0.475 used)", "EH-THEORY"],
   },
   denim: {
     id: "denim",
-    label: "Denim",
-    description: "Thick, tight cotton. Strong enough to take dense stitching, tough on small needles.",
-    needle: { size: "90/14", type: "sharp", note: "A jeans/denim needle (80/12 for lighter denim); a thin needle will deflect or snap." },
-    stabiliser: { type: "cut-away", weight: "medium, 2 oz (60 g/m2)", note: "Tear-away is acceptable for heavy denim that does not stretch." },
+    label: "Деним",
+    description: "Плотный тугой хлопок. Выдержит плотную вышивку, но ломает тонкие иглы.",
+    needle: { size: "90/14", type: "sharp", note: "Игла для джинсов (80/12 на лёгком дениме); тонкая погнётся или сломается." },
+    stabiliser: { type: "cut-away", weight: "средняя, 2 oz (60 г/м²)", note: "Отрывная допустима на тяжёлом нерстяжимом дениме." },
     topping: "none",
-    hooping: ["Hoop drum-tight; thick seams should not sit under the design."],
+    hooping: ["Натяните как барабан; толстые швы не под рисунком."],
     engine: { pullCompFactor: 1, densityFactor: 1, underlayBias: 0.85, zigzagUnderlay: true, fillPullCompMm: 0.2, minSatinFloorMm: 0 },
     sources: ["CAL denim density 0.35-0.45 (0.40 used)", "UNVERIFIED denim needle and underlay bias"],
   },
   towel: {
     id: "towel",
-    label: "Towel / terry / fleece",
-    description: "Pile fabric. Stitches sink into the loops, so fine lines vanish; use bolder shapes and a see-through topping.",
-    needle: { size: "75/11", type: "sharp", note: "80/12 if the pile is deep." },
-    stabiliser: { type: "tear-away", weight: "medium", note: "Plus a layer of wash-away topping on top so the thread sits above the pile." },
+    label: "Полотенце / махра / флис",
+    description: "Ворсовая ткань. Стежки уходят в петли — тонкие линии пропадают; берите крупнее формы и водорастворимый верхний слой.",
+    needle: { size: "75/11", type: "sharp", note: "80/12 при глубоком ворсе." },
+    stabiliser: { type: "tear-away", weight: "средняя", note: "Плюс смываемый верхний слой, чтобы нить лежала над ворсом." },
     topping: "water-soluble",
-    hooping: ["Hoop the stabiliser and fabric together without crushing the pile.", "Lay the water-soluble topping over the area before sewing and tear it away after."],
+    hooping: ["Закрепите подложку и ткань вместе, не придавливая ворс.", "Положите водорастворимый слой сверху перед вышивкой и снимите после."],
     engine: { pullCompFactor: 1.5, densityFactor: 1.6, underlayBias: 0.75, zigzagUnderlay: true, fillPullCompMm: 0.35, minSatinFloorMm: 2 },
     sources: ["CAL terry density 0.55-0.70 (0.64 used), heavy zig-zag + topping", "EH-THEORY", "UNVERIFIED pull factor 1.5"],
   },
   leather: {
     id: "leather",
-    label: "Leather / faux leather / vinyl",
-    description: "Every needle hole is permanent. Looser stitching and light underlay so it does not turn into a perforated line.",
-    needle: { size: "75/11", type: "leather/wedge", note: "A sharp or leather needle; not heavy-duty, to avoid big holes." },
-    stabiliser: { type: "tear-away", weight: "medium", note: "Tear-away only: cut-away backing makes the piece stiff and the cut edge can show." },
+    label: "Кожа / экокожа / винил",
+    description: "Каждое отверстие от иглы навсегда. Реже стежки и лёгкая подложка, чтобы не получилась перфорация.",
+    needle: { size: "75/11", type: "leather/wedge", note: "Острая или кожаная игла, не тяжёлая — меньше отверстий." },
+    stabiliser: { type: "tear-away", weight: "средняя", note: "Только отрывная: отрезаемая дубеет и виден срез." },
     topping: "none",
-    hooping: ["Do not hoop leather, the hoop leaves a permanent ring: float it on sticky stabiliser and hold with clips or tape.", "Test on an offcut: you cannot unpick without leaving holes."],
+    hooping: ["Кожу в обруч не закрепляйте — остаётся кольцо: на клеевой подложке, зажимами или лентой.", "Пробная вышивка на обрезке: распороть без следов нельзя."],
     engine: { pullCompFactor: 0.8, densityFactor: 1.3, underlayBias: 1.3, zigzagUnderlay: false, fillPullCompMm: 0.15, minSatinFloorMm: 1.5 },
     sources: ["CAL leather density 0.45-0.60 (0.52 used)", "UNVERIFIED pull factor and underlay bias"],
   },
@@ -198,9 +198,9 @@ export interface ThreadPreset {
 export const THREAD_WEIGHTS: Readonly<Record<ThreadWeight, ThreadPreset>> = {
   40: {
     weight: 40,
-    label: "40 wt (standard)",
-    description: "The normal embroidery thread. Good cover on columns and fills; letters from about 6 mm tall; 60 wt from about 4 mm.",
-    needle: "75/11 for most cloth (70/10 on lining)",
+    label: "40 нитей (стандарт)",
+    description: "Обычная вышивальная нить. Хорошее покрытие колонок и заливок; буквы от около 6 мм; 60 нитей — от около 4 мм.",
+    needle: "75/11 на большинстве тканей (70/10 на подкладке)",
     densityFactor: 1,
     premiumMinSatinMm: DEFAULTS.satin.minWidthMm.premium40,
     minLetterHeightMm: DEFAULTS.satin.minCapHeightMm.w40,
@@ -208,9 +208,9 @@ export const THREAD_WEIGHTS: Readonly<Record<ThreadWeight, ThreadPreset>> = {
   },
   60: {
     weight: 60,
-    label: "60 wt (fine)",
-    description: "Thinner thread for small, crisp detail. Satin density 0.35 mm instead of 0.40 (about 12 % closer) and finer columns are allowed. Do not swap it into a 40 wt file without redigitizing: coverage drops.",
-    needle: "65/9 or 70/10 (75/11 on tougher cloth)",
+    label: "60 нитей (тонкая)",
+    description: "Тоньше — для мелкой чёткой детали. Плотность сатина 0,35 мм вместо 0,40 (примерно на 12 % плотнее), допускаются более узкие колонки. Не подставляйте в файл под 40 нитей без переоцифровки: покрытие падает.",
+    needle: "65/9 или 70/10 (75/11 на плотной ткани)",
     densityFactor: 0.875,
     premiumMinSatinMm: DEFAULTS.satin.minWidthMm.premium60,
     minLetterHeightMm: DEFAULTS.satin.minCapHeightMm.w60,
@@ -233,15 +233,15 @@ export interface QualityPreset {
 export const QUALITIES: Readonly<Record<Quality, QualityPreset>> = {
   standard: {
     quality: "standard",
-    label: "Standard",
-    summary: "The basic auto-digitize settings: a fixed 0.40 mm density and underlay by column width, thin strokes sewn as a single running line. Quick and predictable.",
+    label: "Стандарт",
+    summary: "Базовые настройки авто-оцифровки: фиксированная плотность 0,40 мм и подложка по ширине колонки, тонкие штрихи — одной беговой линией. Быстро и предсказуемо.",
     stitchCountMultiplier: 1,
   },
   premium: {
     quality: "premium",
-    label: "Premium",
+    label: "Премиум",
     summary:
-      "Settings a professional digitizer would use: spacing and pull compensation follow each column's width, underlay is chosen by width, fine strokes become narrow satin instead of a faint line, fills get edge-walk and cross underlay, and columns that meet are trimmed so they overlap a hair instead of stacking.",
+      "Настройки профессионального оцифровщика: шаг и компенсация стягивания по ширине колонки, подложка по ширине, тонкие штрихи — узкий сатин вместо бледной линии, у заливок обход края и поперечная подложка, стыкующиеся колонки подрезаются с лёгким нахлёстом.",
     stitchCountMultiplier: 1.3,
   },
 };
@@ -364,20 +364,20 @@ export function resolveSewingSetup(input: SewingSetupInput = {}): SewingSetup {
   };
 
   const checklist = [
-    `Fabric: ${fabric.label}. ${fabric.description}`,
-    `Needle: ${fabric.needle.size} ${fabric.needle.type}${weight === 60 ? ` (for 60 wt thread: ${thread.needle})` : ""}. ${fabric.needle.note} Start with a fresh one.`,
-    `Stabiliser: ${fabric.stabiliser.type}, ${fabric.stabiliser.weight}. ${fabric.stabiliser.note}`,
-    fabric.topping === "water-soluble" ? "Topping: lay a sheet of water-soluble topping over the area so the stitches do not sink into the pile." : "Topping: none needed.",
-    ...fabric.hooping.map((h) => `Hooping: ${h}`),
-    `Thread: ${thread.label} on top${weight === 60 ? "; match the bobbin to it (60 wt bobbin)" : "; a 60 wt bobbin thread is the usual match"}. Check there is a little bobbin thread showing on the back of the satin.`,
-    "Test first: sew once on an offcut of the same cloth and stabiliser, then check the hairlines, the crotch of the W and the joins before the real piece.",
-    "Slow the machine down for the first run (about 600-700 stitches per minute) and watch the first minute.",
+    `Ткань: ${fabric.label}. ${fabric.description}`,
+    `Игла: ${fabric.needle.size} ${fabric.needle.type}${weight === 60 ? ` (для нити 60 нитей: ${thread.needle})` : ""}. ${fabric.needle.note} Начните с новой.`,
+    `Подложка: ${fabric.stabiliser.type}, ${fabric.stabiliser.weight}. ${fabric.stabiliser.note}`,
+    fabric.topping === "water-soluble" ? "Верхний слой: положите водорастворимую плёнку на зону, чтобы стежки не ушли в ворс." : "Верхний слой: не нужен.",
+    ...fabric.hooping.map((h) => `Закрепление: ${h}`),
+    `Нить: ${thread.label} сверху${weight === 60 ? "; в шпульке такая же (60 нитей)" : "; в шпульке обычно нить 60 нитей"}. На изнанке сатина должна слегка просвечивать нить шпульки.`,
+    "Сначала пробный проход на обрезке той же ткани и подложки: проверьте тонкие линии, «ножку» W и стыки, затем основное изделие.",
+    "На первом проходе снизьте скорость (около 600–700 стежков в минуту) и проследите первую минуту.",
   ];
 
-  const summary = `${q.label} on ${fabric.label.toLowerCase()} with ${thread.label}: ${
+  const summary = `${q.label}, ${fabric.label.toLowerCase()}, ${thread.label}: ${
     premium
-      ? `satin density ${engine.satinDensityMediumMm}-${engine.satinDensityNarrowMm} mm by width, narrowest column ${engine.minSatinWidthMm} mm, underlay chosen by width.`
-      : `a fixed ${engine.satinDensityStandardMm} mm satin density` + (fe.pullCompFactor !== 1 ? ` with ${Math.round(fe.pullCompFactor * 100)} % pull compensation.` : ".")
+      ? `плотность сатина ${engine.satinDensityMediumMm}–${engine.satinDensityNarrowMm} мм по ширине, узкая колонка от ${engine.minSatinWidthMm} мм, подложка по ширине.`
+      : `фиксированная плотность сатина ${engine.satinDensityStandardMm} мм` + (fe.pullCompFactor !== 1 ? `, компенсация стягивания ${Math.round(fe.pullCompFactor * 100)} %.` : ".")
   }`;
 
   return { input: { fabric: fabricId, threadWeight: weight, quality }, fabric, thread, quality: q, engine, checklist, summary };
@@ -402,8 +402,8 @@ export function letterHeightWarning(heightMm: number, threadWeight: ThreadWeight
   if (heightMm >= min - 1e-6) return null;
   const fmt = (n: number) => String(Math.round(n * 10) / 10);
   return weight === 40
-    ? `Letters under ${min} mm tall fill in with 40 wt thread (now ${fmt(heightMm)} mm). Make them taller, or switch the Sewing setup to 60 wt thread (good from ${minLetterHeightFor(60)} mm).`
-    : `Letters under ${min} mm tall fill in even with 60 wt thread (now ${fmt(heightMm)} mm). Make them taller.`;
+    ? `Буквы ниже ${min} мм сливаются с нитью 40 нитей (сейчас ${fmt(heightMm)} мм). Увеличьте высоту или в настройках вышивки выберите нить 60 нитей (от ${minLetterHeightFor(60)} мм).`
+    : `Буквы ниже ${min} мм сливаются даже с нитью 60 нитей (сейчас ${fmt(heightMm)} мм). Увеличьте высоту.`;
 }
 
 export const FABRIC_IDS: readonly FabricId[] = Object.keys(FABRICS) as FabricId[];

@@ -138,13 +138,13 @@ export function BeforeYouSew() {
   return (
     <section className="before-sew" aria-labelledby={`${uid}-title`}>
       <div className="before-sew-head">
-        <h3 id={`${uid}-title`}>Before you sew</h3>
+        <h3 id={`${uid}-title`}>Перед вышивкой</h3>
         <Hint id="sewing.checklist" />
         <span className="muted small" aria-live="polite">
           {done} of {all.length} ticked
         </span>
         <span className="spacer" />
-        <button onClick={() => void copy()}>Copy as text</button>
+        <button onClick={() => void copy()}>Копировать текстом</button>
       </div>
       {copied && (
         <p className={`small ${copied === "failed" ? "error" : "muted"}`} role="status">
@@ -156,9 +156,9 @@ export function BeforeYouSew() {
           {hiddenLayerNote}
         </p>
       )}
-      <dl className="stats before-sew-stats" aria-label="Sewing facts">
+      <dl className="stats before-sew-stats" aria-label="Данные о вышивке">
         <div>
-          <dt>Stitches</dt>
+          <dt>Стежки</dt>
           <dd>{facts ? facts.stitchCount.toLocaleString() : "…"}</dd>
         </div>
         <div>
@@ -173,7 +173,7 @@ export function BeforeYouSew() {
         )}
       </dl>
       {advice && (
-        <section className="speed-advice" aria-label="Machine speed">
+        <section className="speed-advice" aria-label="Скорость машины">
           <p>
             Set your machine to <strong>{advice.spm}</strong> stitches a minute ({advice.reasons.join(", ")}).
           </p>
@@ -184,14 +184,14 @@ export function BeforeYouSew() {
         </section>
       )}
       <StitchSafetyCard />
-      <ul className="sew-list" aria-label="Setup checklist">
+      <ul className="sew-list" aria-label="Чек-лист настройки">
         {[...items.setup, items.hoop].map(row)}
       </ul>
-      <h4>Threads, in sewing order</h4>
+      <h4>Нити в порядке вышивки</h4>
       {items.threads.length === 0 ? (
-        <p className="muted small">No threads yet.</p>
+        <p className="muted small">Нитей пока нет.</p>
       ) : (
-        <ul className="sew-list" aria-label="Threads in sewing order">
+        <ul className="sew-list" aria-label="Нити в порядке вышивания">
           {items.threads.map(row)}
         </ul>
       )}

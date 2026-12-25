@@ -1,7 +1,7 @@
 ---
 id: "learning-aids"
-title: "Helpers inside Lilo: tour, strip, hints and warnings"
-summary: "How the first-launch tour, the five-step workflow strip, the ? hints and the warnings tray work, and how to turn them off."
+title: "Подсказки в Lilo: тур, полоса, hints и предупреждения"
+summary: "Как работают тур при первом запуске, пятиступенчатая полоса, подсказки ? и лоток предупреждений и как их отключить."
 section: "getting-started"
 order: 7
 keywords: ["tour", "stepper", "workflow", "hints", "warnings", "tray", "replay", "help", "coach", "tip"]
@@ -9,54 +9,54 @@ appContext: ["panel.stepper", "panel.warnings", "panel.help"]
 status: "ready"
 ---
 
-# Helpers inside Lilo: tour, strip, hints and warnings
+# Подсказки в Lilo: тур, полоса, hints и предупреждения
 
-Lilo has four helpers. All of them are quiet. None of them stops you from working.
+В Lilo четыре помощника. Все ненавязчивы. Ни один не мешает работать.
 
-## The first-launch tour
+## Тур при первом запуске
 
-The first time you open Lilo, a friendly host asks what you want to make:
+При первом открытии Lilo подсказчик спрашивает, что хотите сделать:
 
-- a **picture**,
-- a drawing **from scratch**,
-- a **monogram**, or
-- an **existing file**.
+- **картинку**,
+- рисунок **с нуля**,
+- **монограмму** или
+- **готовый файл**.
 
-Each choice shows a few short tips that point at the real buttons. A tip moves on when you do the thing it asks, so you learn by doing. You can **Skip** at any time. Lilo remembers that you finished or skipped, and does not show it again.
+Каждый вариант показывает короткие подсказки на реальные кнопки. Подсказка уходит, когда вы делаете запрошенное — учитесь действием. **Skip** в любой момент. Lilo запомнит завершение или пропуск и больше не покажет.
 
-To see it again, open **Help** and press **Replay the tour**.
+Снова: **Help** → **Replay the tour**.
 
-## The workflow strip
+## Полоса рабочего процесса
 
-Five steps sit across the top of the editor.
+Пять шагов вверху редактора.
 
-1. **Get a design** ticks when the canvas has something on it.
-2. **Size and hoop** ticks when the design fits the hoop.
-3. **Stitches** ticks when Lilo sees no stitch quality problems.
-4. **Preview** ticks when you have played the stitches or looked at the realistic view.
-5. **Send** ticks when you have exported or sent the design.
+1. **Get a design** — когда на холсте есть содержимое.
+2. **Size and hoop** — когда дизайн в пяльцах.
+3. **Stitches** — когда Lilo не видит проблем качества стежков.
+4. **Preview** — когда проиграли стежки или смотрели реалистичный вид.
+5. **Send** — когда экспортировали или отправили дизайн.
 
-Click any step. The panel for that step opens and a small tip card explains what to do.
+Щелчок по шагу открывает панель шага и карточку с объяснением.
 
 ## Hints
 
-A small round **?** sits next to almost every control. Click it, or tab to it and press Enter. A card shows:
+Круглый **?** рядом почти с каждым элементом. Щелчок или Tab + Enter. Карточка показывает:
 
-- **What it does** in a few words,
+- **What it does** кратко,
 - **When to change it**,
-- a **typical value**, and
-- a **Read more** link to the full guide page.
+- **typical value** и
+- **Read more** на полную страницу руководства.
 
-Press **Esc** to close it.
+**Esc** — закрыть.
 
-## The warnings tray
+## Лоток предупреждений
 
-When Lilo spots something that may sew badly, a note appears in a small tray in the right-hand column, under the Sewing setup card. For example: your design is bigger than the hoop, or your letters are too small for the thread. Each note has a button that fixes it in one click, or a link to read more. You can dismiss a note. It stays dismissed until the problem changes.
+Когда Lilo замечает возможную проблему при шитье, заметка появляется в лотке справа под карточкой Sewing setup. Например: дизайн больше пялиц или буквы слишком малы для нити. У каждой заметки кнопка исправления в один щелчок или ссылка «подробнее». Заметку можно закрыть. Она остаётся закрытой, пока проблема не изменится.
 
-Read [What the warnings mean](warnings-explained.md).
+См. [What the warnings mean](warnings-explained.md).
 
-## Opening Help from anywhere
+## Справка откуда угодно
 
-- Click **Help** at the top of the window.
-- Press **⌘?** on Mac or **Ctrl+?** on Windows and Linux.
-- Click any **?** and then **Read more**.
+- **Help** вверху окна.
+- **⌘?** на Mac или **Ctrl+?** в Windows и Linux.
+- Любой **?** → **Read more**.

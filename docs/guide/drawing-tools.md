@@ -1,7 +1,7 @@
 ---
 id: "drawing-tools"
-title: "Drawing tools"
-summary: "Every tool in the bottom toolbar, with its key, what it does and when to use it."
+title: "Инструменты рисования"
+summary: "Каждый инструмент на нижней панели: клавиша, назначение и когда использовать."
 section: "digitizing"
 order: 3
 keywords: ["tools", "draw", "pen", "circle", "rectangle", "open shape", "closed shape", "satin blocks", "manual stitch", "measure", "pan", "select", "toolbar", "crest", "patch"]
@@ -9,41 +9,41 @@ appContext: ["panel.toolbar", "tool.select", "tool.pan", "tool.measure", "tool.o
 status: "ready"
 ---
 
-# Drawing tools
+# Инструменты рисования
 
-The floating toolbar at the bottom of the canvas holds the tools. Press the key to switch tools. Press **⌘K** to search for any tool by name.
+На плавающей панели внизу холста — инструменты. Клавиша переключает инструмент. **⌘K** — поиск любого инструмента по имени.
 
-![The toolbar with each tool labelled](screenshots/toolbar.png)
+![Панель с подписанными инструментами](screenshots/toolbar.png)
 
-## Moving around
+## Навигация
 
-- **Select (S).** Click to select a shape. Drag to move it. Drag on empty space to box-select. **Shift** adds to the selection.
-- **Pan (Space).** Drag to move the view. Hold **Space** to pan with any tool.
-- **Measure (M).** Drag between two points to read the distance in millimetres. Use it to check a crest against a hoop.
+- **Select (S).** Щелчок — выделить фигуру. Перетаскивание — переместить. По пустому месту — рамкой. **Shift** добавляет к выделению.
+- **Pan (Space).** Перетаскивание двигает вид. **Space** — панорама с любым инструментом.
+- **Measure (M).** Перетащите между двумя точками — расстояние в миллиметрах. Проверка герба относительно пялец.
 
-## Drawing shapes
+## Рисование фигур
 
-- **Open shape (1).** Click to add points. Right-click or double-click for a curve point. **Enter** finishes. **Esc** cancels. Good for a stem or a border line.
-- **Closed shape (2).** Like Open shape, but the outline closes into a fill. Click the first point or press **Enter** to close. Good for a leaf or a badge outline.
-- **Circle (3).** Drag a box for an ellipse. Hold **Ctrl** for a perfect circle. Good for a round hat patch.
-- **Rectangle (4).** Drag a box. Hold **Ctrl** for a square.
-- **Pen (5).** Draw freehand. Lilo smooths the line when you let go. Finish near the start to close it.
-- **Satin blocks (6).** Click the left edge, then the right edge, and repeat along the column. **Enter** finishes. You control the exact slant of each stitch block. Good for a curved border or a leaf.
-- **Manual stitch (7).** Click to place each stitch exactly where you want the needle. **Enter** finishes. Use it for small touch-ups.
+- **Open shape (1).** Щелчки добавляют точки. Правый щелчок или двойной — точка кривой. **Enter** завершает. **Esc** отменяет. Для стебля или линии контура.
+- **Closed shape (2).** Как Open shape, но контур замыкается в заливку. Щелчок по первой точке или **Enter** — замыкание. Для листа или контура значка.
+- **Circle (3).** Рамкой — эллипс. **Ctrl** — идеальный круг. Для круглой нашивки на кепке.
+- **Rectangle (4).** Рамкой. **Ctrl** — квадрат.
+- **Pen (5).** Рисование от руки. Lilo сглаживает линию, когда отпускаете. Замкните у начала, чтобы закрыть.
+- **Satin blocks (6).** Щелчок по левому краю, затем по правому, так по колонке. **Enter** завершает. Точный наклон каждого блока стежков. Для изогнутого контура или листа.
+- **Manual stitch (7).** Щелчки ставят каждый стежок точно под иглой. **Enter** завершает. Для мелкой правки.
 
-## Words and pictures
+## Текст и картинки
 
-- **Text (T).** Click where the text goes, then type in the panel. Read [Lettering](lettering-fonts.md).
-- **Click to stitch (K).** Read [Click to stitch](click-to-stitch.md).
+- **Text (T).** Щелчок, где нужен текст, затем ввод на панели. См. [Lettering](lettering-fonts.md).
+- **Click to stitch (K).** См. [Click to stitch](click-to-stitch.md).
 
-## The drawing colour
+## Цвет рисования
 
-The coloured dot in the toolbar is the thread your **next** shape will use. Select a shape to change its own colour.
+Цветная точка на панели — нить для **следующей** фигуры. Выделите фигуру, чтобы сменить её цвет.
 
-## Undo and redo
+## Отмена и повтор
 
-**⌘Z** undoes the last step. **⇧⌘Z** redoes it. Sliders merge into one undo step, so one **⌘Z** undoes a whole drag.
+**⌘Z** отменяет последний шаг. **⇧⌘Z** повторяет. Ползунки сливаются в один шаг отмены — один **⌘Z** отменяет весь перетаскивание.
 
-## A tip for a round patch
+## Совет для круглой нашивки
 
-For a 50 mm hat patch, draw a **Circle** and set **Style** to **Outlined**. Choose the **Satin** run type with a width of 3 mm for the border. Then add a filled circle inside. Read [Run types](run-types.md).
+Для нашивки 50 мм на кепке нарисуйте **Circle**, **Style** — **Outlined**. **Satin** с шириной 3 мм для контура. Внутри — залитый круг. См. [Run types](run-types.md).

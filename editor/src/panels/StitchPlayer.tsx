@@ -50,7 +50,7 @@ export function StitchPlayerBar({ player, planResult, emptyText }: { player: Pla
 
   if (!plan || !planResult || total === 0) {
     return (
-      <div className="player player-empty" role="group" aria-label="Stitch player">
+      <div className="player player-empty" role="group" aria-label="Воспроизведение стежков">
         <span className="muted">{emptyText}</span>
       </div>
     );
@@ -61,13 +61,13 @@ export function StitchPlayerBar({ player, planResult, emptyText }: { player: Pla
   const shown = Math.max(0, Math.min(total, Math.floor(snap.index)));
 
   return (
-    <div className="player" role="group" aria-label="Stitch player">
+    <div className="player" role="group" aria-label="Воспроизведение стежков">
       {snap.stop && stopThread && (
         <div className="swap-card" role="alertdialog" aria-label="Colour change">
           <span className="swatch large" style={{ background: stopThread.hex }} aria-hidden="true" />
           <div className="swap-text">
-            <strong>Swap to {threadLabel(stopThread)}</strong>
-            <span className="muted small">Colour change {snap.stop.threadIndex} of {stats.colorChanges}</span>
+            <strong>Сменить на {threadLabel(stopThread)}</strong>
+            <span className="muted small">Смена цвета {snap.stop.threadIndex} из {stats.colorChanges}</span>
           </div>
           <label className="check">
             <input type="checkbox" checked={snap.autoContinue} onChange={(e) => player.setAutoContinue(e.target.checked)} /> Auto-continue

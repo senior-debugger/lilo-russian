@@ -1,10 +1,10 @@
 import { OPEN_EXTENSIONS } from "../io/stitchFiles";
 import type { Platform } from "./types";
 
-const unavailable = (what: string) => new Error(`${what} is not available in browser`);
+const unavailable = (what: string) => new Error(`${what} недоступно в браузере`);
 
 /**
- * Browser stub. Machine access needs the desktop app, so those methods throw. File save/open use
+ * Browser stub. Машина access needs the desktop app, so those methods throw. File save/open use
  * plain web APIs (download link / file input) so `pnpm dev` in a browser can still export.
  */
 export const browserPlatform: Platform = {
@@ -13,7 +13,7 @@ export const browserPlatform: Platform = {
   savedMachines: () => Promise.reject(unavailable("savedMachines")),
   sendToMachine: () => Promise.reject(unavailable("sendToMachine")),
 
-  ocrImage: () => Promise.reject(new Error("unsupported: text recognition needs the desktop app")),
+  ocrImage: () => Promise.reject(new Error("Распознавание текста доступно только в десктопном приложении")),
   listRecentProjects: () => Promise.resolve([]),
   recordRecent: () => Promise.resolve(),
   onOpenFile: () => () => {},

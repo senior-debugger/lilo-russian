@@ -1,7 +1,7 @@
 ---
 id: "standard-vs-premium"
-title: "Standard or Premium quality"
-summary: "What changes when you pick Premium, how many more stitches it makes and when it is worth it."
+title: "Качество Standard или Premium"
+summary: "Что меняется при Premium, насколько больше стежков и когда это оправдано."
 section: "stitches"
 order: 5
 keywords: ["standard", "premium", "quality", "density", "underlay", "hairline", "stitch count", "auto digitize"]
@@ -9,42 +9,42 @@ appContext: ["panel.digitize", "panel.sewing-setup"]
 status: "ready"
 ---
 
-# Standard or Premium quality
+# Качество Standard или Premium
 
-**Quality** is one of three choices in the Sewing setup. It changes how carefully Lilo digitizes.
+**Quality** — один из трёх выборов в Sewing setup. Влияет на то, насколько тщательно Lilo оцифровывает.
 
 ## Standard
 
-- A fixed satin density of 0.40 mm.
-- Underlay chosen by column width.
-- Thin strokes become a single running line.
-- Quick and predictable.
+- Фиксированная плотность атласа 0,40 мм.
+- Подложка по ширине колонки.
+- Тонкие штрихи — один беговой стежок.
+- Быстро и предсказуемо.
 
 ## Premium
 
-- Spacing and pull compensation follow each column's width.
-- Fine strokes sew as narrow satin, not as a faint line.
-- Fills get edge walk and cross underlay.
-- Columns that meet overlap slightly, so no gap shows.
-- Tiny stitches are merged a little more aggressively (0.6 mm minimum instead of 0.5 mm).
+- Шаг и компенсация стягивания по ширине каждой колонки.
+- Тонкие штрихи — узкий атлас, не бледная линия.
+- У заливок — edge walk и cross подложка.
+- Стыкующиеся колонки слегка перекрываются — без щели.
+- Крошечные стежки сливаются чуть агрессивнее (минимум 0,6 мм вместо 0,5 мм).
 
-## The cost
+## Цена
 
-Premium usually makes about 1.2 to 1.6 times as many stitches as Standard. That means a longer sew. It varies by design.
+Premium обычно даёт примерно в 1,2–1,6 раза больше стежков, чем Standard. Дольше шить. Зависит от дизайна.
 
-## When to choose which
+## Когда что выбирать
 
-| Design | Pick |
+| Дизайн | Выбор |
 | --- | --- |
-| A logo with hairline serifs, like the Kadwood wordmark | Premium |
-| A quick test, or a bold simple shape | Standard |
-| Tiny text | Premium with 60 wt thread |
-| A big fill with no fine detail | Standard |
+| Логотип с тонкими засечками, как Kadwood | Premium |
+| Быстрый тест или простая крупная форма | Standard |
+| Очень мелкий текст | Premium и нить 60 wt |
+| Большая заливка без мелочей | Standard |
 
-## Changing quality later
+## Смена качества позже
 
-Open the **Sewing setup** card and pick the other quality. Lilo updates shapes it made itself. It keeps anything you edited by hand. One undo step goes back.
+Откройте карточку **Sewing setup** и выберите другое качество. Lilo обновит то, что сделал сам. Ручные правки останутся. Одна отмена вернёт назад.
 
-## Related
+## См. также
 
-[Sewing setup](sewing-setup.md), [Sewing setup presets](sewing-presets.md)
+[Настройки шитья](sewing-setup.md), [Пресеты настроек шитья](sewing-presets.md)

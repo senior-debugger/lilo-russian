@@ -17,13 +17,23 @@ export interface MarkdownProps {
   onExternal?: (url: string) => void;
 }
 
-export const headingSlug = (text: string): string =>
-  text
+const parseHeading = (raw: string): { text: string; slug: string } => {
+  let text = raw.replace(/\*\*/g, "");
+  const explicit = /\s*\{#([a-z0-9-]+)\}\s*$/.exec(text);
+  if (explicit) {
+    text = text.slice(0, explicit.index).trim();
+    return { text, slug: explicit[1] };
+  }
+  const slug = text
     .toLowerCase()
     .replace(/`|\*|_/g, "")
     .replace(/[^a-z0-9 \-]/g, "")
     .trim()
     .replace(/ +/g, "-");
+  return { text, slug };
+};
+
+export const headingSlug = (text: string): string => parseHeading(text).slug;
 
 type Block =
   | { kind: "heading"; level: number; text: string }
@@ -61,7 +71,8 @@ export function parseBlocks(source: string): Block[] {
     }
     const h = /^(#{1,4})\s+(.+?)\s*$/.exec(line);
     if (h) {
-      out.push({ kind: "heading", level: h[1].length, text: h[2] });
+      const { text } = parseHeading(h[2]);
+      out.push({ kind: "heading", level: h[1].length, text });
       i++;
       continue;
     }
@@ -111,7 +122,7 @@ function Image({ alt, src }: { alt: string; src: string }) {
   const shot = src.startsWith("screenshots/") ? screenshotUrl(src) : undefined;
   if (shot) return <img className="guide-diagram guide-screenshot" src={shot} alt={alt} loading="lazy" />;
   return (
-    <span className="guide-shot" role="img" aria-label={`${alt} (screenshot not captured yet)`}>
+    <span className="guide-shot" role="img" aria-label={`${alt} (снимок экрана ещё не добавлен)`}>
       <span aria-hidden="true">{alt}</span>
     </span>
   );
@@ -143,7 +154,7 @@ function Link({ text, href, props }: { text: string; href: string; props: Markdo
     return (
       <a href={href} rel="noreferrer noopener" onClick={(e) => (e.preventDefault(), props.onExternal?.(href))}>
         {text}
-        <span className="sr-only"> (opens in your browser)</span>
+        <span className="sr-only"> (откроется в браузере)</span>
       </a>
     );
   }
@@ -187,7 +198,7 @@ export function Markdown(props: MarkdownProps) {
           }
           case "table":
             return (
-              <div className="guide-table" key={i} role="region" tabIndex={0} aria-label="Table">
+              <div className="guide-table" key={i} role="region" tabIndex={0} aria-label="Таблица">
                 <table>
                   <thead>
                     <tr>

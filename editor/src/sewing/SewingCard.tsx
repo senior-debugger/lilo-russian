@@ -29,13 +29,13 @@ export function SewingCard() {
   const [result, setResult] = useState<ApplyResult | null>(null);
   const auto = state.design ? autoObjectCount(state.design) : 0;
 
-  const change = (patch: { fabric?: FabricId; threadWeight?: ThreadWeight; quality?: Quality }) => setResult(actions.setSewing(patch));
+  const change = (patch: { fabric?: FabricId; threadWeight?: ThreadWeight; quality?: Качество }) => setResult(actions.setSewing(patch));
   const chip = sewingChip(resolved.fabric.label, sewing.threadWeight, resolved.quality.label, hoop);
 
   return (
-    <section className="sewing-card" aria-label="Sewing setup">
+    <section className="sewing-card" aria-label="Настройки вышивки">
       <div className="with-hint">
-      <button className="sewing-chip" aria-expanded={open} aria-controls="sewing-card-body" onClick={() => setSewingOpen(!open)} title="What you are sewing on and with" data-tour="sewing-chip">
+      <button className="sewing-chip" aria-expanded={open} aria-controls="sewing-card-body" onClick={() => setSewingOpen(!open)} title="Ткань, нить, качество и пяльцы" data-tour="sewing-chip">
         <span className="sewing-chip-text">{chip}</span>
         <span className="sewing-chip-caret" aria-hidden="true">
           {open ? "▴" : "▾"}
@@ -47,9 +47,9 @@ export function SewingCard() {
         <div className="sewing-body" id="sewing-card-body">
           <label className="field">
             <span className="field-row">
-              Fabric <Hint id="sewing.fabric" />
+              Ткань <Hint id="sewing.fabric" />
             </span>
-            <select aria-label="Fabric" value={sewing.fabric} onChange={(e) => change({ fabric: e.target.value as FabricId })}>
+            <select aria-label="Ткань" value={sewing.fabric} onChange={(e) => change({ fabric: e.target.value as FabricId })}>
               {FABRIC_IDS.map((f) => (
                 <option key={f} value={f} title={FABRICS[f].description}>
                   {FABRICS[f].label}
@@ -60,9 +60,9 @@ export function SewingCard() {
           </label>
           <label className="field">
             <span className="field-row">
-              Thread weight <Hint id="sewing.thread-weight" />
+              Толщина нити <Hint id="sewing.thread-weight" />
             </span>
-            <select aria-label="Thread weight" value={sewing.threadWeight} onChange={(e) => change({ threadWeight: Number(e.target.value) as ThreadWeight })}>
+            <select aria-label="Толщина нити" value={sewing.threadWeight} onChange={(e) => change({ threadWeight: Number(e.target.value) as ThreadWeight })}>
               {THREAD_WEIGHT_IDS.map((w) => (
                 <option key={w} value={w} title={THREAD_WEIGHTS[w].description}>
                   {THREAD_WEIGHTS[w].label}
@@ -73,9 +73,9 @@ export function SewingCard() {
           </label>
           <label className="field">
             <span className="field-row">
-              Quality <Hint id="sewing.quality" />
+              Качество <Hint id="sewing.quality" />
             </span>
-            <select aria-label="Quality" value={sewing.quality} onChange={(e) => change({ quality: e.target.value as Quality })}>
+            <select aria-label="Качество" value={sewing.quality} onChange={(e) => change({ quality: e.target.value as Качество })}>
               {QUALITY_IDS.map((q) => (
                 <option key={q} value={q} title={QUALITIES[q].summary}>
                   {QUALITIES[q].label}
@@ -86,23 +86,23 @@ export function SewingCard() {
           </label>
           <div className="field">
             Hoop
-            <button className="hoop-button" onClick={() => setHoopView({ pickerOpen: true })} aria-label={`Hoop: ${hoop.name}, ${fmtSize(hoop)}. Change`}>
+            <button className="hoop-button" onClick={() => setHoopView({ pickerOpen: true })} aria-label={`Пяльцы: ${hoop.name}, ${fmtSize(hoop)}. Изменить`}>
               <span className="hoop-button-icon" aria-hidden="true" data-shape={hoop.shape ?? "rect"} />
               <span className="hoop-button-name">{hoop.name}</span>
               <span className="muted small">{fmtSize(hoop)}</span>
             </button>
           </div>
 
-          <dl className="sewing-facts" aria-label="What this setup calls for">
-            <dt>Needle</dt>
+          <dl className="sewing-facts" aria-label="Рекомендации для этой настройки">
+            <dt>Игла</dt>
             <dd>
               {resolved.fabric.needle.size} {resolved.fabric.needle.type}
             </dd>
-            <dt>Stabiliser</dt>
+            <dt>Стабилизатор</dt>
             <dd>
               {resolved.fabric.stabiliser.type}, {resolved.fabric.stabiliser.weight}
             </dd>
-            <dt>Topping</dt>
+            <dt>Верхняя плёнка</dt>
             <dd>{resolved.fabric.topping === "water-soluble" ? "water-soluble" : "none"}</dd>
           </dl>
           <p className="muted small">{resolved.summary}</p>
@@ -110,11 +110,11 @@ export function SewingCard() {
           {result && state.design && (
             <p className="small" role="status">
               {auto === 0
-                ? "Saved. Nothing in this design came from Auto digitize, so no shapes changed."
-                : `${result.updated} shape${result.updated === 1 ? "" : "s"} updated${result.kept > 0 ? `; ${result.kept} value${result.kept === 1 ? "" : "s"} you set by hand kept` : ""}. Undo brings the old setup back.`}
+                ? "Сохранено. В дизайне нет авто-оцифровки — фигуры не менялись."
+                : `${result.updated} фигур${result.updated === 1 ? "а обновлена" : " обновлено"}${result.kept > 0 ? `; ${result.kept} значени${result.kept === 1 ? "е" : "й"}, заданных вручную, сохранено` : ""}. Отмена вернёт прежние настройки.`}
             </p>
           )}
-          <p className="muted small">Shapes you drew or edited yourself are never changed. Thin strokes that become narrow satin under Premium only change the next time you digitize.</p>
+          <p className="muted small">Нарисованные и отредактированные вручную фигуры не меняются. Тонкие линии в режиме Premium меняются только при следующей оцифровке.</p>
         </div>
       )}
     </section>

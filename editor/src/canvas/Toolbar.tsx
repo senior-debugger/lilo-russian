@@ -91,7 +91,7 @@ const ICONS: Record<ToolId, ReactNode> = {
 
 /** A tool's tooltip from the guide's hints (one copy source), with the registry text as the fallback. */
 function toolTitle(id: string, label: string, key: string, help: string): string {
-  const k = key.trim() ? ` (${key.toUpperCase()})` : " (Space)";
+  const k = key.trim() ? ` (${key.toUpperCase()})` : " (Пробел)";
   const h = hintById(`tool.${id}`);
   return h ? `${label}${k}: ${h.what} ${h.when}` : `${label}${k}: ${help}`;
 }
@@ -104,7 +104,7 @@ export function Toolbar() {
   const t = (state.threadId && (state.design?.threads.find((x) => x.id === state.threadId) ?? findThread(state.threadId))) || state.design?.threads[0] || defaultThread();
   return (
     // mouse clicks shouldn't leave focus on a button: Space must keep panning afterwards
-    <div className="toolbar" role="toolbar" aria-label="Tools" onMouseDown={(e) => (e.target as HTMLElement).closest("button") && e.preventDefault()}>
+    <div className="toolbar" role="toolbar" aria-label="Инструменты" onMouseDown={(e) => (e.target as HTMLElement).closest("button") && e.preventDefault()}>
       {TOOLS.map((tool) => (
         <button
           key={tool.id}
@@ -122,20 +122,20 @@ export function Toolbar() {
         </button>
       ))}
       <span className="toolbar-sep" aria-hidden="true" />
-      <button className="tool" aria-label="Undo" title={state.undoLabel ? `Undo ${state.undoLabel} (⌘Z)` : "Undo (⌘Z)"} disabled={!state.canUndo} onClick={actions.undo}>
+      <button className="tool" aria-label="Отменить" title={state.undoLabel ? `Отменить: ${state.undoLabel} (⌘Z)` : "Отменить (⌘Z)"} disabled={!state.canUndo} onClick={actions.undo}>
         <I>
           <path d="M9 7L4 12l5 5M4 12h10a6 6 0 010 8h-3" />
         </I>
       </button>
-      <button className="tool" aria-label="Redo" title={state.redoLabel ? `Redo ${state.redoLabel} (⇧⌘Z)` : "Redo (⇧⌘Z)"} disabled={!state.canRedo} onClick={actions.redo}>
+      <button className="tool" aria-label="Повторить" title={state.redoLabel ? `Повторить: ${state.redoLabel} (⇧⌘Z)` : "Повторить (⇧⌘Z)"} disabled={!state.canRedo} onClick={actions.redo}>
         <I>
           <path d="M15 7l5 5-5 5M20 12H10a6 6 0 000 8h3" />
         </I>
       </button>
       <span className="toolbar-sep" aria-hidden="true" />
-      <HintList ids={[...TOOLS.map((t) => `tool.${t.id}`), "tool.undo", "tool.redo", "tool.drawing-colour"]} label="Help: what each tool does" guideId="drawing-tools" name="tool.toolbar-help" />
+      <HintList ids={[...TOOLS.map((t) => `tool.${t.id}`), "tool.undo", "tool.redo", "tool.drawing-colour"]} label="Справка: инструменты" guideId="drawing-tools" name="tool.toolbar-help" />
       <div className="toolbar-colour" ref={colourRef}>
-        <button className="tool colour" aria-label="Drawing colour" aria-expanded={pick} title={`Drawing colour: ${t.brand} ${t.code} ${t.name}`} onClick={() => setPick((v) => !v)}>
+        <button className="tool colour" aria-label="Цвет рисования" aria-expanded={pick} title={`Цвет рисования: ${t.brand} ${t.code} ${t.name}`} onClick={() => setPick((v) => !v)}>
           <span className="swatch" style={{ background: t.hex }} aria-hidden="true" />
         </button>
         {pick && (

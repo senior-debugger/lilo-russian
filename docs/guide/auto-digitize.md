@@ -1,7 +1,7 @@
 ---
 id: "auto-digitize"
-title: "Turn a picture into stitches"
-summary: "Open a logo or sketch and let Lilo trace it, pick thread colours and lay stitches."
+title: "Превратить картинку в стежки"
+summary: "Откройте логотип или эскиз и позвольте Lilo обвести его, подобрать цвета нитей и разложить стежки."
 section: "digitizing"
 order: 1
 keywords: ["auto digitize", "picture", "logo", "image", "png", "jpg", "svg", "trace", "colours", "background", "region", "digitize"]
@@ -9,44 +9,44 @@ appContext: ["panel.digitize"]
 status: "ready"
 ---
 
-# Turn a picture into stitches
+# Превратить картинку в стежки
 
-**Digitizing** means turning a picture into stitch instructions. Lilo can do the whole thing in one go. This is called **Auto digitize**.
+**Оцифровка** — это превращение картинки в инструкции для стежков. Lilo может сделать всё за один проход. Это называется **Auto digitize**.
 
-## Open a picture
+## Открыть картинку
 
-Use **Digitize a picture…** on Home, or **Open image…** in the left panel. You can also drop a PNG, JPG, WEBP or SVG file onto the canvas.
+Используйте **Digitize a picture…** на главном экране или **Open image…** на левой панели. Также можно перетащить файл PNG, JPG, WEBP или SVG на холст.
 
-Flat, high-contrast pictures work best: a logo, a crest, a simple drawing. Photos with soft shading make messy embroidery, because thread cannot blend like pixels do.
+Лучше всего подходят плоские контрастные изображения: логотип, герб, простой рисунок. Фото с мягкими переходами дают грязную вышивку, потому что нить не смешивается как пиксели.
 
-## The settings, top to bottom
+## Настройки сверху вниз
 
-- **Colours** is how many thread colours to use, from 2 to 12. Fewer colours mean fewer thread changes and a faster sew. Start with the number of colours you see.
-- **Size (mm)** is the width and height of the finished design. Leave one box on **auto** and Lilo keeps the shape. Small details drop out below about 80 mm for fine serif logos, so size up if the hairlines vanish.
-- **Smallest region** drops tiny specks. A region smaller than this many square millimetres is merged away. Raise it if you see dust-like dots.
-- **Background** is **Remove** or **Keep**. **Remove** treats the picture's background colour as empty cloth. Choose **Keep** if the background is part of the design.
-- **Thread brand** picks the thread range to match against. Read [Thread brands and matching](thread-brands-matching.md).
-- **Quality**, **Thread weight** and **Fabric** make up the Sewing setup. Read [Standard or Premium](standard-vs-premium.md).
-- **Use my threads** matches colours to the spools you own first. Read [My Threads](my-threads.md).
+- **Colours** — сколько цветов нити использовать, от 2 до 12. Меньше цветов — меньше смен нити и быстрее шитьё. Начните с числа цветов, которое видите на картинке.
+- **Size (mm)** — ширина и высота готового дизайна. Оставьте одно поле на **auto**, и Lilo сохранит пропорции. Мелкие детали пропадают примерно ниже 80 мм для тонких засечных логотипов, поэтому увеличьте размер, если тонкие линии исчезают.
+- **Smallest region** отбрасывает крошечные пятна. Область меньше указанной площади в квадратных миллиметрах объединяется с соседней. Увеличьте значение, если видите пылинки.
+- **Background** — **Remove** или **Keep**. **Remove** считает фоновый цвет картинки пустой тканью. Выберите **Keep**, если фон — часть дизайна.
+- **Thread brand** выбирает линейку нитей для сопоставления. См. [Thread brands and matching](thread-brands-matching.md).
+- **Quality**, **Thread weight** и **Fabric** составляют Sewing setup. См. [Standard or Premium](standard-vs-premium.md).
+- **Use my threads** сначала сопоставляет цвета с вашими катушками. См. [My Threads](my-threads.md).
 
-Press **Digitize** to run it again after you change a setting.
+Нажмите **Digitize**, чтобы запустить снова после изменения настройки.
 
-## What Lilo does
+## Что делает Lilo
 
-1. It shrinks the picture and removes the background.
-2. It reduces the picture to your chosen number of colours.
-3. It snaps each colour to the nearest real thread.
-4. It traces the shapes.
-5. It decides how to stitch each shape. Thin lines become a running stitch. Medium shapes become satin columns. Wide shapes become fills with underlay.
-6. It orders the shapes so the machine jumps as little as possible.
+1. Уменьшает картинку и убирает фон.
+2. Сводит картинку к выбранному числу цветов.
+3. Подбирает для каждого цвета ближайшую реальную нить.
+4. Обводит контуры фигур.
+5. Решает, как вышивать каждую фигуру. Тонкие линии — беговой стежок. Средние формы — атласные колонки. Широкие области — заливки с подложкой.
+6. Упорядочивает фигуры, чтобы машина как можно реже переходила прыжками.
 
-Everything it makes is editable. Select any shape and change it.
+Всё созданное можно редактировать. Выделите любую фигуру и измените её.
 
-## If the result looks wrong
+## Если результат выглядит неправильно
 
-- **Too many colours:** lower **Colours**.
-- **Missing thin lines:** make the design larger, or choose **Premium**, which sews fine strokes as narrow satin.
-- **Messy specks:** raise **Smallest region**.
-- **Wrong colours:** change the thread in the left panel after selecting a shape, or use the **Colours** tab in the Sew order panel to merge or swap.
+- **Слишком много цветов:** уменьшите **Colours**.
+- **Пропали тонкие линии:** увеличьте дизайн или выберите **Premium**, который шьёт тонкие штрихи узким атласом.
+- **Лишние пятна:** увеличьте **Smallest region**.
+- **Неверные цвета:** после выделения фигуры смените нить на левой панели или на вкладке **Colours** панели порядка вышивки объедините или поменяйте цвета.
 
-When you want control over which parts get stitched, use [Click to stitch](click-to-stitch.md).
+Когда нужен контроль над тем, какие части вышиваются, используйте [Click to stitch](click-to-stitch.md).

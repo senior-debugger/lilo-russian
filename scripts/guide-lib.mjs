@@ -16,13 +16,24 @@ export const LIVE_FIXES = ["smallest-hoop", "group-by-colour", "set-60wt", "enab
 export const WORKFLOW_IDS = ["design", "size", "stitches", "preview", "send"];
 export const WORKFLOW_ACTIONS = ["open-digitize", "open-hoop", "open-sewing", "focus-player", "open-send", "none"];
 
-export const slug = (text) =>
-  text
+/** Optional `{#anchor}` at the end of a heading keeps deep links when the visible title is not ASCII. */
+export const headingSlug = (raw) => {
+  let text = raw.replace(/\*\*/g, "");
+  const explicit = /\s*\{#([a-z0-9-]+)\}\s*$/.exec(text);
+  if (explicit) {
+    text = text.slice(0, explicit.index).trim();
+    return { text, slug: explicit[1] };
+  }
+  const slugged = text
     .toLowerCase()
     .replace(/`|\*|_/g, "")
     .replace(/[^a-z0-9 \-]/g, "")
     .trim()
     .replace(/ +/g, "-");
+  return { text, slug: slugged };
+};
+
+export const slug = (text) => headingSlug(text).slug;
 
 export const wordCount = (s) => (s.trim() ? s.trim().split(/\s+/).length : 0);
 
@@ -54,7 +65,10 @@ export function headingsOf(body) {
     if (line.startsWith("```")) fence = !fence;
     if (fence) continue;
     const m = /^(#{2,3})\s+(.+?)\s*$/.exec(line);
-    if (m) out.push({ level: m[1].length, text: m[2].replace(/\*\*/g, ""), slug: slug(m[2]) });
+    if (m) {
+      const { text, slug: s } = headingSlug(m[2]);
+      out.push({ level: m[1].length, text, slug: s });
+    }
   }
   return out;
 }

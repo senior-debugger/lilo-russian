@@ -17,109 +17,109 @@ You choose three things: the **fabric**, the **thread weight** and the **quality
 
 ## Fabrics
 
-### Suiting (woven wool / blends)
+### Костюмная ткань (шерсть / смеси)
 
-Jacket cloth and other firm wovens. It holds its shape, so it is the easy case.
+Пиджачная и другая плотная ткань. Держит форму — самый простой случай.
 
-- **Needle:** 75/11 sharp. A fresh sharp needle pierces the tight weave without pushing threads aside.
-- **Stabiliser:** cut-away, medium, about 1.5-2 oz (50-60 g/m2). Cut-away keeps fine serifs from distorting as the garment is worn; trim close to the stitching.
+- **Needle:** 75/11 sharp. Острая новая игла проходит плотное переплетение, не раздвигая нити.
+- **Stabiliser:** cut-away, средняя, около 1,5–2 oz (50–60 г/м²). Отрезаемая подложка удерживает тонкие засечки при носке; обрежьте близко к строчке.
 - **Topping:** none needed.
-- **Hooping:** Hoop the fabric together with the stabiliser, drum-tight but not stretched.
-- **Hooping:** Do not clamp on a finished jacket front: float it on sticky stabiliser instead to avoid hoop marks.
+- **Hooping:** Закрепите ткань вместе с подложкой в пяльцах, натянув как барабан, но без растяжения.
+- **Hooping:** Не зажимайте готовую полочку пиджака в обруче — лучше фиксируйте на клеевой подложке, чтобы не осталось следов.
 - **What Lilo changes:** nothing. This is the baseline the other fabrics are measured against.
 
-### Shirting / lining (light woven)
+### Рубашечная / подкладочная (лёгкая ткань)
 
-Thin cotton, silk or lining fabric. Puckers and shows needle holes easily, so lighter and looser.
+Тонкий хлопок, шёлк или подкладка. Легко мнётся и заметны отверстия от иглы — настройки мягче и реже.
 
-- **Needle:** 70/10 sharp. Fine point so the holes stay small; 65/9 for the very thinnest silk.
-- **Stabiliser:** no-show mesh, light, about 1 oz (30 g/m2). Soft mesh cut-away that will not show through or scratch; tear-away leaves holes along the stitching.
+- **Needle:** 70/10 sharp. Тонкое острие — меньше отверстия; 65/9 для самого тонкого шёлка.
+- **Stabiliser:** no-show mesh, лёгкая, около 1 oz (30 г/м²). Мягкая сетчатая отрезаемая подложка, не просвечивает и не царапает; отрывная оставляет дырки вдоль строчки.
 - **Topping:** none needed.
-- **Hooping:** Hoop lightly: the fabric should lie flat, not be pulled.
-- **Hooping:** Keep lining smooth, no ripples in the hoop.
+- **Hooping:** Натягивайте слабо: ткань должна лежать ровно, без натяжения.
+- **Hooping:** Подкладка без складок и волн в пяльцах.
 - **What Lilo changes:** nothing. This is the baseline the other fabrics are measured against.
 
-### Twill / caps
+### Саржа / кепки
 
-Cotton twill, chinos and structured caps. Stable, but heavier cloth swallows thin lines, so it wants more underlay.
+Хлопковая саржа, чиносы и жёсткие кепки. Стабильная, но плотная ткань «съедает» тонкие линии — нужно больше подложки.
 
-- **Needle:** 75/11 sharp. 80/12 on thick caps or when the thread keeps shredding.
-- **Stabiliser:** cut-away, medium, 2 oz (60 g/m2). For caps use a firm tear-away or cap backing and a cap frame.
+- **Needle:** 75/11 sharp. 80/12 на толстых кепках или если рвётся нить.
+- **Stabiliser:** cut-away, средняя, 2 oz (60 г/м²). На кепках — плотная отрывная или кепочная подложка и рамка для кепок.
 - **Topping:** none needed.
-- **Hooping:** Hoop twill drum-tight.
-- **Hooping:** Caps: use the cap frame and make sure the seam is centred.
+- **Hooping:** Саржу натяните как барабан.
+- **Hooping:** Кепки: рамка для кепок, шов по центру.
 - **What Lilo changes:** line spacing is looser (x1.06).
 
-### Knit / polo / jersey
+### Трикотаж / поло / джерси
 
-Stretchy cloth. It moves under the needle, so it needs a firm backing, more edge compensation and solid underlay.
+Эластичная ткань. Смещается под иглой — нужна плотная подложка, больше компенсации по краю и надёжная подложка стежками.
 
-- **Needle:** 75/11 ballpoint. A ballpoint slides between the loops instead of cutting them.
-- **Stabiliser:** cut-away, medium-heavy, 2.5 oz (75 g/m2). Always cut-away on knits; tear-away lets the design stretch out of shape in the wash.
+- **Needle:** 75/11 ballpoint. Шариковая игла проходит между петлями, не разрывая их.
+- **Stabiliser:** cut-away, средне-тяжёлая, 2,5 oz (75 г/м²). На трикотаже только отрезаемая подложка; отрывная даёт растяжение и деформацию после стирки.
 - **Topping:** none needed.
-- **Hooping:** Taut but never stretched: stretched knit springs back and puckers around the design.
-- **Hooping:** A magnetic hoop holds knits without pulling them.
+- **Hooping:** Натянуто, но без растягивания: растянутый трикотаж в пружинит и мнётся вокруг рисунка.
+- **Hooping:** Магнитные пяльцы держат трикотаж без вытягивания.
 - **What Lilo changes:** edge compensation is 180 % of the woven value; line spacing is looser (x1.19); the narrowest satin column is 1.5 mm.
 
-### Denim
+### Деним
 
-Thick, tight cotton. Strong enough to take dense stitching, tough on small needles.
+Плотный тугой хлопок. Выдержит плотную вышивку, но ломает тонкие иглы.
 
-- **Needle:** 90/14 sharp. A jeans/denim needle (80/12 for lighter denim); a thin needle will deflect or snap.
-- **Stabiliser:** cut-away, medium, 2 oz (60 g/m2). Tear-away is acceptable for heavy denim that does not stretch.
+- **Needle:** 90/14 sharp. Игла для джинсов (80/12 на лёгком дениме); тонкая погнётся или сломается.
+- **Stabiliser:** cut-away, средняя, 2 oz (60 г/м²). Отрывная допустима на тяжёлом нерстяжимом дениме.
 - **Topping:** none needed.
-- **Hooping:** Hoop drum-tight; thick seams should not sit under the design.
+- **Hooping:** Натяните как барабан; толстые швы не под рисунком.
 - **What Lilo changes:** nothing. This is the baseline the other fabrics are measured against.
 
-### Towel / terry / fleece
+### Полотенце / махра / флис
 
-Pile fabric. Stitches sink into the loops, so fine lines vanish; use bolder shapes and a see-through topping.
+Ворсовая ткань. Стежки уходят в петли — тонкие линии пропадают; берите крупнее формы и водорастворимый верхний слой.
 
-- **Needle:** 75/11 sharp. 80/12 if the pile is deep.
-- **Stabiliser:** tear-away, medium. Plus a layer of wash-away topping on top so the thread sits above the pile.
+- **Needle:** 75/11 sharp. 80/12 при глубоком ворсе.
+- **Stabiliser:** tear-away, средняя. Плюс смываемый верхний слой, чтобы нить лежала над ворсом.
 - **Topping:** a water-soluble topping on top, so the stitches do not sink into the pile.
-- **Hooping:** Hoop the stabiliser and fabric together without crushing the pile.
-- **Hooping:** Lay the water-soluble topping over the area before sewing and tear it away after.
+- **Hooping:** Закрепите подложку и ткань вместе, не придавливая ворс.
+- **Hooping:** Положите водорастворимый слой сверху перед вышивкой и снимите после.
 - **What Lilo changes:** edge compensation is 150 % of the woven value; line spacing is looser (x1.6); the narrowest satin column is 2 mm.
 
-### Leather / faux leather / vinyl
+### Кожа / экокожа / винил
 
-Every needle hole is permanent. Looser stitching and light underlay so it does not turn into a perforated line.
+Каждое отверстие от иглы навсегда. Реже стежки и лёгкая подложка, чтобы не получилась перфорация.
 
-- **Needle:** 75/11 leather/wedge. A sharp or leather needle; not heavy-duty, to avoid big holes.
-- **Stabiliser:** tear-away, medium. Tear-away only: cut-away backing makes the piece stiff and the cut edge can show.
+- **Needle:** 75/11 leather/wedge. Острая или кожаная игла, не тяжёлая — меньше отверстий.
+- **Stabiliser:** tear-away, средняя. Только отрывная: отрезаемая дубеет и виден срез.
 - **Topping:** none needed.
-- **Hooping:** Do not hoop leather, the hoop leaves a permanent ring: float it on sticky stabiliser and hold with clips or tape.
-- **Hooping:** Test on an offcut: you cannot unpick without leaving holes.
+- **Hooping:** Кожу в обруч не закрепляйте — остаётся кольцо: на клеевой подложке, зажимами или лентой.
+- **Hooping:** Пробная вышивка на обрезке: распороть без следов нельзя.
 - **What Lilo changes:** edge compensation is 80 % of the woven value; line spacing is looser (x1.3); the narrowest satin column is 1.5 mm; no zig-zag underlay.
 
 ## Thread weight
 
-### 40 wt (standard)
+### 40 нитей (стандарт)
 
-The normal embroidery thread. Good cover on columns and fills; letters from about 6 mm tall; 60 wt from about 4 mm.
+Обычная вышивальная нить. Хорошее покрытие колонок и заливок; буквы от около 6 мм; 60 нитей — от около 4 мм.
 
-- **Needle:** 75/11 for most cloth (70/10 on lining).
+- **Needle:** 75/11 на большинстве тканей (70/10 на подкладке).
 - **Smallest letters:** 6 mm tall.
 
-### 60 wt (fine)
+### 60 нитей (тонкая)
 
-Thinner thread for small, crisp detail. Satin density 0.35 mm instead of 0.40 (about 12 % closer) and finer columns are allowed. Do not swap it into a 40 wt file without redigitizing: coverage drops.
+Тоньше — для мелкой чёткой детали. Плотность сатина 0,35 мм вместо 0,40 (примерно на 12 % плотнее), допускаются более узкие колонки. Не подставляйте в файл под 40 нитей без переоцифровки: покрытие падает.
 
-- **Needle:** 65/9 or 70/10 (75/11 on tougher cloth).
+- **Needle:** 65/9 или 70/10 (75/11 на плотной ткани).
 - **Smallest letters:** 4 mm tall.
 
 ## Quality
 
-### Standard
+### Стандарт
 
-The basic auto-digitize settings: a fixed 0.40 mm density and underlay by column width, thin strokes sewn as a single running line. Quick and predictable.
+Базовые настройки авто-оцифровки: фиксированная плотность 0,40 мм и подложка по ширине колонки, тонкие штрихи — одной беговой линией. Быстро и предсказуемо.
 
 Typical stitch count: the baseline.
 
-### Premium
+### Премиум
 
-Settings a professional digitizer would use: spacing and pull compensation follow each column's width, underlay is chosen by width, fine strokes become narrow satin instead of a faint line, fills get edge-walk and cross underlay, and columns that meet are trimmed so they overlap a hair instead of stacking.
+Настройки профессионального оцифровщика: шаг и компенсация стягивания по ширине колонки, подложка по ширине, тонкие штрихи — узкий сатин вместо бледной линии, у заливок обход края и поперечная подложка, стыкующиеся колонки подрезаются с лёгким нахлёстом.
 
 Typical stitch count: about 1.3 times the Standard count.
 

@@ -76,21 +76,21 @@ export function LogsPage() {
     <div className="page page-logs">
       <div className="log-toolbar">
         <div>
-          <strong>Support diagnostics</strong>
-          <div className="dim">Includes system details and activity, but no API token or WiFi password.</div>
+          <strong>Диагностика для поддержки</strong>
+          <div className="dim">Сведения о системе и активности, без токена API и пароля Wi‑Fi.</div>
         </div>
         <button onClick={() => void copyDiagnostics()} disabled={!client || copyState === "copying"}>
           {copyState === "copying"
-            ? "Collecting…"
+            ? "Сбор…"
             : copyState === "copied"
-              ? "Copied!"
+              ? "Скопировано!"
               : copyState === "error"
-                ? "Copy failed — retry"
-                : "Copy diagnostics"}
+                ? "Не удалось — повторите"
+                : "Копировать диагностику"}
         </button>
       </div>
       {entries.length === 0 ? (
-        <EmptyState>No activity yet.</EmptyState>
+        <EmptyState>Пока нет записей.</EmptyState>
       ) : (
         <div className="log-view" ref={scroller}>
           {entries.map((entry) => (

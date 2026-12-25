@@ -1,7 +1,7 @@
 ---
 id: "sewing-setup"
-title: "Sewing setup"
-summary: "Tell Lilo your fabric, thread weight and quality so spacing, underlay and compensation suit what you are sewing."
+title: "Настройки шитья"
+summary: "Укажите ткань, толщину нити и качество — Lilo подберёт шаг, подложку и компенсацию под вашу работу."
 section: "stitches"
 order: 6
 keywords: ["sewing setup", "fabric", "thread weight", "quality", "before you sew", "checklist", "needle", "stabiliser", "preset"]
@@ -9,38 +9,38 @@ appContext: ["panel.sewing-setup", "dialog.before-you-sew"]
 status: "ready"
 ---
 
-# Sewing setup
+# Настройки шитья
 
-The **Sewing setup** card sits at the top of the right column. Its chip shows your current choice, like "Suiting, 40 wt, Standard". Click the chip to open it.
+Карточка **Sewing setup** вверху правой колонки. На чипе текущий выбор, например «Suiting, 40 wt, Standard». Щёлкните чип, чтобы открыть.
 
-## Three choices
+## Три выбора
 
-- **Fabric:** what you are sewing on. Suiting, shirting or lining, twill or caps, knit, denim, towel or leather.
-- **Thread weight:** **40 wt** is standard. **60 wt** is fine, for small crisp detail.
-- **Quality:** **Standard** or **Premium**. Read [Standard or Premium](standard-vs-premium.md).
+- **Fabric:** на чём шьёте. Suiting, shirting/lining, twill/caps, knit, denim, towel, leather.
+- **Thread weight:** **40 wt** — стандарт. **60 wt** — тонкая, для мелкой чёткой детали.
+- **Quality:** **Standard** или **Premium**. Читайте [Standard или Premium](standard-vs-premium.md).
 
-Changing any of them updates the stitches Lilo made. Anything you edited by hand stays as you left it. One undo step reverses it.
+Любое изменение обновляет стежки, которые сделал Lilo. То, что вы правили вручную, остаётся. Одна отмена вернёт как было.
 
-## What the card also shows
+## Что ещё на карточке
 
-The card lists what the setup calls for: needle, stabiliser, topping and hooping tips. The same list appears as **Before you sew** in the Export and Send windows, so you see it before you hit the machine.
+Игла, стабилизатор, топпинг и советы по пяльцам для выбранного режима. Тот же список в **Before you sew** в окнах Export и Send — перед машиной.
 
-![The Sewing setup card open at the top of the right column, showing fabric, thread weight, quality, hoop, needle and stabiliser](screenshots/sewing-card.png)
+![Карточка Sewing setup вверху правой колонки: ткань, толщина нити, качество, пяльцы, игла и стабилизатор](screenshots/sewing-card.png)
 
-## Stitch safety and speed
+## Безопасность стежков и скорость
 
-**Before you sew** also has a **Stitch safety** card and a suggested machine speed. Green means the setting sews well. Amber is a heads up, and the file still exports. Read [Stitch safety and machine speed](stitch-safety.md).
+В **Before you sew** также карточка **Stitch safety** и рекомендуемая скорость машины. Зелёный — шьётся хорошо. Янтарный — предупреждение, файл всё равно экспортируется. Читайте [Безопасность стежков и скорость машины](stitch-safety.md).
 
-## Why it matters
+## Зачем это нужно
 
-A design for a thin suit lining sewn on a towel will sink and look thin. A design tuned for towel sewn on lining will pucker. The setup keeps the numbers matched to the cloth.
+Дизайн для тонкой подкладки костюма на махре утонет и будет бледным. Настройка под махру на подкладке даст сборку. Режим подбирает числа под ткань.
 
-For a suit-lining monogram, choose **Shirting / lining**, **60 wt** if the letters are under 6 mm, and **Premium**.
+Монограмма на подкладке: **Shirting / lining**, **60 wt** если буквы ниже 6 мм, **Premium**.
 
-## Every setup in detail
+## Все пресеты подробно
 
-Read [Sewing setup presets](sewing-presets.md) for the full list of needles, stabilisers and tips for each fabric.
+Читайте [Пресеты настроек шитья](sewing-presets.md) — иглы, стабилизаторы и советы по каждой ткани.
 
-## It is a starting point
+## Это отправная точка
 
-All numbers come from digitizing practice, not from a machine maker's rulebook. Always sew a test on scrap cloth first.
+Числа из практики оцифровки, не из официальной таблицы производителя машины. Всегда сначала проба на обрезке той же ткани.

@@ -26,7 +26,7 @@ export function LiveWarnings() {
   if (visible.length === 0 && !done && hiddenCount === 0) return null;
 
   return (
-    <section className="live-tray" aria-label="Design warnings" aria-live="polite" data-tour="live-tray">
+    <section className="live-tray" aria-label="Предупреждения" aria-live="polite" data-tour="live-tray">
       {done && (
         <p className="live-done" role="status">
           {done}
@@ -44,11 +44,11 @@ export function LiveWarnings() {
               )}
               {f.hint.guideId && (
                 <button type="button" className="link-button" onClick={() => openHelp(f.hint.guideId)}>
-                  Read more
+                  Подробнее
                 </button>
               )}
-              <button type="button" className="link-button" aria-label={`Dismiss: ${f.hint.message}`} onClick={() => dismissLive(f.key)}>
-                Dismiss
+              <button type="button" className="link-button" aria-label={`Скрыть: ${f.hint.message}`} onClick={() => dismissLive(f.key)}>
+                Скрыть
               </button>
             </div>
           </li>
@@ -56,12 +56,12 @@ export function LiveWarnings() {
       </ul>
       {visible.length > SHOWN && (
         <button type="button" className="link-button" onClick={() => setExpanded((v) => !v)}>
-          {expanded ? "Show fewer" : `Show ${visible.length - SHOWN} more`}
+          {expanded ? "Показать меньше" : `Показать ещё ${visible.length - SHOWN}`}
         </button>
       )}
       {hiddenCount > 0 && (
         <button type="button" className="link-button" onClick={() => (restoreLive(), setDone(null))}>
-          Show dismissed notes
+          Показать скрытые
         </button>
       )}
     </section>

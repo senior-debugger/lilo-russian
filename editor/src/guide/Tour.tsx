@@ -26,10 +26,10 @@ function Welcome() {
   return (
     <div className="tour-backdrop" role="presentation">
       <div ref={modal} tabIndex={-1} className="tour-welcome" role="dialog" aria-modal="true" aria-labelledby="tour-welcome-title" onKeyDown={(e) => e.key === "Escape" && skipTour()}>
-        <img className="tour-mascot" src={mascotUrl} alt="Lilo's mascot, a friendly blue creature with a hibiscus" width={96} height={96} />
+        <img className="tour-mascot" src={mascotUrl} alt="Талисман Lilo — дружелюбное синее существо с гибискусом" width={96} height={96} />
         <h2 id="tour-welcome-title">{w.title}</h2>
         <p>{w.body}</p>
-        <ul className="tour-choices" aria-label="What do you want to make?">
+        <ul className="tour-choices" aria-label="Что вы хотите создать?">
           {w.choices.map((c) => (
             <li key={c.path}>
               <button type="button" data-path={c.path} onClick={() => chooseTourPath(c.path)}>
@@ -136,9 +136,9 @@ function Coach() {
   return (
     <>
       {rect && <div className="tour-ring" aria-hidden="true" style={{ left: rect.left - 4, top: rect.top - 4, width: rect.width + 8, height: rect.height + 8 }} />}
-      <div className="tour-card" role="dialog" aria-label={`Tour: ${step.title}`} style={{ left: pos.left, top: pos.top, width: CARD_W }} data-step={step.id}>
+      <div className="tour-card" role="dialog" aria-label={`Тур: ${step.title}`} style={{ left: pos.left, top: pos.top, width: CARD_W }} data-step={step.id}>
         <p className="tour-progress muted small">
-          {path.title}: step {tour.step + 1} of {path.steps.length}
+          {path.title}: шаг {tour.step + 1} of {path.steps.length}
         </p>
         <strong className="tour-title">{step.title}</strong>
         <p>{step.body}</p>
@@ -149,16 +149,16 @@ function Coach() {
             </button>
           )}
           <button type="button" className={waiting ? "" : "primary"} onClick={last ? finishTour : tourNext}>
-            {last ? "Finish" : waiting ? "Skip this step" : "Next"}
+            {last ? "Завершить" : waiting ? "Пропустить шаг" : "Далее"}
           </button>
           {step.guideId && (
             <button type="button" className="link-button" onClick={() => openHelp(step.guideId)}>
-              Read more
+              Подробнее
             </button>
           )}
           <span className="spacer" />
           <button type="button" className="link-button" onClick={skipTour}>
-            Skip tour
+            Пропустить тур
           </button>
         </div>
       </div>
@@ -180,7 +180,7 @@ function DoneCard() {
           Close
         </button>
         <button type="button" className="link-button" onClick={() => (closeTourDone(), openHelp())}>
-          Open the guide
+          Открыть справочник
         </button>
       </div>
     </div>

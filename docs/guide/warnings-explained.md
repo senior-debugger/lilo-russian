@@ -1,7 +1,7 @@
 ---
 id: "warnings-explained"
-title: "What the warnings mean"
-summary: "Every warning Lilo can show in the tray and in Export or Send, what it means and how to fix it."
+title: "Что означают предупреждения"
+summary: "Каждое предупреждение в панели и в Export/Send: смысл и как исправить."
 section: "help"
 order: 2
 keywords: ["warning", "outside hoop", "density", "stitch too long", "thin satin", "long stitch", "snag", "colour changes", "stitch count", "small region", "satin too wide", "letters too small", "tray", "fix", "empty", "object failed"]
@@ -9,85 +9,85 @@ appContext: ["panel.warnings", "dialog.export", "dialog.send"]
 status: "ready"
 ---
 
-# What the warnings mean
+# Что означают предупреждения
 
-Lilo watches your design while you work. When something might sew badly, a short note appears in the **warnings tray**, in the right-hand column, under the Sewing setup card. It never blocks you. Each note offers a **fix** button or a **Read more** link. You can dismiss any note.
+Lilo следит за дизайном во время работы. Если что-то может плохо прошиться — короткая заметка в **панели предупреждений** справа под карточкой Sewing setup. Это не блокировка. У многих заметок кнопка **fix** или ссылка **Read more**. Любую можно закрыть.
 
-## Outside the hoop
+## Вне пяльцев {#outside-the-hoop}
 
-The design is bigger than the hoop's sewing area. The machine cannot sew what is outside.
+Дизайн больше зоны шитья пяльцев. Вне зоны машина не прошьёт.
 
-**Fix:** pick a larger hoop (**Smallest hoop that fits**), or scale the design down. Read [Sizing and hoops](sizing-and-hoops.md).
+**Исправление:** больше пяльца (**Smallest hoop that fits**) или уменьшите масштаб. Читайте [Размер и пяльцы](sizing-and-hoops.md).
 
-## Too dense
+## Слишком плотно {#too-dense}
 
-Too many stitches pile up in a patch: more than 10 needle drops in each of two or more touching square millimetres, or more than 20 in one. A single spot where two lines cross is normal and is not flagged. The thread may break or the cloth may pucker.
+Стежки скапливаются: больше 10 проколов в каждом из двух и более соседних квадратных миллиметров или больше 20 в одном. Одно место пересечения двух линий — норма, не помечается. Возможны обрыв нити или сборка.
 
-**Fix:** open the shape's settings and raise **Row spacing** (fills) or **Density** (satin). Read [Fixing sew-out problems](sewout-troubleshooting.md).
+**Исправление:** настройки фигуры — больше **Row spacing** (заливки) или **Density** (атлас). Читайте [Исправление проблем прошивки](sewout-troubleshooting.md).
 
-## A stitch was too long
+## Стежок был слишком длинным {#a-stitch-was-too-long}
 
-Stitches over 12 mm can snag, so Lilo split them. The design is fine, but long stitches often mean a big, open fill.
+Стежки длиннее 12 мм цепляются — Lilo их разделил. Дизайн в порядке, но длинные стежки часто у большой открытой заливки.
 
-**Fix:** shorten **Stitch length** in a fill, or use a pattern with shorter stitches.
+**Исправление:** уменьшите **Stitch length** в заливке или узор с более короткими стежками.
 
-## Satin too thin
+## Атлас слишком узкий {#satin-too-thin}
 
-A satin column is narrower than the thread can cover well: under 1.5 mm with 40 wt thread, or under 1 mm with 60 wt. It will not look shiny. Stitches pile up and the thread can break.
+Атласная колонка уже, чем хорошо покроет нить: меньше 1,5 мм при 40 wt или 1 мм при 60 wt. Не будет блеска. Стежки скапливаются, нить может рваться.
 
-**Fix:** turn it into a running stitch, make it wider, or switch to **60 wt**. Lilo still makes the file. See [Stitch safety](stitch-safety.md).
+**Исправление:** беговой стежок, шире колонку или **60 wt**. Файл Lilo всё равно создаст. См. [Безопасность стежков](stitch-safety.md).
 
-## A long stitch can snag
+## Длинный стежок может цепляться {#a-long-stitch-can-snag}
 
-Some stitches are longer than 7 mm and the fabric is something you wear. Long stitches can catch on fingers and buttons. Lilo only splits stitches over 12 mm.
+Стежки длиннее 7 мм на носимой ткани. Цепляются за пальцы и пуговицы. Lilo делит только стежки длиннее 12 мм.
 
-**Fix:** shorten **Stitch length** in a fill or run. Read [Stitch safety](stitch-safety.md).
+**Исправление:** короче **Stitch length** в заливке или прошивке. Читайте [Безопасность стежков](stitch-safety.md).
 
-## A shape made no stitches
+## У фигуры нет стежков {#a-shape-made-no-stitches}
 
-A shape could not be stitched, for example if its thread is missing. **Fix:** select the shape and give it a thread.
+Фигуру не удалось прошить, например нет нити. **Исправление:** выделите и назначьте нить.
 
-## The design is empty
+## Дизайн пуст
 
-Nothing to sew yet. Draw, type or open a picture.
+Пока нечего шить. Нарисуйте, введите текст или откройте картинку.
 
-## Many colour changes
+## Много смен цвета
 
-More than 8 colour changes. Each is a stop to swap thread on a home machine.
+Больше 8 смен. На домашней машине каждая — остановка для нити.
 
-**Fix:** merge similar colours. Read [Fewer colour changes](fewer-colour-changes.md).
+**Исправление:** объедините похожие цвета. Читайте [Меньше смен цвета](fewer-colour-changes.md).
 
-## A high stitch count or long sewing time
+## Высокое число стежков или долгое время {#a-high-stitch-count-or-long-sewing-time}
 
-A design with more than about 30,000 stitches, or over an hour of sewing at 850 stitches a minute (counting stops for thread changes and cuts), is a long sew and a bigger file.
+Больше ~30 000 стежков или больше часа при 850 стежках в минуту (с учётом смен и обрезок) — долгая прошивка и крупный файл.
 
-**Fix:** make it smaller, use **Standard** quality, or use fewer fills.
+**Исправление:** меньше размер, **Standard** или меньше заливок.
 
-## Tiny regions
+## Крошечные области {#tiny-regions}
 
-A shape under about 1 mm wide is too small to sew as a fill. It will blur or snap thread.
+Фигура уже ~1 мм — слишком мала для заливки. Размоется или порвёт нить.
 
-**Fix:** delete it, make it bigger, or turn it into a **Triple** run.
+**Исправление:** удалить, увеличить или **Triple** прошивка.
 
-## Satin too wide
+## Атлас слишком широкий
 
-A satin column over 8 mm with no split has long, loose stitches.
+Атлас шире 8 мм без разделения — длинные рыхлые стежки.
 
-**Fix:** turn on **Split above** in the **Satin** section, or change the shape to a fill. Read [Satin tips](satin-tips.md).
+**Исправление:** **Split above** в разделе **Satin** или заливка вместо атласа. Читайте [Советы по атласу](satin-tips.md).
 
-## Letters too small
+## Буквы слишком мелкие
 
-The letters are shorter than 6 mm with 40 wt thread, or 4 mm with 60 wt. They will fill in.
+Буквы ниже 6 мм при 40 wt или 4 мм при 60 wt. Забьются.
 
-**Fix:** make them taller or switch to **60 wt**. Read [Small letters](small-letters.md).
+**Исправление:** выше буквы или **60 wt**. Читайте [Мелкие буквы](small-letters.md).
 
-## Fonts and text
+## Шрифты и текст
 
-- **Below or above the font's range:** the font suits another height. Pick a different font.
-- **Custom font small:** custom fonts sew best above a minimum height.
-- **Missing glyph:** the font has no letter for a character you typed.
-- **Text longer than the path:** the end would run off the curve.
+- **Below or above the font's range:** шрифт для другой высоты. Другой шрифт.
+- **Custom font small:** свои шрифты лучше шить выше минимума.
+- **Missing glyph:** в шрифте нет символа.
+- **Text longer than the path:** конец уйдёт за пределы дуги.
 
-## About dismissing
+## О закрытии предупреждений
 
-A dismissed note stays hidden until the problem changes. Reopening the project shows it again.
+Закрытая заметка скрыта, пока проблема не изменится. При повторном открытии проекта появится снова.

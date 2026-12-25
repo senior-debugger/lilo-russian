@@ -1,7 +1,7 @@
 ---
 id: "sequencer"
-title: "The Sew order panel"
-summary: "The panel on the right: Layers (the sew order), Colours, Images and My Threads."
+title: "Панель порядка прошивки"
+summary: "Панель справа: Layers (порядок), Colours, Images и My Threads."
 section: "preview"
 order: 5
 keywords: ["sequencer", "sew order", "colour blocks", "objects", "images", "group by colour", "details", "tabs", "panel"]
@@ -9,42 +9,42 @@ appContext: ["panel.sequencer-colours", "panel.sequencer-images"]
 status: "ready"
 ---
 
-# The Sew order panel
+# Панель порядка прошивки
 
-The **Sew order** panel is on the right. It has four tabs.
+Справа панель **Sew order** с четырьмя вкладками.
 
 ## Layers
 
-The **Layers** tab lists your pictures and your shapes in the order the machine sews them: the bottom sews first, the top sews last. You can hide, lock, rename and reorder layers and the shapes inside them. Read [Layers and sew order](layers.md).
+Вкладка **Layers** — картинки и фигуры в порядке прошивки на машине: внизу шьётся первым, сверху — последним. Слои и фигуры внутри можно скрывать, блокировать, переименовывать и менять порядок. Читайте [Слои и порядок прошивки](layers.md).
 
-Inside a layer, shapes that use the same thread sit together in a **colour block**, so the machine does not change thread inside it.
+В слое фигуры с одной нитью сгруппированы в **блок цвета**, чтобы машина не меняла нить внутри блока.
 
-- **Details** (the cog on a shape) shows its sew number, stitch and point counts.
-- Each colour block can move up or down as a whole.
+- **Details** (шестерёнка у фигуры) — номер прошивки, число стежков и точек.
+- Весь блок цвета можно сдвинуть вверх или вниз.
 
 ## Colours
 
-The **Colours** tab lists each thread and how many objects and stitches use it.
+Вкладка **Colours** — каждая нить и сколько объектов и стежков её использует.
 
-- **Group by colour** reorders objects so each colour is sewn once inside its layer. It cuts thread changes.
-- **Merge into** folds a colour into another.
-- **Swap** replaces a thread with a different one.
-- **Select** selects every object of that colour.
+- **Group by colour** переставляет объекты так, чтобы каждый цвет в слое шился один раз. Меньше смен нити.
+- **Merge into** объединяет цвет с другим.
+- **Swap** заменяет нить на другую.
+- **Select** выделяет все объекты этого цвета.
 
-Read [Fewer colour changes](fewer-colour-changes.md).
+Читайте [Меньше смен цвета](fewer-colour-changes.md).
 
 ## Images
 
-The **Images** tab holds the settings of your reference pictures. They are not stitched. They also appear in the **Layers** tab, in their picture layer.
+Вкладка **Images** — настройки исходных картинок. Они не прошиваются. Также видны на вкладке **Layers** в слое картинки.
 
-- **Add image…** puts a picture behind the design to trace over or compare to. It goes into the selected picture layer.
-- Set the **opacity** and **width** of each picture. A picture layer has its own opacity too, and the two multiply.
-- **Lock** so you cannot drag it by accident. **Hide** and **Remove** work as you expect.
+- **Add image…** — картинка за дизайном для обводки или сравнения. Попадает в выбранный слой картинки.
+- **Opacity** и **width** каждой картинки. У слоя картинки своя прозрачность — значения перемножаются.
+- **Lock** — не сдвинуть случайно. **Hide** и **Remove** — как ожидается.
 
 ## My Threads
 
-The fourth tab is your shelf of spools. Read [My Threads](my-threads.md).
+Четвёртая вкладка — полка катушек. Читайте [My Threads](my-threads.md).
 
-## Related
+## См. также
 
-[Layers and sew order](layers.md), [The stitch player](stitch-player.md)
+[Слои и порядок прошивки](layers.md), [Плеер прошивки](stitch-player.md)

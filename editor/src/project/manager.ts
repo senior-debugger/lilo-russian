@@ -39,7 +39,7 @@ export interface ConfirmRequest {
 /** One card of the Home gallery. */
 export interface RecentCard {
   path: string;
-  /** File name without `.lilo`. */
+  /** Имя файла without `.lilo`. */
   name: string;
   modifiedMs: number;
   /** The title stored in the file, once read. */
@@ -81,7 +81,7 @@ export interface ProjectDeps {
 class CancelledOpen extends Error {}
 
 const msg = (e: unknown) => (e instanceof Error ? e.message : String(e));
-const fileNameFor = (title: string) => `${(title.trim() || "Untitled").replace(/[\\/:*?"<>|]+/g, "_")}.lilo`;
+const fileNameFor = (title: string) => `${(title.trim() || "Без_названия").replace(/[\\/:*?"<>|]+/g, "_")}.lilo`;
 
 /**
  * Projects (spec 4.9): new, open, save, save as, revert, autosave into the version history, restore,
@@ -161,7 +161,7 @@ export function createProjectManager(deps: ProjectDeps) {
           fontWarnings.push(`The font "${f.name}" is over ${MAX_FONT_BYTES / 1024 / 1024} MB, so it was not saved in the project.`);
         }
       }
-      for (const k of customKeys) if (!found.some((f) => f.id === k)) fontWarnings.push("A font used by the text is no longer available here, so it was not saved in the project.");
+      for (const k of customKeys) if (!found.some((f) => f.id === k)) fontWarnings.push("Шрифт текста недоступен на этом устройстве и не был сохранён в проекте.");
     }
     const bytes = new Map(editor.actions.imageAssets().map((a) => [a.id, a]));
     for (const m of design.images ?? []) {
@@ -218,7 +218,7 @@ export function createProjectManager(deps: ProjectDeps) {
   };
 
   const fail = (e: unknown): false => {
-    set({ notice: { kind: "error", text: e instanceof ProjectError || e instanceof StitchImportError ? e.message : `Something went wrong: ${msg(e)}` } });
+    set({ notice: { kind: "error", text: e instanceof ProjectError || e instanceof StitchImportError ? e.message : `Что-то пошло не так: ${msg(e)}` } });
     return false;
   };
 
@@ -243,8 +243,8 @@ export function createProjectManager(deps: ProjectDeps) {
     /** A blank design. */
     newProject: (): Promise<boolean> =>
       guarded("start a new design", async () => {
-        editor.actions.setName("Untitled design");
-        await editor.actions.loadDesign(emptyDesign(), { name: "Untitled design" });
+        editor.actions.setName("Дизайн без названия");
+        await editor.actions.loadDesign(emptyDesign(), { name: "Дизайн без названия" });
         pixel.actions.load(null);
         base = null;
         saved = { design: es().design, name: es().projectName, pixel: pixel.store.getState().art };
@@ -323,7 +323,7 @@ export function createProjectManager(deps: ProjectDeps) {
         await apply(loaded.project, file.path || null);
         // remember it for Home's Recent list; failing to must never fail the open
         if (file.path) void deps.platform().recordRecent(file.path).catch(() => {});
-        if (recovered) set({ dirty: true, notice: { kind: "ok", text: "Opened the copy from the previous save. Save to replace the damaged file." } });
+        if (recovered) set({ dirty: true, notice: { kind: "ok", text: "Открыта копия с предыдущего сохранения. Сохраните, чтобы заменить повреждённый файл." } });
         else if (loaded.warnings.length) set({ notice: { kind: "ok", text: loaded.warnings.join(" ") } });
       }).catch((e) => (e instanceof CancelledOpen ? false : fail(e))),
 
@@ -405,7 +405,7 @@ export function createProjectManager(deps: ProjectDeps) {
         const cur = await current(t);
         set({ history: addHistorySnapshot({ ...cur, history: get().history }, t).history });
         editor.actions.commit(
-          "Restore version",
+          "Восстановить версию",
           (d) => {
             for (const k of ["hoop", "threads", "objects", "mapGroups", "textBlocks", "images"] as const) {
               const v = old.design[k];
@@ -416,8 +416,8 @@ export function createProjectManager(deps: ProjectDeps) {
           { select: [] },
         );
         const art = old.pixelArt ?? null;
-        if (art && pixel.store.getState().art !== art) pixel.actions.replace(art, "Restore version");
-        set({ notice: { kind: "ok", text: "Version restored. Undo brings back what you had." } });
+        if (art && pixel.store.getState().art !== art) pixel.actions.replace(art, "Восстановить версию");
+        set({ notice: { kind: "ok", text: "Версия восстановлена. Отмена вернёт прежнее состояние." } });
         return true;
       } catch (e) {
         return fail(e);
@@ -516,7 +516,7 @@ export function createProjectManager(deps: ProjectDeps) {
   function finish(project: LiloProject, path: string | null) {
     base = project;
     markSaved();
-    set({ path, savedAt: project.doc.savedAt, history: project.history, notice: { kind: "ok", text: `${path ? `Saved ${path.split(/[\\/]/).pop()}` : "Saved"}${fontWarnings.length ? `. ${fontWarnings.join(" ")}` : ""}` } });
+    set({ path, savedAt: project.doc.savedAt, history: project.history, notice: { kind: "ok", text: `${path ? `Сохранено: ${path.split(/[\\/]/).pop()}` : "Сохранено"}${fontWarnings.length ? `. ${fontWarnings.join(" ")}` : ""}` } });
   }
 
   return api;

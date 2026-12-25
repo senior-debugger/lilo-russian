@@ -1,7 +1,7 @@
 ---
 id: "usb-stick"
-title: "Use a USB stick instead"
-summary: "Save a file, copy it to the root of a USB stick and load it on any machine. Keep it to 12 designs or fewer."
+title: "USB-накопитель вместо Wi‑Fi"
+summary: "Сохранить файл в корень флешки и загрузить на любой машине. Лучше не больше 12 дизайнов."
 section: "sending"
 order: 3
 keywords: ["usb", "stick", "thumb drive", "save", "export", "folder", "root", "12 designs", "fallback", "offline"]
@@ -9,36 +9,36 @@ appContext: ["dialog.export", "dialog.send"]
 status: "ready"
 ---
 
-# Use a USB stick instead
+# USB-накопитель вместо Wi‑Fi
 
-A USB stick always works. Use it when:
+USB-накопитель работает всегда. Используйте, когда:
 
-- your machine has no Wi-Fi,
-- the Wi-Fi is not stable, or
-- you are sewing at a place with no network.
+- у машины нет Wi‑Fi,
+- Wi‑Fi нестабилен,
+- шьёте там, где нет сети.
 
-## Steps
+## Шаги
 
-1. Press **Export**.
-2. Choose the **file format** your machine reads. For Brother and Baby Lock, choose **PES**. Read [Choosing a format](export-formats.md).
-3. Press **Save**. Pick the USB stick as the place to save.
-4. Eject the stick safely. On Mac, drag it to the bin. On Windows, use **Safely Remove Hardware**.
-5. Put the stick in the machine and open it from the machine's screen.
+1. Нажмите **Export**.
+2. Выберите **формат файла**, который читает машина. Для Brother и Baby Lock — **PES**. Читайте [Выбор формата](export-formats.md).
+3. **Save** — укажите USB-накопитель.
+4. Безопасно извлеките. На Mac — в корзину. На Windows — **Safely Remove Hardware**.
+5. Вставьте в машину и откройте с экрана машины.
 
-## Rules for the stick
+## Правила для флешки
 
-- **Put the files at the root.** That means the first screen of the stick, not inside a folder. Many machines do not look in folders.
-- **Keep to 12 designs or fewer.** Many home machines show only the first 12 files. If you have more, make a second stick.
-- **Use a small stick** formatted FAT32. A very large stick can fail to read.
-- **Use plain file names:** letters and numbers, no accents or symbols.
+- **Файлы в корне** — первый экран накопителя, не в папке. Многие машины папки не смотрят.
+- **Не больше 12 дизайнов.** Многие домашние машины показывают только первые 12 файлов. Больше — вторая флешка.
+- **Небольшой накопитель** с FAT32. Очень большой может не читаться.
+- **Простые имена:** буквы и цифры, без акцентов и символов.
 
-## If the machine does not show the file
+## Машина не видит файл
 
-- Check the format. The machine only lists formats it can read.
-- Check that the file is not in a folder.
-- Count the files. Is it more than 12?
-- Try another stick.
+- Проверьте формат — машина показывает только поддерживаемые.
+- Файл не в папке?
+- Сколько файлов? Больше 12?
+- Другая флешка.
 
-## Related
+## См. также
 
-[Set up Wi-Fi sending with Lilo Link](lilo-link-wifi.md), [File formats](formats-reference.md)
+[Настройка отправки по Wi‑Fi с Lilo Link](lilo-link-wifi.md), [Форматы файлов](formats-reference.md)

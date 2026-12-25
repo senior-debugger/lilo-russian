@@ -21,7 +21,7 @@ export function ConfirmDialog() {
   }, [confirm]);
 
   if (!confirm) return null;
-  const name = confirm.projectName.trim() || "Untitled design";
+  const name = confirm.projectName.trim() || "Дизайн без названия";
   const revert = confirm.kind === "revert";
   const recover = confirm.kind === "recover";
 
@@ -40,31 +40,31 @@ export function ConfirmDialog() {
           }
         }}
       >
-        <h2 id="confirm-title">{recover ? "This project file is damaged" : revert ? "Revert to the saved version?" : `Save changes to “${name}”?`}</h2>
+        <h2 id="confirm-title">{recover ? "Файл проекта повреждён" : revert ? "Вернуть к сохранённой версии?" : `Сохранить изменения в «${name}»?`}</h2>
         <p id="confirm-body" className="muted">
           {recover
-            ? "Lilo can't read it, but the copy from the save before the last one is fine. Open that copy instead? Nothing is overwritten until you save."
+            ? "Lilo не может прочитать файл, но копия с предыдущего сохранения в порядке. Открыть её? Перезапись только после сохранения."
             : revert
-              ? "Everything since you last saved will be lost."
-              : `You have changes that are not saved. If you ${confirm.action} without saving, they will be lost.`}
+              ? "Все изменения с последнего сохранения будут потеряны."
+              : `Есть несохранённые изменения. Если ${confirm.action} без сохранения, они будут потеряны.`}
         </p>
         <div className="dialog-actions">
           {!revert && !recover && (
             <button className="danger" onClick={() => m.resolveConfirm("discard")}>
-              Don&apos;t save
+              Не сохранять
             </button>
           )}
           <span className="spacer" />
           <button onClick={() => m.resolveConfirm("cancel")} ref={revert || recover ? first : undefined}>
-            Cancel
+            Отмена
           </button>
           {revert || recover ? (
             <button className="primary" onClick={() => m.resolveConfirm("discard")}>
-              {recover ? "Open the earlier copy" : "Revert"}
+              {recover ? "Открыть предыдущую копию" : "Вернуть"}
             </button>
           ) : (
             <button className="primary" ref={first} onClick={() => m.resolveConfirm("save")}>
-              Save
+              Сохранить
             </button>
           )}
         </div>

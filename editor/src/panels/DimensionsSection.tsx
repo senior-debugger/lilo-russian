@@ -58,20 +58,20 @@ export function DimensionsSection() {
     actions.resizeSelection(state.aspectLock ? (hmm * w) / (h || 1) : w, hmm, { merge: "dims", mergeWithinMs: 1000 });
   };
   return (
-    <Section title="Dimensions" help="Width and height of the selection. The top-left corner stays put. Switch between mm and inches, or lock the aspect ratio." id="dimensions">
+    <Section title="Размеры" help="Ширина и высота выделения. Левый верхний угол не смещается. Переключайте мм и дюймы или фиксируйте пропорции." id="dimensions">
       <div className="dim-grid">
         <label>
           W
-          <NumberBox label={`Width (${u})`} value={roundFor(fromMm(w, u), u)} step={u === "in" ? 0.01 : 0.1} min={0.01} onCommit={setW} />
+          <NumberBox label={`Ширина (${u})`} value={roundFor(fromMm(w, u), u)} step={u === "in" ? 0.01 : 0.1} min={0.01} onCommit={setW} />
         </label>
-        <button className={`icon lock${state.aspectLock ? " on" : ""}`} aria-label="Lock aspect ratio" aria-pressed={state.aspectLock} title="Lock aspect ratio" onClick={() => actions.setAspectLock(!state.aspectLock)}>
+        <button className={`icon lock${state.aspectLock ? " on" : ""}`} aria-label="Сохранять пропорции" aria-pressed={state.aspectLock} title="Сохранять пропорции" onClick={() => actions.setAspectLock(!state.aspectLock)}>
           {state.aspectLock ? "\u{1F512}" : "\u{1F513}"}
         </button>
         <label>
           H
-          <NumberBox label={`Height (${u})`} value={roundFor(fromMm(h, u), u)} step={u === "in" ? 0.01 : 0.1} min={0.01} onCommit={setH} />
+          <NumberBox label={`Высота (${u})`} value={roundFor(fromMm(h, u), u)} step={u === "in" ? 0.01 : 0.1} min={0.01} onCommit={setH} />
         </label>
-        <div className="segmented small" role="group" aria-label="Units">
+        <div className="segmented small" role="group" aria-label="Единицы">
           {(["mm", "in"] as const).map((x) => (
             <button key={x} className={u === x ? "active" : ""} aria-pressed={u === x} onClick={() => actions.setUnits(x)}>
               {x}
@@ -79,41 +79,41 @@ export function DimensionsSection() {
           ))}
         </div>
       </div>
-      <div className="hint-strip" aria-label="Dimensions help">
+      <div className="hint-strip" aria-label="Подсказки по размерам">
         <span>
-          Width <Hint id="dimensions.width" />
+          Ширина <Hint id="dimensions.width" />
         </span>
         <span>
-          Height <Hint id="dimensions.height" />
+          Высота <Hint id="dimensions.height" />
         </span>
         <span>
-          Lock <Hint id="dimensions.aspect-lock" />
+          Фиксация <Hint id="dimensions.aspect-lock" />
         </span>
         <span>
-          Units <Hint id="dimensions.units" />
+          Единицы <Hint id="dimensions.units" />
         </span>
         <span>
-          Flip H <Hint id="dimensions.flip-horizontal" />
+          Отразить Г <Hint id="dimensions.flip-horizontal" />
         </span>
         <span>
-          Flip V <Hint id="dimensions.flip-vertical" />
+          Отразить В <Hint id="dimensions.flip-vertical" />
         </span>
         <span>
-          Rotate <Hint id="dimensions.rotate" />
+          Поворот <Hint id="dimensions.rotate" />
         </span>
       </div>
       <div className="button-row">
-        <button onClick={() => actions.flipSelection("h")} title="Flip left-right">
-          Flip H
+        <button onClick={() => actions.flipSelection("h")} title="Отразить по горизонтали">
+          Отразить Г
         </button>
-        <button onClick={() => actions.flipSelection("v")} title="Flip top-bottom">
-          Flip V
+        <button onClick={() => actions.flipSelection("v")} title="Отразить по вертикали">
+          Отразить В
         </button>
-        <button onClick={() => actions.rotateSelection(90)} title="Rotate 90 degrees clockwise">
-          Rotate 90°
+        <button onClick={() => actions.rotateSelection(90)} title="Повернуть на 90° по часовой">
+          Повернуть 90°
         </button>
       </div>
-      <Toggle label="Keep aspect ratio" checked={state.aspectLock} onChange={actions.setAspectLock} help="When on, changing width also changes height. Ctrl while dragging a handle does the opposite." />
+      <Toggle label="Сохранять пропорции" checked={state.aspectLock} onChange={actions.setAspectLock} help="При включении изменение ширины меняет высоту. Ctrl при перетаскивании маркера — наоборот." />
     </Section>
   );
 }

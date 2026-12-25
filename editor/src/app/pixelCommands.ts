@@ -14,15 +14,15 @@ export function pixelCommands(engine: EngineClient, app: AppApi | undefined, sta
   const c = (id: string, label: string, run: () => void, extra: Partial<Command> = {}): Command => ({ id: `pixel.${id}`, group: "Pixel art", label, enabled: true, run, ...extra });
   const out: Command[] = [];
   for (const t of PIXEL_TOOLS) out.push(c(`tool.${t.id}`, `Pixel art: ${t.label} tool`, () => (show(), pixel.actions.setTool(t.id)), { shortcut: t.key.toUpperCase(), keywords: `${t.help} draw paint` }));
-  for (const s of ["tatami", "cross", "satin"] as PixelStyle[]) out.push(c(`style.${s}`, `Pixel art: ${s} stitches`, () => (show(), pixel.actions.setStyle(s)), { keywords: "style cell block" }));
+  for (const s of ["tatami", "cross", "satin"] as PixelStyle[]) out.push(c(`style.${s}`, `Пиксель-арт: стиль ${s}`, () => (show(), pixel.actions.setStyle(s)), { keywords: "style cell block" }));
   out.push(
-    c("open", "Pixel art: open the pixel editor", () => show(), { keywords: "grid sprite" }),
-    c("new", "Pixel art: new grid", () => (show(), pixel.actions.load(null)), { keywords: "clear blank 32" }),
-    c("undo", "Pixel art: undo", () => pixel.actions.undo(), { enabled: px.undoDepth > 0, shortcut: "⌘Z" }),
-    c("redo", "Pixel art: redo", () => pixel.actions.redo(), { enabled: px.redoDepth > 0, shortcut: "⇧⌘Z" }),
-    c("clear", "Pixel art: clear the grid", () => pixel.actions.clear(), { enabled: filled }),
-    c("send", "Pixel art: send to the editor", () => void sendPixelToEditor(engine, actions, state.design?.hoop ?? DEFAULT_HOOP).then((ok) => ok && app?.go("editor")), { enabled: filled, keywords: "add design objects" }),
-    c("export", "Pixel art: export…", () => (show(), pixel.actions.setExportOpen(true)), { enabled: filled, keywords: "pes dst save" }),
+    c("open", "Пиксель-арт: открыть редактор", () => show(), { keywords: "grid sprite" }),
+    c("new", "Пиксель-арт: новая сетка", () => (show(), pixel.actions.load(null)), { keywords: "clear blank 32" }),
+    c("undo", "Пиксель-арт: отменить", () => pixel.actions.undo(), { enabled: px.undoDepth > 0, shortcut: "⌘Z" }),
+    c("redo", "Пиксель-арт: повторить", () => pixel.actions.redo(), { enabled: px.redoDepth > 0, shortcut: "⇧⌘Z" }),
+    c("clear", "Пиксель-арт: очистить сетку", () => pixel.actions.clear(), { enabled: filled }),
+    c("send", "Пиксель-арт: в редактор", () => void sendPixelToEditor(engine, actions, state.design?.hoop ?? DEFAULT_HOOP).then((ok) => ok && app?.go("editor")), { enabled: filled, keywords: "add design objects" }),
+    c("export", "Пиксель-арт: экспорт…", () => (show(), pixel.actions.setExportOpen(true)), { enabled: filled, keywords: "pes dst save" }),
   );
   return out;
 }

@@ -33,21 +33,21 @@ export function HintCard({ entry, what, onMore }: { entry: HintEntry; what?: str
     <>
       <strong className="hint-title">{entry.label}</strong>
       <p>
-        <span className="hint-key">What it does</span> {what ?? entry.what}
+        <span className="hint-key">Назначение</span> {what ?? entry.what}
       </p>
       <p>
-        <span className="hint-key">When to change it</span> {entry.when}
+        <span className="hint-key">Когда менять</span> {entry.when}
       </p>
       <p>
-        <span className="hint-key">Typical</span> {entry.typical}
+        <span className="hint-key">Обычно</span> {entry.typical}
       </p>
       {entry.effects && (
         <p>
-          <span className="hint-key">Watch out</span> {entry.effects}
+          <span className="hint-key">Обратите внимание</span> {entry.effects}
         </p>
       )}
       <button type="button" className="link-button hint-more" onClick={onMore}>
-        Read more in the guide
+        Подробнее в справочнике
       </button>
     </>
   );
@@ -108,9 +108,9 @@ export function Hint({ id, what }: { id: string; what?: string }) {
         tabIndex={0}
         className="help-tip hint-button"
         data-hint={id}
-        aria-label="Help"
+        aria-label="Справка"
         aria-description={entry.label}
-        title={`Help: ${entry.label}`}
+        title={`Справка: ${entry.label}`}
         aria-expanded={open}
         aria-controls={open ? cardId : undefined}
         aria-haspopup="dialog"
@@ -192,7 +192,7 @@ export function HintList({ ids, label, guideId, name }: { ids: readonly string[]
               ))}
             </dl>
             <button type="button" className="link-button hint-more" onClick={more}>
-              Read more in the guide
+              Подробнее в справочнике
             </button>
           </div>,
           document.body,

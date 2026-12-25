@@ -1,7 +1,7 @@
 ---
 id: "projects-and-autosave"
-title: "Projects and autosave"
-summary: "How .lilo project files work, where they are saved and how autosave protects your work."
+title: "Проекты и автосохранение"
+summary: "Как устроены проекты .lilo, куда они сохраняются и как автосохранение защищает работу."
 section: "projects"
 order: 1
 keywords: ["project", ".lilo", "save", "autosave", "documents", "recent", "open", "revert", "save as", "file menu", "thumbnail"]
@@ -9,44 +9,44 @@ appContext: ["dialog.file-menu", "view.home"]
 status: "ready"
 ---
 
-# Projects and autosave
+# Проекты и автосохранение
 
-A **project** is your whole design in one file with the ending **.lilo**. It holds your shapes, settings, reference pictures and a small preview image.
+**Проект** — весь дизайн в одном файле с расширением **.lilo**. В нём фигуры, настройки, исходные картинки и небольшое превью.
 
-## The File menu
+## Меню «Файл»
 
-The **File** menu in the top-left of the editor has:
+В левом верхнем углу редактора **Файл**:
 
-- **New design** (**⌘N**)
-- **Open…** (**⌘O**), for a .lilo project or a stitch file like PES or DST
-- **Save** (**⌘S**)
-- **Save As…** (**⇧⌘S**)
-- **Revert to saved**, which throws away changes since your last save
-- **Version history**
-- Open image, Export and Send
+- **Новый дизайн** (**⌘N**)
+- **Открыть…** (**⌘O**) — проект .lilo или файл стежков (PES, DST и др.)
+- **Сохранить** (**⌘S**)
+- **Сохранить как…** (**⇧⌘S**)
+- **Вернуть к сохранённому** — отменить изменения с последнего сохранения
+- **История версий**
+- Открыть изображение, Экспорт и Отправка
 
-## Where files go
+## Куда сохраняется
 
-The first time you save, Lilo suggests **Documents, then Lilo**. You can save anywhere. Home lists recent projects, newest first, with a thumbnail.
+При первом сохранении Lilo предлагает **Документы → Lilo**. Можно выбрать любое место. На главном экране недавние проекты — с миниатюрой, новые сверху.
 
-A small dot next to the project name means you have unsaved changes.
+Точка у имени проекта значит несохранённые изменения.
 
-## Autosave
+## Автосохранение
 
-Lilo saves a copy of your work every **30 seconds** and when you click away from the window. These copies go into the project's own **version history**, not over your last real save. So autosave never destroys a save you chose to keep.
+Lilo сохраняет копию каждые **30 секунд** и при уходе фокуса с окна. Копии попадают в **историю версий** проекта, а не поверх последнего ручного сохранения. Автосохранение не затирает то, что вы сами сохранили.
 
-If Lilo closes by accident, open the project again and look in **Version history**.
+Если Lilo закрылся неожиданно, откройте проект снова и зайдите в **Историю версий**.
 
-## Opening a project
+## Открытие проекта
 
-Use **Open…** on Home, **⌘O**, or double-click a .lilo file. Lilo asks before it throws away unsaved changes in the current design.
+**Открыть…** на главном экране, **⌘O** или двойной щелчок по .lilo. Lilo спросит, прежде чем отбросить несохранённые изменения в текущем дизайне.
 
-You can also open a stitch file (PES, DST and others) the same way. It becomes a new, unsaved project. The first **Save** makes a .lilo and never touches the original. Read [Opening files](opening-files.md).
+Файл стежков (PES, DST и др.) открывается так же. Получится новый несохранённый проект. Первое **Сохранить** создаёт .lilo и не трогает оригинал. Читайте [Открытие файлов](opening-files.md).
 
-## Name your project
+## Имя проекта
 
-Click the name in the top bar and type. A good name is the job: "JK lining monogram". It also becomes the default file name when you export.
+Щёлкните имя на верхней панели и введите текст. Хорошее имя — как у заказа: «Монограмма JK на подкладке». Оно же по умолчанию при экспорте.
 
-## Related
+## См. также
 
-[Version history](version-history.md)
+[История версий](version-history.md)

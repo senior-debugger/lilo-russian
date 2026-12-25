@@ -8,7 +8,7 @@ export { MAX_STITCH_FILE_BYTES, OPEN_EXTENSIONS, STITCH_EXTENSIONS, TOO_BIG_MESS
 /**
  * Opening a stitch file (PES, DST, JEF, ...) as an editable design. ONE function used by every way in:
  * File > Open, the Home screen, a file dropped on the window, Finder "Open with Lilo", the command
- * palette, the Converter's "Open in editor" and a drop onto a design that is already open. It reads the
+ * palette, the Converter's "Открыть в редакторе" and a drop onto a design that is already open. It reads the
  * file with the engine (every needle drop kept, as manual-stitch objects) and shapes the result; the
  * callers decide where it goes (a new project, or a new layer in the open one).
  */
@@ -36,7 +36,7 @@ export async function readStitchFile(engine: EngineClient, file: { name: string;
     throw new StitchImportError(UNREADABLE_MESSAGE);
   }
   const objects = r.design.objects as RunObject[];
-  if (objects.length === 0) throw new StitchImportError("There are no stitches in this file, so there's nothing to open.");
+  if (objects.length === 0) throw new StitchImportError("В файле нет стежков — открывать нечего.");
   return { name: stemOf(file.name).slice(0, 80), threads: r.design.threads, objects, warnings: r.warnings.map((w) => w.message) };
 }
 
@@ -67,7 +67,7 @@ export function designFromStitches(imp: StitchImport, hoops: HoopChoice = {}): {
   if (pick?.kind === "fit") design.hoop = pick.hoop;
   else if (pick?.closest) {
     design.hoop = pick.closest;
-    warnings.push("This design is bigger than any hoop on your list, so it needs re-hooping to sew.");
+    warnings.push("Дизайн больше любых пялец в списке — для вышивки потребуется перетянуть.");
   }
   return { design, warnings };
 }

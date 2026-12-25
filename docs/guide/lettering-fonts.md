@@ -1,7 +1,7 @@
 ---
 id: "lettering-fonts"
-title: "Lettering: built-in fonts"
-summary: "Type a word or monogram, pick an embroidery font that suits the height, and add it to your design."
+title: "Надписи: встроенные шрифты"
+summary: "Введите слово или монограмму, выберите шрифт вышивки под высоту и добавьте в дизайн."
 section: "lettering"
 order: 1
 keywords: ["lettering", "text", "font", "monogram", "name", "letters", "height", "fit", "built-in", "spacing", "align", "suit lining", "initials"]
@@ -9,51 +9,51 @@ appContext: ["tool.text", "panel.text", "panel.fonts"]
 status: "ready"
 ---
 
-# Lettering: built-in fonts
+# Надписи: встроенные шрифты
 
-Lilo comes with about a hundred **embroidery fonts**. These are not ordinary computer fonts. Each one was drawn to be sewn: the stitches follow the letter shape, and each font has a height range where it sews well.
+В Lilo около сотни **шрифтов вышивки**. Это не обычные компьютерные шрифты. Каждый нарисован для шитья: стежки следуют форме букв, у каждого свой диапазон высоты, где он шьётся хорошо.
 
-## Add text
+## Добавить текст
 
-1. Choose the **Text** tool (press **T**) or **Type a monogram** on Home.
-2. Click on the canvas where the text should go.
-3. Type in the **Text** box in the left panel.
-4. Choose a **Height (mm)**. Quick buttons give 6, 10, 15 and 25 mm. Or type your own.
-5. Pick a font from the **Fonts** list.
-6. Press **Add text**.
+1. Инструмент **Text** (**T**) или **Type a monogram** на главном экране.
+2. Щелчок на холсте, где нужен текст.
+3. Ввод в поле **Text** на левой панели.
+4. **Height (mm)**. Быстрые кнопки 6, 10, 15 и 25 мм. Или своё значение.
+5. Шрифт из списка **Fonts**.
+6. **Add text**.
 
-To change text later, select a word on the canvas. The panel becomes **Edit text**. Press **Update text** to apply your changes. **New text** starts another.
+Чтобы изменить позже, выделите слово на холсте. Панель станет **Edit text**. **Update text** — применить. **New text** — ещё одна надпись.
 
-## The controls
+## Элементы управления
 
-- **Letter spacing** moves letters apart or closer together.
-- **Line spacing** sets the gap between lines.
-- **Align** is left, centre or right, for text with more than one line.
-- The thread colour is the one in the panel's **Colour** control.
+- **Letter spacing** — развести или сблизить буквы.
+- **Line spacing** — интервал между строками.
+- **Align** — влево, по центру или вправо для нескольких строк.
+- Цвет нити — в **Colour** на панели.
 
 ## Fit this height
 
-Every font has a height range where it sews cleanly. The **Only fonts for N mm** checkbox hides fonts that do not suit your height. Leave it on while you choose.
+У каждого шрифта диапазон высоты для чистого шитья. Флажок **Only fonts for N mm** скрывает неподходящие. Оставьте включённым при выборе.
 
-A warning appears under the height box if the font is wrong for the size. For example, a font drawn for 15 to 30 mm letters piles up thread at 8 mm. Pick a font with a smaller range.
+Под полем высоты предупреждение, если размер не подходит шрифту. Например, шрифт для 15–30 мм в 8 мм даёт наложение нити. Выберите шрифт с меньшим диапазоном.
 
-## A monogram for a suit lining
+## Монограмма на подкладке костюма
 
-A 10 mm "JK" inside a suit jacket works well as follows.
+«JK» 10 мм на подкладке пиджака:
 
-1. Set the Sewing setup to **Shirting / lining**.
-2. Choose a font that suits 10 mm with the checkbox on.
-3. Use **Align: center** and add a little **Letter spacing**, about 0.5 mm.
-4. Use a thread that is a shade off the lining, not a stark contrast.
+1. Sewing setup — **Shirting / lining**.
+2. Шрифт под 10 мм с включённым флажком.
+3. **Align: center** и **Letter spacing** около 0,5 мм.
+4. Нить на тон отличную от подкладки, не резкий контраст.
 
-## Small letters
+## Мелкие буквы
 
-Letters under about 6 mm with 40 wt thread fill in. Read [Small letters](small-letters.md).
+Буквы примерно ниже 6 мм с нитью 40 wt заливаются. См. [Small letters](small-letters.md).
 
-## Your own fonts
+## Свои шрифты
 
-Read [Using your own fonts](own-fonts.md).
+См. [Using your own fonts](own-fonts.md).
 
-## Licences
+## Лицензии
 
-Every built-in font ships with its own licence. See [Licence and credits](licence-and-credits.md).
+У каждого встроенного шрифта своя лицензия. См. [Licence and credits](licence-and-credits.md).

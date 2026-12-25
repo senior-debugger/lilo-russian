@@ -22,4 +22,4 @@ export function useResolvedSewing(): SewingSetup {
 }
 
 /** "Suiting" from "Suiting (woven wool / blends)", "Shirting" from "Shirting / lining (light woven)". */
-export const shortFabric = (label: string): string => label.split(/\s*[(/]/)[0].trim();
+export const shortТкань = (label: string): string => label.split(/\s*[(/]/)[0].trim();

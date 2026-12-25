@@ -1,7 +1,7 @@
 ---
 id: "add-by-photo"
-title: "Add a spool by photo"
-summary: "Photograph a thread label and let Lilo read it and suggest the thread."
+title: "Добавить катушку по фото"
+summary: "Сфотографируйте этикетку нити и позвольте Lilo прочитать её и предложить нить."
 section: "threads"
 order: 3
 keywords: ["photo", "ocr", "label", "camera", "scan", "spool", "add", "read text"]
@@ -9,35 +9,35 @@ appContext: ["panel.my-threads"]
 status: "ready"
 ---
 
-# Add a spool by photo
+# Добавить катушку по фото
 
-You can add a spool without typing its code. Lilo reads the label from a photo.
+Можно добавить катушку, не вводя код вручную. Lilo читает этикетку с фотографии.
 
-## Steps
+## Шаги
 
-1. Open the **My Threads** tab in the Sew order panel.
-2. Open **Add a spool by photo**.
-3. Choose a photo of the label. Take it in good light, close enough to read the code, with no glare.
-4. Lilo reads the text and suggests which thread it is.
-5. **Check the suggestion.** Then confirm.
+1. Откройте вкладку **My Threads** на панели порядка вышивки.
+2. Откройте **Add a spool by photo**.
+3. Выберите фото этикетки. Снимайте при хорошем свете, достаточно близко, чтобы код был читаем, без бликов.
+4. Lilo распознаёт текст и предлагает, какая это нить.
+5. **Проверьте предложение.** Затем подтвердите.
 
-You always confirm. Lilo never adds a spool on its own.
+Вы всегда подтверждаете сами. Lilo никогда не добавляет катушку без вас.
 
-## If Lilo reads it wrong
+## Если Lilo распознал неверно
 
-Reading text from a picture is not perfect. If the suggestion is wrong, search the catalogue by code, or fill in the spool by hand.
+Чтение текста с картинки не идеально. Если предложение неверно, найдите нить в каталоге по коду или заполните данные катушки вручную.
 
-## Tips for a good photo
+## Советы для хорошего фото
 
-- Lay the spool on a plain surface.
-- Hold the camera square to the label.
-- Make sure the number and the brand name are both visible.
-- Avoid shiny reflections on the plastic.
+- Положите катушку на однотонную поверхность.
+- Держите камеру прямо к этикетке.
+- Убедитесь, что видны и номер, и название бренда.
+- Избегайте бликов на пластике.
 
-## Privacy
+## Конфиденциальность
 
-The photo is read on your computer. Lilo does not send it anywhere.
+Фото обрабатывается на вашем компьютере. Lilo никуда его не отправляет.
 
-## Related
+## См. также
 
 [My Threads](my-threads.md)

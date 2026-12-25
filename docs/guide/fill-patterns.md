@@ -21,348 +21,348 @@ Set the pattern in the **Fill pattern** section of the left panel. Each preview 
 
 ## Rows patterns (12)
 
-### Tatami
+### Татами
 
-The classic fill: parallel rows with each row's stitches offset from its neighbours.
-
-Supports a gradient. Gets the automatic underlay.
-
-### Original
-
-Parallel rows with a four-step stagger, giving a softer, less regular texture than tatami.
+Классическая заливка: параллельные ряды со смещением стежков в каждом ряду.
 
 Supports a gradient. Gets the automatic underlay.
 
-### Triangle
+### Оригинал
 
-Rows that zig-zag in a triangle wave, so stitches form rows of small triangles.
-
-Supports a gradient. Gets the automatic underlay.
-
-### Waves
-
-Smooth wavy rows.
+Параллельные ряды с четырёхшаговым смещением — мягче и менее регулярно, чем татами.
 
 Supports a gradient. Gets the automatic underlay.
 
-| Setting | Range | Default | What it does |
-| --- | --- | --- | --- |
-| Steps | 2 to 12 | 4 | Needle points per half wave. More steps make smoother curves. |
-| Amplitude | 0.2 to 6 | 1 | How far each wave swings sideways, in millimetres. |
+### Треугольник
 
-### Columns
-
-Rows whose needle points line up, so stitches stack into straight columns.
+Ряды в виде треугольной волны, стежки образуют ряды мелких треугольников.
 
 Supports a gradient. Gets the automatic underlay.
 
-### Offset columns
+### Волны
 
-Like Columns, but every other row is shifted by half a stitch.
-
-Supports a gradient. Gets the automatic underlay.
-
-### Zig-zag
-
-Rows of zig-zag stitches that swing across a band, like a wide satin.
+Плавные волнистые ряды.
 
 Supports a gradient. Gets the automatic underlay.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Band width | 0.8 to 8 | 2.5 | How wide each zig-zag band is. |
+| Шаги | 2 to 12 | 4 | Точек иглы на полуволну. Больше шагов — более гладкие кривые. |
+| Амплитуда | 0.2 to 6 | 1 | Насколько далеко волна отклоняется вбок, в миллиметрах. |
 
-### Heartbeat
+### Колонки
 
-Rows that run flat and then spike like a heart monitor.
+Ряды с совпадающими точками иглы — стежки выстраиваются в прямые колонки.
+
+Supports a gradient. Gets the automatic underlay.
+
+### Смещённые колонки
+
+Как «Колонки», но каждый второй ряд сдвинут на полстежка.
+
+Supports a gradient. Gets the automatic underlay.
+
+### Зигзаг
+
+Ряды зигзагообразных стежков через полосу, как широкий сатин.
 
 Supports a gradient. Gets the automatic underlay.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Intensity | 1 to 5 | 2.5 | How tall the spikes are. |
+| Ширина полосы | 0.8 to 8 | 2.5 | Ширина каждой зигзагообразной полосы. |
 
-### Staircase
+### Кардиограмма
 
-Rows that climb in steps.
-
-Supports a gradient. Gets the automatic underlay.
-
-| Setting | Range | Default | What it does |
-| --- | --- | --- | --- |
-| Step height | 0.2 to 4 | 1 | How far each step climbs, in millimetres. |
-| Steps | 1 to 8 | 2 | Stitches along each tread before the next riser. |
-
-### Rainfall
-
-Randomly staggered, randomly sized stitches, like rain streaks.
+Ряды, которые идут ровно и затем всплесками, как на кардиограмме.
 
 Supports a gradient. Gets the automatic underlay.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Chaos | 0 to 1 | 0.5 | How much stitch lengths and starts vary. |
-| Density | 0.4 to 2 | 1 | Higher packs the rows closer together. |
+| Интенсивность | 1 to 5 | 2.5 | Высота всплесков. |
 
-### Crosshatch
+### Лестница
 
-Two sets of thin lines crossing at right angles.
+Ряды, поднимающиеся ступеньками.
+
+Supports a gradient. Gets the automatic underlay.
+
+| Setting | Range | Default | What it does |
+| --- | --- | --- | --- |
+| Высота ступени | 0.2 to 4 | 1 | На сколько поднимается каждая ступень, в миллиметрах. |
+| Шаги | 1 to 8 | 2 | Стежков по проступи перед следующим подъёмом. |
+
+### Дождь
+
+Случайно смещённые и разной длины стежки, как капли дождя.
+
+Supports a gradient. Gets the automatic underlay.
+
+| Setting | Range | Default | What it does |
+| --- | --- | --- | --- |
+| Хаос | 0 to 1 | 0.5 | Насколько меняются длины стежков и начала рядов. |
+| Плотность | 0.4 to 2 | 1 | Большее значение сближает ряды. |
+
+### Перекрёстная штриховка
+
+Два набора тонких линий под прямым углом.
 
 Supports a gradient. Open pattern: no automatic underlay, because it would show through the gaps.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Line pitch | 0.6 to 6 | 1.4 | Distance between the lines in each direction. |
+| Шаг линий | 0.6 to 6 | 1.4 | Расстояние между линиями в каждом направлении. |
 
-### Plaid
+### Клетка
 
-Bands of three tight lines, crossing at right angles with open gaps.
+Полосы из трёх плотных линий, пересекающиеся под прямым углом с промежутками.
 
 Supports a gradient. Open pattern: no automatic underlay, because it would show through the gaps.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Band pitch | 2 to 12 | 4 | Distance from one band to the next. |
+| Шаг полос | 2 to 12 | 4 | Расстояние от одной полосы до следующей. |
 
 ## Motif patterns (17)
 
-### Hearts S
+### Сердца S
 
-A lattice of small hearts.
-
-No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
-
-| Setting | Range | Default | What it does |
-| --- | --- | --- | --- |
-| Size | 2 to 20 | 3.5 | Width of each repeated shape in millimetres. |
-
-### Hearts M
-
-A lattice of medium hearts, each with an inner heart.
+Решётка из маленьких сердец.
 
 No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Size | 2 to 20 | 5.5 | Width of each repeated shape in millimetres. |
+| Размер | 2 to 20 | 3.5 | Ширина каждой повторяющейся фигуры в миллиметрах. |
 
-### Hearts L
+### Сердца M
 
-A lattice of large hearts with two inner hearts.
-
-No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
-
-| Setting | Range | Default | What it does |
-| --- | --- | --- | --- |
-| Size | 2 to 20 | 8 | Width of each repeated shape in millimetres. |
-
-### Diamonds S
-
-A lattice of small diamonds.
+Решётка из средних сердец с внутренним сердцем.
 
 No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Size | 2 to 20 | 3.5 | Width of each repeated shape in millimetres. |
+| Размер | 2 to 20 | 5.5 | Ширина каждой повторяющейся фигуры в миллиметрах. |
 
-### Diamonds M
+### Сердца L
 
-A lattice of medium diamonds, each with an inner diamond.
-
-No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
-
-| Setting | Range | Default | What it does |
-| --- | --- | --- | --- |
-| Size | 2 to 20 | 5.5 | Width of each repeated shape in millimetres. |
-
-### Diamonds L
-
-A lattice of large diamonds with two inner diamonds.
+Решётка из больших сердец с двумя внутренними сердцами.
 
 No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Size | 2 to 20 | 8 | Width of each repeated shape in millimetres. |
+| Размер | 2 to 20 | 8 | Ширина каждой повторяющейся фигуры в миллиметрах. |
 
-### Circles S
+### Ромбы S
 
-A lattice of small circles.
-
-No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
-
-| Setting | Range | Default | What it does |
-| --- | --- | --- | --- |
-| Size | 2 to 20 | 3.5 | Width of each repeated shape in millimetres. |
-
-### Circles M
-
-A lattice of medium circles with an inner ring.
+Решётка из маленьких ромбов.
 
 No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Size | 2 to 20 | 5.5 | Width of each repeated shape in millimetres. |
+| Размер | 2 to 20 | 3.5 | Ширина каждой повторяющейся фигуры в миллиметрах. |
 
-### Circles L
+### Ромбы M
 
-A lattice of large circles with two inner rings.
-
-No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
-
-| Setting | Range | Default | What it does |
-| --- | --- | --- | --- |
-| Size | 2 to 20 | 8 | Width of each repeated shape in millimetres. |
-
-### Hexweave
-
-A lattice of hexagons, each with three spokes so it reads as woven cubes.
+Решётка из средних ромбов с внутренним ромбом.
 
 No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Cell size | 2 to 20 | 6 | Width of each repeated shape in millimetres. |
+| Размер | 2 to 20 | 5.5 | Ширина каждой повторяющейся фигуры в миллиметрах. |
 
-### Brick
+### Ромбы L
 
-Brick wall outlines: rectangles with every other row offset.
-
-No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
-
-| Setting | Range | Default | What it does |
-| --- | --- | --- | --- |
-| Size | 2 to 20 | 5 | Width of each repeated shape in millimetres. |
-
-### Herringbone
-
-Diagonal strokes that alternate direction column by column.
+Решётка из больших ромбов с двумя внутренними ромбами.
 
 No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Size | 2 to 20 | 4 | Width of each repeated shape in millimetres. |
+| Размер | 2 to 20 | 8 | Ширина каждой повторяющейся фигуры в миллиметрах. |
 
-### Basketweave
+### Круги S
 
-Square blocks of three parallel lines, alternating across and down.
-
-No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
-
-| Setting | Range | Default | What it does |
-| --- | --- | --- | --- |
-| Size | 2 to 20 | 6 | Width of each repeated shape in millimetres. |
-
-### Scales
-
-Overlapping fish scale arcs.
+Решётка из маленьких кругов.
 
 No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Size | 2 to 20 | 5 | Width of each repeated shape in millimetres. |
+| Размер | 2 to 20 | 3.5 | Ширина каждой повторяющейся фигуры в миллиметрах. |
 
-### Stars
+### Круги M
 
-A lattice of five-point stars.
-
-No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
-
-| Setting | Range | Default | What it does |
-| --- | --- | --- | --- |
-| Size | 2 to 20 | 5 | Width of each repeated shape in millimetres. |
-
-### Chevrons
-
-Stacked V shapes that join into zig-zag lines.
+Решётка из средних кругов с внутренним кольцом.
 
 No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Size | 2 to 20 | 4 | Width of each repeated shape in millimetres. |
+| Размер | 2 to 20 | 5.5 | Ширина каждой повторяющейся фигуры в миллиметрах. |
 
-### Honeycomb
+### Круги L
 
-Hexagon outlines sharing their edges.
+Решётка из больших кругов с двумя внутренними кольцами.
 
 No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Size | 2 to 20 | 5 | Width of each repeated shape in millimetres. |
+| Размер | 2 to 20 | 8 | Ширина каждой повторяющейся фигуры в миллиметрах. |
+
+### Шестиугольное плетение
+
+Решётка из шестиугольников с тремя спицами, как плетёные кубы.
+
+No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
+
+| Setting | Range | Default | What it does |
+| --- | --- | --- | --- |
+| Размер ячейки | 2 to 20 | 6 | Ширина каждой повторяющейся фигуры в миллиметрах. |
+
+### Кирпичная кладка
+
+Контуры кирпичей: прямоугольники со смещением в каждом втором ряду.
+
+No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
+
+| Setting | Range | Default | What it does |
+| --- | --- | --- | --- |
+| Размер | 2 to 20 | 5 | Ширина каждой повторяющейся фигуры в миллиметрах. |
+
+### Ёлочка
+
+Диагональные штрихи, чередующие направление по столбцам.
+
+No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
+
+| Setting | Range | Default | What it does |
+| --- | --- | --- | --- |
+| Размер | 2 to 20 | 4 | Ширина каждой повторяющейся фигуры в миллиметрах. |
+
+### Корзинное плетение
+
+Квадратные блоки из трёх параллельных линий, чередуя горизонталь и вертикаль.
+
+No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
+
+| Setting | Range | Default | What it does |
+| --- | --- | --- | --- |
+| Размер | 2 to 20 | 6 | Ширина каждой повторяющейся фигуры в миллиметрах. |
+
+### Чешуя
+
+Дуги перекрывающейся рыбьей чешуи.
+
+No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
+
+| Setting | Range | Default | What it does |
+| --- | --- | --- | --- |
+| Размер | 2 to 20 | 5 | Ширина каждой повторяющейся фигуры в миллиметрах. |
+
+### Звёзды
+
+Решётка из пятиконечных звёзд.
+
+No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
+
+| Setting | Range | Default | What it does |
+| --- | --- | --- | --- |
+| Размер | 2 to 20 | 5 | Ширина каждой повторяющейся фигуры в миллиметрах. |
+
+### Шевроны
+
+Сложенные буквы V, сливающиеся в зигзагообразные линии.
+
+No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
+
+| Setting | Range | Default | What it does |
+| --- | --- | --- | --- |
+| Размер | 2 to 20 | 4 | Ширина каждой повторяющейся фигуры в миллиметрах. |
+
+### Соты
+
+Контуры шестиугольников с общими рёбрами.
+
+No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
+
+| Setting | Range | Default | What it does |
+| --- | --- | --- | --- |
+| Размер | 2 to 20 | 5 | Ширина каждой повторяющейся фигуры в миллиметрах. |
 
 ## Path patterns (7)
 
-### Spiral
+### Спираль
 
-One or more arms spiralling out from the centre.
-
-No gradient. Gets the automatic underlay. Has a movable centre: drag the cross on the canvas.
-
-| Setting | Range | Default | What it does |
-| --- | --- | --- | --- |
-| Tightness | 0.5 to 4 | 1 | Higher packs the lines closer together. |
-| Arms | 1 to 6 | 1 | How many spiral arms wind out from the centre. |
-
-### Tornado
-
-Curved lines swirling out from the centre.
+Одна или несколько спиральных ветвей из центра.
 
 No gradient. Gets the automatic underlay. Has a movable centre: drag the cross on the canvas.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Tightness | 0.5 to 4 | 1 | Higher packs the lines closer together. |
-| Rotations | 0.25 to 4 | 1 | How many full turns each line makes on its way out. |
+| Сжатие | 0.5 to 4 | 1 | Большее значение сближает линии. |
+| Лучи | 1 to 6 | 1 | Сколько спиральных ветвей расходится из центра. |
 
-### Streamlines
+### Торнадо
 
-Flow lines that follow the stitch angle, and bend toward any guide curves you draw.
+Изогнутые линии, закручивающиеся из центра.
+
+No gradient. Gets the automatic underlay. Has a movable centre: drag the cross on the canvas.
+
+| Setting | Range | Default | What it does |
+| --- | --- | --- | --- |
+| Сжатие | 0.5 to 4 | 1 | Большее значение сближает линии. |
+| Витки | 0.25 to 4 | 1 | Сколько полных оборотов делает каждая линия к краю. |
+
+### Линии тока
+
+Линии тока вдоль угла стежка, изгибающиеся к нарисованным направляющим.
 
 No gradient. Gets the automatic underlay. Follows guide curves you draw.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Separation | 0.25 to 3 | 0.5 | Distance between neighbouring flow lines, in millimetres. |
+| Расстояние | 0.25 to 3 | 0.5 | Расстояние между соседними линиями тока, в миллиметрах. |
 
-### Circular
+### Концентрические круги
 
-Concentric rings around a centre you can move.
+Концентрические кольца вокруг перемещаемого центра.
 
 No gradient. Gets the automatic underlay. Has a movable centre: drag the cross on the canvas.
 
-### Sunburst
+### Солнечные лучи
 
-Straight rays fanning out from the centre.
+Прямые лучи, расходящиеся из центра.
 
 No gradient. Open pattern: no automatic underlay, because it would show through the gaps. Has a movable centre: drag the cross on the canvas.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Ray pitch | 0.4 to 5 | 1.2 | Distance between neighbouring rays at the outer edge. |
+| Шаг лучей | 0.4 to 5 | 1.2 | Расстояние между соседними лучами на внешнем крае. |
 
-### Contour
+### Контур
 
-Echoes of the shape's outline, stepping inward to the middle.
+Повторы контура фигуры, уходящие к середине.
 
 No gradient. Gets the automatic underlay.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Ring pitch | 0.3 to 4 | 0.6 | Distance between each ring and the next. |
+| Шаг колец | 0.3 to 4 | 0.6 | Расстояние между кольцами. |
 
-### Stipple
+### Точечная заливка
 
-A random scribble of short stitches joined into a mesh.
+Случайная сетка из коротких стежков.
 
 No gradient. Open pattern: no automatic underlay, because it would show through the gaps.
 
 | Setting | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Dot spacing | 0.8 to 5 | 1.8 | Average distance between dots. |
+| Расстояние точек | 0.8 to 5 | 1.8 | Среднее расстояние между точками. |
 

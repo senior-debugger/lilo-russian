@@ -1,7 +1,7 @@
 ---
 id: "send-troubleshooting"
-title: "Wi-Fi troubleshooting"
-summary: "Every message Lilo Link can show when a send fails, what it means and what to do."
+title: "Устранение неполадок Wi‑Fi"
+summary: "Все сообщения Lilo Link при сбое отправки: что означают и что делать."
 section: "sending"
 order: 4
 keywords: ["error", "failed", "troubleshoot", "wifi", "send", "unreachable", "timeout", "busy", "storage", "format", "pairing", "file exists", "ip", "not found", "unauthorized", "code"]
@@ -9,133 +9,133 @@ appContext: ["dialog.send", "link.machines", "link.send", "link.logs"]
 status: "ready"
 ---
 
-# Wi-Fi troubleshooting
+# Устранение неполадок Wi‑Fi
 
-When a send fails, Lilo shows a short message. Under the message is a **code**, a short word with an underscore. Find your code below.
+При сбое отправки Lilo показывает короткое сообщение. Под ним **код** — короткое слово с подчёркиванием. Найдите код ниже.
 
-First check the basics:
+Сначала базовое:
 
-1. The machine is **on** and awake.
-2. It is on a **2.4 GHz** network, the **same network** as your computer. Read [Set up Wi-Fi sending](lilo-link-wifi.md).
-3. Nothing else is sending to it.
+1. Машина **включена** и не спит.
+2. Сеть **2,4 ГГц**, **та же**, что у компьютера. Читайте [Настройка отправки по Wi‑Fi](lilo-link-wifi.md).
+3. Никто больше не отправляет на неё файл.
 
-## Codes
+## Коды
 
 ### `machine_unreachable`
-"Machine unreachable." Lilo cannot connect at all. The machine is off, asleep, on a different network or has a new address. **Do this:** turn the machine on, check its Wi-Fi, press **Scan network** again.
+«Machine unreachable.» Lilo не может подключиться. Машина выключена, спит, в другой сети или сменился адрес. **Действия:** включите машину, проверьте Wi‑Fi, снова **Scan network**.
 
 ### `machine_timeout`
-"Request to machine timed out." The machine did not answer in time. **Do this:** wake the machine, move closer to the router and try again.
+«Request to machine timed out.» Машина не ответила вовремя. **Действия:** разбудите машину, ближе к роутеру, повторите.
 
 ### `device_busy`
-"The machine is busy with another transfer." Another send is in progress. **Do this:** wait a minute, or restart the machine.
+«The machine is busy with another transfer.» Идёт другая передача. **Действия:** подождите минуту или перезапустите машину.
 
 ### `delivery_unknown`
-"Delivery could not be confirmed. Check the file on the device before sending again." The file may have arrived, but the machine did not confirm. **Do this:** look in the machine's file list before you send again. Sending twice could make a copy.
+«Delivery could not be confirmed. Check the file on the device before sending again.» Файл мог дойти, но подтверждения нет. **Действия:** проверьте список файлов на машине перед повторной отправкой. Повтор может создать копию.
 
 ### `identity_changed`
-"The device identity changed. Scan again and select the intended machine." The address now belongs to a different device. **Do this:** scan again and save the right machine.
+«The device identity changed. Scan again and select the intended machine.» По адресу теперь другое устройство. **Действия:** сканируйте снова и сохраните нужную машину.
 
 ### `unsupported_operation`
-"This device does not support that operation." The machine cannot do what Lilo asked, like listing storage. **Do this:** use another way, such as a [USB stick](usb-stick.md).
+«This device does not support that operation.» Машина не может выполнить запрос Lilo, например список памяти. **Действия:** другой способ, например [USB-накопитель](usb-stick.md).
 
 ### `file_exists`
-"A file with this name exists. Confirm replacement before sending." **Do this:** rename the project, or confirm the replacement.
+«A file with this name exists. Confirm replacement before sending.» **Действия:** переименуйте проект или подтвердите замену.
 
 ### `protocol_error`
-"Protocol error." The machine answered in a way Lilo did not expect. **Do this:** update Lilo and the machine's software, then try again. If it keeps happening, [report a bug](bug-reports.md).
+«Protocol error.» Ответ машины неожиданный для Lilo. **Действия:** обновите Lilo и ПО машины, повторите. Если не проходит — [сообщите об ошибке](bug-reports.md).
 
 ### `machine_rejected`
-"Machine rejected the request (machine error code N)." The machine understood and said no. **Do this:** read the number on the machine's screen. Check its manual. Often the file is too complex or the machine is in a mode that does not accept designs.
+«Machine rejected the request (machine error code N).» Машина поняла и отказала. **Действия:** число на экране машины. Руководство. Часто файл слишком сложный или режим не принимает дизайны.
 
 ### `file_too_large`
-"Design is N bytes but the machine accepts at most N bytes." **Do this:** make the design smaller or use fewer stitches. Choose **Standard** quality. Read [Standard or Premium](standard-vs-premium.md).
+«Design is N bytes but the machine accepts at most N bytes.» **Действия:** уменьшите дизайн или число стежков. **Standard**. Читайте [Standard или Premium](standard-vs-premium.md).
 
 ### `insufficient_storage`
-"Not enough free memory on the machine." **Do this:** delete old designs from the machine's memory.
+«Not enough free memory on the machine.» **Действия:** удалите старые дизайны с машины.
 
 ### `unsupported_format`
-"Unsupported design format; this machine accepts ..." **Do this:** export a format the machine accepts. Read [File formats](formats-reference.md).
+«Unsupported design format; this machine accepts ...» **Действия:** экспорт в поддерживаемый формат. Читайте [Форматы файлов](formats-reference.md).
 
 ### `upload_failed`
-"Upload rejected with HTTP status N." The upload was refused part-way. **Do this:** try again. If it repeats, restart the machine and Lilo.
+«Upload rejected with HTTP status N.» Загрузку прервали. **Действия:** повторите. Если снова — перезапуск машины и Lilo.
 
 ### `pairing_required`
-"Machine requires pairing." The machine wants to approve this computer first. A hint says what to press on the machine. **Do this:** follow the hint on the machine's screen, then send again.
+«Machine requires pairing.» Машине нужно одобрить этот компьютер. Подсказка, что нажать на машине. **Действия:** следуйте экрану машины, отправьте снова.
 
 ### `invalid_ip`
-"Is not an IP address." The address you typed is wrong. **Do this:** type four numbers separated by dots, like 192.168.1.50.
+«Is not an IP address.» Неверный адрес. **Действия:** четыре числа через точки, например 192.168.1.50.
 
 ### `missing_ip`
-An address is needed to test or send. **Do this:** choose a machine first.
+Нужен адрес для проверки или отправки. **Действия:** сначала выберите машину.
 
 ### `missing_filename`
-A file name is required. **Do this:** give your project a name in the top bar.
+Нужно имя файла. **Действия:** имя проекта на верхней панели.
 
 ### `cancelled`
-"Transfer cancelled." You (or something else) stopped the send. Send again if you want it.
+«Transfer cancelled.» Вы (или что-то ещё) остановили отправку. Отправьте снова при необходимости.
 
 ### `updating`
-"Bridge is updating." Lilo is installing an update. **Do this:** wait until it restarts.
+«Bridge is updating.» Lilo ставит обновление. **Действия:** дождитесь перезапуска.
 
 ### `unauthorized`
-"Missing or invalid API token." The window and Lilo's built-in connection service lost touch. **Do this:** restart Lilo.
+«Missing or invalid API token.» Окно и встроенный сервис связи Lilo рассинхронизировались. **Действия:** перезапустите Lilo.
 
 ### `not_found`
-The thing Lilo asked about (a saved machine or a transfer) does not exist any more. **Do this:** refresh the Machines list.
+Объект запроса (сохранённая машина или передача) больше не существует. **Действия:** обновите список Machines.
 
 ### `internal_error`
-Something went wrong inside Lilo. **Do this:** open **Lilo Link**, then **Logs**, and [report a bug](bug-reports.md) with the log text.
+Сбой внутри Lilo. **Действия:** **Lilo Link** → **Logs** и [сообщите об ошибке](bug-reports.md) с текстом журнала.
 
-## Less common codes
+## Редкие коды
 
-These come from Lilo's built-in connection service. You will rarely see them. Most need only a retry or a restart.
+От встроенного сервиса связи Lilo. Почти не встречаются. Обычно достаточно повтора или перезапуска.
 
 ### `ip_not_local`
-Lilo refuses to contact an address that is not on your home or office network. **Do this:** use the address shown on the machine's own network screen. It usually starts with 192.168 or 10.
+Lilo не обращается к адресу вне домашней или офисной сети. **Действия:** адрес с экрана сети машины. Обычно 192.168 или 10.
 
 ### `discovery_running`
-A network scan is already running. **Do this:** wait for it to finish.
+Сканирование сети уже идёт. **Действия:** дождитесь окончания.
 
 ### `queue_full`
-The send queue is full. **Do this:** wait for the current sends to finish, then try again.
+Очередь отправки полна. **Действия:** дождитесь текущих передач.
 
 ### `previous_delivery_unknown`
-An earlier send to this machine was never confirmed. **Do this:** check the machine's file list, resolve that send first, then send again.
+Предыдущая отправка на эту машину не подтверждена. **Действия:** проверьте файлы на машине, разберитесь с той передачей, затем снова.
 
 ### `not_cancellable`
-Only a send that is queued or waiting can be cancelled. **Do this:** wait for it to end.
+Отменить можно только отправку в очереди или ожидании. **Действия:** дождитесь завершения.
 
 ### `not_uncertain`
-This send does not need a confirmation. **Do this:** nothing. Refresh the Logs page.
+Эта отправка не требует подтверждения. **Действия:** ничего. Обновите страницу Logs.
 
 ### `empty_body`
-The file to send was empty. **Do this:** export the design again and check it has stitches.
+Отправляемый файл пуст. **Действия:** экспортируйте дизайн снова, проверьте стежки.
 
 ### `invalid_filename`
-The file name has a folder or odd characters in it. **Do this:** rename the project with letters and numbers only.
+В имени файла папка или недопустимые символы. **Действия:** переименуйте проект — только буквы и цифры.
 
 ### `confirmation_required`
-Deleting a file from a machine needs your confirmation. **Do this:** confirm in Lilo Link.
+Удаление файла с машины требует подтверждения. **Действия:** подтвердите в Lilo Link.
 
 ### `identity_required`
-Lilo must read the machine's status before it deletes a file. **Do this:** press **Test** on the machine first.
+Перед удалением файла Lilo должен прочитать статус машины. **Действия:** сначала **Test** на машине.
 
 ### `pairing_in_progress`
-Another pairing request is waiting for a decision. **Do this:** wait a moment and try again.
+Другой запрос сопряжения ждёт решения. **Действия:** подождите и повторите.
 
 ### `pairing_origin_mismatch`
-A pairing request belongs to a different source. **Do this:** start the pairing again from Lilo.
+Запрос сопряжения от другого источника. **Действия:** начните сопряжение снова из Lilo.
 
 ### `origin_required`
-Pairing only works from a web page. **Do this:** read the token in Lilo Link, **Settings**.
+Сопряжение только со страницы в браузере. **Действия:** токен в Lilo Link, **Settings**.
 
 ### `origin_not_allowed`
-The web page asking to connect is not on the allowed list. **Do this:** only allow sites you trust.
+Страница запроса не в списке разрешённых. **Действия:** разрешайте только доверенные сайты.
 
 ### `invalid_origin`
-A web address was not in the right shape. **Do this:** use a full address, like https://example.com.
+Адрес веб-страницы в неверном формате. **Действия:** полный адрес, например https://example.com.
 
-## Still stuck?
+## Всё ещё не получается?
 
-[Use a USB stick](usb-stick.md) while you sort it out. Your design is safe.
+[USB-накопитель](usb-stick.md), пока разбираетесь. Дизайн в безопасности.

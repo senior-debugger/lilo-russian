@@ -30,17 +30,17 @@ export function FileMenu({ children }: { children?: ReactNode }) {
 
   const go = (p: Promise<boolean>) => void p.then((ok) => ok && app.go("editor"));
   const items: (Item | "sep")[] = [
-    { label: "New", shortcut: "⌘N", run: () => go(m.newProject()) },
-    { label: "Open…", shortcut: "⌘O", run: () => go(m.openDialog()) },
-    { label: "Open image to auto-digitize…", run: () => void openImagePicker(actions) },
+    { label: "Создать", shortcut: "⌘N", run: () => go(m.newProject()) },
+    { label: "Открыть…", shortcut: "⌘O", run: () => go(m.openDialog()) },
+    { label: "Открыть изображение для авто-оцифровки…", run: () => void openImagePicker(actions) },
     "sep",
-    { label: "Save", shortcut: "⌘S", run: () => void m.save() },
-    { label: "Save As…", shortcut: "⇧⌘S", run: () => void m.saveAs() },
-    { label: "Revert to saved", enabled: dirty && savedAt !== null, run: () => void m.revert() },
-    { label: "Version history…", run: () => actions.setDialog("history") },
+    { label: "Сохранить", shortcut: "⌘S", run: () => void m.save() },
+    { label: "Сохранить как…", shortcut: "⇧⌘S", run: () => void m.saveAs() },
+    { label: "Вернуть к сохранённой версии", enabled: dirty && savedAt !== null, run: () => void m.revert() },
+    { label: "История версий…", run: () => actions.setDialog("history") },
     "sep",
-    { label: "Export…", enabled: hasStitches, run: () => actions.setDialog("export") },
-    { label: "Send to machine…", enabled: hasStitches, run: () => actions.setDialog("send") },
+    { label: "Экспорт…", enabled: hasStitches, run: () => actions.setDialog("export") },
+    { label: "Отправить на машину…", enabled: hasStitches, run: () => actions.setDialog("send") },
   ];
   const actionable = items.flatMap((it, i) => (it !== "sep" && it.enabled !== false ? [i] : []));
 
@@ -79,7 +79,7 @@ export function FileMenu({ children }: { children?: ReactNode }) {
           }
         }}
       >
-        File
+        Файл
       </button>
       {open && (
         <AnchoredPopover anchor={button} onClose={() => close()}>
@@ -87,7 +87,7 @@ export function FileMenu({ children }: { children?: ReactNode }) {
           ref={menu}
           className="menu"
           role="menu"
-          aria-label="File"
+          aria-label="Файл"
           tabIndex={-1}
           aria-activedescendant={`file-item-${index}`}
           onKeyDown={(e) => {

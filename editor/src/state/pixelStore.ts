@@ -35,12 +35,12 @@ export interface PixelState {
 }
 
 export const PIXEL_TOOLS: { id: PixelTool; label: string; key: string; help: string }[] = [
-  { id: "pencil", label: "Pencil", key: "b", help: "Paint cells; drag to paint several." },
-  { id: "fill", label: "Fill", key: "g", help: "Fill the connected cells of one colour." },
-  { id: "erase", label: "Erase", key: "e", help: "Clear cells (no stitches there)." },
-  { id: "eyedropper", label: "Eyedropper", key: "i", help: "Pick the colour of a cell." },
-  { id: "line", label: "Line", key: "l", help: "Drag a straight line." },
-  { id: "rect", label: "Rectangle", key: "r", help: "Drag a rectangle (edge or filled)." },
+  { id: "pencil", label: "Карандаш", key: "b", help: "Закрашивайте клетки, перетаскивание — несколько." },
+  { id: "fill", label: "Заливка", key: "g", help: "Залить связанные клетки одного цвета." },
+  { id: "erase", label: "Ластик", key: "e", help: "Очистить клетки (без стежков)." },
+  { id: "eyedropper", label: "Пипетка", key: "i", help: "Взять цвет клетки." },
+  { id: "line", label: "Линия", key: "l", help: "Прямая линия перетаскиванием." },
+  { id: "rect", label: "Прямоугольник", key: "r", help: "Прямоугольник — контур или заливка." },
 ];
 
 const MAX_UNDO = 100;
@@ -139,7 +139,7 @@ export function createPixelStore() {
     fill(x: number, y: number) {
       const s = get();
       const art = withThread(s.art, s.threadId);
-      if (art) change("Fill", floodFillPixels(art, x, y, s.threadId));
+      if (art) change("Заливка", floodFillPixels(art, x, y, s.threadId));
     },
     eyedrop(x: number, y: number): boolean {
       const t = pickPixelThread(get().art, x, y);
@@ -149,31 +149,31 @@ export function createPixelStore() {
     line(from: Cell, to: Cell) {
       const s = get();
       const art = withThread(s.art, s.threadId);
-      if (art) change("Line", setPixels(art, lineCells(from[0], from[1], to[0], to[1]), s.threadId));
+      if (art) change("Линия", setPixels(art, lineCells(from[0], from[1], to[0], to[1]), s.threadId));
     },
     rect(from: Cell, to: Cell) {
       const s = get();
       const art = withThread(s.art, s.threadId);
-      if (art) change("Rectangle", setPixels(art, rectCells(from[0], from[1], to[0], to[1], s.rectFilled), s.threadId));
+      if (art) change("Прямоугольник", setPixels(art, rectCells(from[0], from[1], to[0], to[1], s.rectFilled), s.threadId));
     },
 
     resize(width: number, height: number) {
       const a = get().art;
       if (width === a.width && height === a.height) return;
-      change("Resize grid", resizePixelArt(a, width, height));
+      change("Изменить сетку", resizePixelArt(a, width, height));
     },
     setCellMm(cellMm: number) {
       const a = get().art;
       if (cellMm === a.cellMm) return;
-      change("Cell size", { ...a, cellMm });
+      change("Размер клетки", { ...a, cellMm });
     },
     setStyle(style: PixelStyle) {
       const a = get().art;
       if (style === a.style) return;
-      change("Stitch style", { ...a, style });
+      change("Стиль стежков", { ...a, style });
     },
     /** A grid made from a picture (or anything else): replaces the grid, undoable. */
-    replace(art: PixelArt, label = "Import picture") {
+    replace(art: PixelArt, label = "Импорт изображения") {
       change(label, art);
       const id = get().threadId;
       if (!id || !art.threads.some((t) => t.id === id)) set({ threadId: art.threads[0]?.id ?? null });
@@ -181,7 +181,7 @@ export function createPixelStore() {
     clear() {
       const a = get().art;
       if (isBlank(a)) return;
-      change("Clear", { ...a, cells: a.cells.map(() => null) });
+      change("Очистить", { ...a, cells: a.cells.map(() => null) });
     },
 
     undo() {

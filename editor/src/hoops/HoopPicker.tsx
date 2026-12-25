@@ -23,9 +23,9 @@ import { setHoopView } from "../state/hoopViewStore";
 import { pickFor, useCustomHoops, useHoop } from "./autoPick";
 import { fmtSize } from "./format";
 
-const RECENT = "Recent";
-const MINE = "My custom hoops";
-const ALL = "All hoops";
+const RECENT = "Недавние";
+const MINE = "Мои пяльцы";
+const ALL = "Все пяльцы";
 
 /** One hoop in a list: what it is, how big, and whether the size is confirmed. */
 function HoopRow({ hoop, spec, current, onPick, children }: { hoop: Hoop; spec?: HoopSpec; current: boolean; onPick: () => void; children?: React.ReactNode }) {
@@ -38,11 +38,11 @@ function HoopRow({ hoop, spec, current, onPick, children }: { hoop: Hoop; spec?:
         <span className="hoop-row-text">
           <span className="hoop-row-name">{hoop.name}</span>
           <span className="muted small">
-            {fmtSize(hoop)} · {hoop.shape === "cap" ? "cap frame" : (hoop.shape ?? "rect") === "rect" ? "rectangle" : hoop.shape}
+            {fmtSize(hoop)} · {hoop.shape === "cap" ? "кепка" : (hoop.shape ?? "rect") === "rect" ? "прямоугольник" : hoop.shape}
             {spec && spec.machines.length > 0 ? ` · ${spec.machines.slice(0, 3).join(", ")}${spec.machines.length > 3 ? "…" : ""}` : ""}
           </span>
         </span>
-        {unverified && <span className="badge warn">UNVERIFIED</span>}
+        {unverified && <span className="badge warn">НЕ ПРОВЕРЕНО</span>}
       </button>
       {children}
     </li>
@@ -92,11 +92,11 @@ export function HoopPicker({ onClose }: { onClose: () => void }) {
       <HoopRow key={h.id ?? h.name} hoop={h} current={current.id === h.id} onPick={() => choose(h)}>
         {editable && (
           <span className="hoop-row-actions">
-            <button className="icon" aria-label={`Edit ${h.name}`} onClick={() => setHoopView({ customEditor: { id: h.id ?? null } })}>
-              Edit
+            <button className="icon" aria-label={`Изменить ${h.name}`} onClick={() => setHoopView({ customEditor: { id: h.id ?? null } })}>
+              Изменить
             </button>
-            <button className="icon" aria-label={`Delete ${h.name}`} onClick={() => void deleteCustomHoop(h.id as string)}>
-              Delete
+            <button className="icon" aria-label={`Удалить ${h.name}`} onClick={() => void deleteCustomHoop(h.id as string)}>
+              Удалить
             </button>
           </span>
         )}
@@ -111,7 +111,7 @@ export function HoopPicker({ onClose }: { onClose: () => void }) {
         className="dialog hoop-picker"
         role="dialog"
         aria-modal="true"
-        aria-label="Choose a hoop"
+        aria-label="Выбор пялец"
         tabIndex={-1}
         ref={ref}
         onKeyDown={(e) => {
@@ -122,26 +122,26 @@ export function HoopPicker({ onClose }: { onClose: () => void }) {
         }}
       >
         <div className="hoop-picker-head">
-          <h2>Choose a hoop</h2>
+          <h2>Выбор пялец</h2>
           <span className="muted small">
-            Now: {current.name} ({fmtSize(current)})
+            Сейчас: {current.name} ({fmtSize(current)})
           </span>
           <span className="spacer" />
-          <button onClick={onClose}>Close</button>
+          <button onClick={onClose}>Закрыть</button>
         </div>
 
-        <input className="hoop-search" type="search" placeholder="Search brand, machine or size, e.g. PE800 or 130x180" aria-label="Search hoops" value={query} onChange={(e) => setQuery(e.target.value)} autoFocus />
+        <input className="hoop-search" type="search" placeholder="Бренд, машина или размер, напр. PE800 или 130×180" aria-label="Поиск пялец" value={query} onChange={(e) => setQuery(e.target.value)} autoFocus />
 
         <div className="hoop-picker-tools">
           <label className="check">
-            <input type="checkbox" checked={turn} onChange={(e) => setTurn(e.target.checked)} /> Turn the hoop a quarter (swap width and height)
+            <input type="checkbox" checked={turn} onChange={(e) => setTurn(e.target.checked)} /> Повернуть пяльцы (поменять ширину и высоту)
           </label>
           <button
             disabled={!smallest}
-            title={smallest ? undefined : "Draw or digitize something first"}
+            title={smallest ? undefined : "Сначала нарисуйте или оцифруйте дизайн"}
             onClick={() => smallest?.kind === "fit" && choose(smallest.hoop)}
           >
-            {smallest?.kind === "fit" ? `Smallest that fits: ${smallest.hoop.name}${smallest.rotated ? " (turned)" : ""}` : smallest?.kind === "none" ? "Nothing fits: needs re-hooping" : "Smallest hoop that fits"}
+            {smallest?.kind === "fit" ? `Наименьшие подходящие: ${smallest.hoop.name}${smallest.rotated ? " (повёрнуты)" : ""}` : smallest?.kind === "none" ? "Не помещается: нужна перенаскивка" : "Наименьшие подходящие пяльцы"}
           </button>
         </div>
 
@@ -150,21 +150,21 @@ export function HoopPicker({ onClose }: { onClose: () => void }) {
             {error}{" "}
             {recovery && (
               <button className="link-button" onClick={() => void restoreHoopsBackup()}>
-                Restore the previous copy
+                Восстановить предыдущую копию
               </button>
             )}
           </p>
         )}
 
         {q ? (
-          <ul className="hoop-list hoop-results" aria-label="Search results">
+          <ul className="hoop-list hoop-results" aria-label="Результаты поиска">
             {customRows(foundCustom, false)}
             {specRows(found)}
-            {found.length + foundCustom.length === 0 && <li className="muted hoop-empty">No hoop matches “{q}”. Add it under My custom hoops.</li>}
+            {found.length + foundCustom.length === 0 && <li className="muted hoop-empty">Нет пялец по запросу «{q}». Добавьте в «Мои пяльцы».</li>}
           </ul>
         ) : (
           <div className="hoop-columns">
-            <ul className="hoop-brands" aria-label="Brands">
+            <ul className="hoop-brands" aria-label="Бренды">
               {recents.length > 0 && (
                 <li>
                   <button className={brand === RECENT ? "active" : ""} onClick={() => setBrand(RECENT)}>
@@ -193,7 +193,7 @@ export function HoopPicker({ onClose }: { onClose: () => void }) {
             </ul>
 
             {machines.length > 0 && (
-              <ul className="hoop-machines" aria-label="Machines">
+              <ul className="hoop-machines" aria-label="Машины">
                 {[ALL, ...machines].map((m) => (
                   <li key={m}>
                     <button className={machine === m ? "active" : ""} onClick={() => setMachine(m)}>
@@ -208,14 +208,14 @@ export function HoopPicker({ onClose }: { onClose: () => void }) {
               {brand === MINE && (
                 <div className="hoop-mine-head">
                   <button className="primary" onClick={() => setHoopView({ customEditor: { id: null } })}>
-                    Add a hoop…
+                    Добавить пяльцы…
                   </button>
-                  <span className="muted small">Saved on this computer ({status === "ready" ? "hoops.json" : status}).</span>
+                  <span className="muted small">Сохранено на этом компьютере ({status === "ready" ? "hoops.json" : status}).</span>
                 </div>
               )}
-              <ul className="hoop-list" aria-label="Hoops">
+              <ul className="hoop-list" aria-label="Пяльцы">
                 {brand === RECENT && customRows(recents, false)}
-                {brand === MINE && (custom.length ? customRows(custom, true) : <li className="muted hoop-empty">No custom hoops yet. Add the size printed on your hoop.</li>)}
+                {brand === MINE && (custom.length ? customRows(custom, true) : <li className="muted hoop-empty">Своих пялец пока нет. Укажите размер с ваших пялец.</li>)}
                 {brand !== RECENT && brand !== MINE && specRows(specs)}
               </ul>
             </div>
@@ -223,9 +223,9 @@ export function HoopPicker({ onClose }: { onClose: () => void }) {
         )}
 
         <details className="hoop-sources">
-          <summary>Where these sizes come from</summary>
+          <summary>Откуда взяты размеры</summary>
           <p className="muted small">
-            {HOOP_LIBRARY.length} hoops, compiled {HOOP_LIBRARY_COMPILED}. {HOOP_LIBRARY_NOTE}
+            {HOOP_LIBRARY.length} пялец в каталоге, обновлено {HOOP_LIBRARY_COMPILED}. {HOOP_LIBRARY_NOTE}
           </p>
           <ul className="muted small">
             {Object.entries(HOOP_SOURCES).map(([k, s]) => (

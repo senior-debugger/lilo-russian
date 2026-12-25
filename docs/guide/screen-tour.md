@@ -1,7 +1,7 @@
 ---
 id: "screen-tour"
-title: "The screen at a glance"
-summary: "A map of the editor: top bar, workflow strip, left panel, canvas, toolbar, player and the right-hand column."
+title: "Экран одним взглядом"
+summary: "Карта редактора: верхняя панель, этапы работы, левая панель, холст, панель инструментов, проигрыватель и правая колонка."
 section: "getting-started"
 order: 4
 keywords: ["screen", "layout", "interface", "panel", "canvas", "toolbar", "sequencer", "top bar", "map"]
@@ -9,46 +9,46 @@ appContext: ["view.editor", "panel.toolbar"]
 status: "ready"
 ---
 
-# The screen at a glance
+# Экран одним взглядом
 
-![The editor with a digitized rooster: the top bar, workflow strip, left panel, canvas, toolbar, player and the Sew order panel on the right](screenshots/editor-overview.png)
+![Редактор с оцифрованным петухом: верхняя панель, этапы, левая панель, холст, панель инструментов, проигрыватель и панель порядка вышивания справа](screenshots/editor-overview.png)
 
-The editor has the same layout every time. Here is where things live.
+В редакторе всегда одна и та же раскладка. Вот где что находится.
 
-## Top of the window
+## Верх окна {#top-of-the-window}
 
-- **Views** (Home, Editor, Pixel art, Converter, Lilo Link) switch between the parts of the app. **Help** opens this guide.
-- The **top bar** holds the project menu, the project name, the **hoop** chooser, a search box (**⌘K**), **Export** and **Send**.
-- The **workflow strip** shows your five steps. Read [Helpers inside Lilo](learning-aids.md).
+- **Разделы** (Главная, Редактор, Пиксель-арт, Конвертер, Lilo Link) переключают части приложения. **Справка** открывает это руководство.
+- В **верхней панели** — меню проекта, имя, выбор **пялец**, поиск (**⌘K**), **Экспорт** и **Отправить**.
+- **Полоса этапов** показывает пять шагов работы. Подробнее: [Подсказки в Lilo](learning-aids.md).
 
-## Left panel
+## Левая панель {#left-panel}
 
-This panel changes with what you have selected.
+Содержимое зависит от выделения.
 
-- **Nothing selected:** **Auto-digitize** settings and the hoop.
-- **A shape selected:** its size, colour, stitch type and fill settings.
-- **Text tool or a word selected:** the lettering panel.
-- **Click to stitch tool:** the regions panel.
+- **Ничего не выделено:** настройки **авто-оцифровки** и пяльцы.
+- **Выделена фигура:** размер, цвет, тип стежков и заливки.
+- **Инструмент «Текст» или выделено слово:** панель надписей.
+- **Щелчок для стежка:** панель областей.
 
-## The canvas
+## Холст {#the-canvas}
 
-The big middle area. It shows your hoop, a grid and your design. Zoom with scroll or pinch. Pan by holding **Space** and dragging. The small checkboxes in the corner switch the **Realistic**, **Grid**, **Reference** and **Jumps** views.
+Большая область по центру: пяльцы, сетка и дизайн. Масштаб — колёсиком или жестом. Панорама — **пробел** и перетаскивание. Флажки в углу: **Реалистичный вид**, **Сетка**, **Эталон** и **Переходы**.
 
-When you select a shape, a small **shape bar** floats above it with actions like **Reshape**, **Cut hole**, **Knife** and **Duplicate**.
+При выделении фигуры над ней появляется **панель контура** с действиями: **Узлы**, **Вырезать отверстие**, **Нож**, **Дублировать** и др.
 
-## The toolbar
+## Панель инструментов {#the-toolbar}
 
-The floating bar at the bottom holds the drawing tools, **Undo**, **Redo** and your **drawing colour**. Read [Drawing tools](drawing-tools.md).
+Плавающая полоса внизу: инструменты рисования, **Отменить**, **Повторить** и **цвет рисования**. См. [Инструменты рисования](drawing-tools.md).
 
-## The stitch player
+## Проигрыватель стежков {#the-stitch-player}
 
-Under the canvas. **Play**, scrub and change the speed. It also shows the totals: stitches, size, colour changes and sewing time. Read [The stitch player](stitch-player.md).
+Под холстом: **воспроизведение**, ползунок и скорость. Сводка: стежки, размер, смены цвета и время вышивки. См. [Проигрыватель стежков](stitch-player.md).
 
-## Right column
+## Правая колонка {#right-column}
 
-- **Sewing setup:** fabric, thread weight and quality. Read [Sewing setup](sewing-setup.md).
-- **Sew order:** the layers, in the order they are sewn (bottom first). It has tabs for layers, colours, images and your threads. Read [Layers and sew order](layers.md).
+- **Настройки вышивки:** ткань, толщина нити и качество. См. [Настройки вышивки](sewing-setup.md).
+- **Порядок вышивания:** слои в порядке прошивки (снизу первыми). Вкладки: слои, цвета, изображения и ваши нити. См. [Слои и порядок](layers.md).
 
-## The warnings tray
+## Панель предупреждений {#the-warnings-tray}
 
-When Lilo spots something that may sew badly, a small tray appears in the right-hand column, under the Sewing setup card. It is calm and never blocks you. Read [What the warnings mean](warnings-explained.md).
+Если Lilo замечает возможные проблемы при вышивке, в правой колонке под карточкой настроек появляется ненавязчивая панель — без блокировки работы. См. [Что означают предупреждения](warnings-explained.md).

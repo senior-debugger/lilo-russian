@@ -20,18 +20,18 @@ export interface ToolInfo {
 }
 
 export const TOOLS: readonly ToolInfo[] = [
-  { id: "select", label: "Select", key: "s", help: "Click to select, drag to move, drag on empty space to box-select. Shift adds to the selection.", enabled: true },
-  { id: "pan", label: "Pan", key: " ", help: "Drag to move the view. Hold Space for a quick pan with any tool.", enabled: true },
-  { id: "measure", label: "Measure", key: "m", help: "Drag between two points to read the distance.", enabled: true },
-  { id: "open", label: "Open shape", key: "1", help: "Click to add points. Right-click or double-click for a curve point. Enter finishes, Esc cancels.", enabled: true },
-  { id: "closed", label: "Closed shape", key: "2", help: "Like Open shape, but the outline closes into a fill. Click the first point or press Enter to close.", enabled: true },
-  { id: "circle", label: "Circle", key: "3", help: "Drag a box for an ellipse. Hold Ctrl for a perfect circle.", enabled: true },
-  { id: "rect", label: "Rectangle", key: "4", help: "Drag a box. Hold Ctrl for a square.", enabled: true },
-  { id: "pen", label: "Pen", key: "5", help: "Draw freehand; the line is smoothed when you let go. Finish near the start to close it.", enabled: true },
-  { id: "satin", label: "Satin blocks", key: "6", help: "Click the left edge, then the right edge, and repeat along the column. Enter finishes.", enabled: true },
-  { id: "text", label: "Text", key: "t", help: "Click where the text should go, then type in the panel. Select a word to edit it.", enabled: true },
-  { id: "clickstitch", label: "Click to stitch", key: "k", help: "After you open an image: pick fill or outline settings, then click the regions of the trace you want stitched. Shift-click collects several, Enter stitches them. Esc leaves.", enabled: true },
-  { id: "manual", label: "Manual stitch", key: "7", help: "Click to place each stitch exactly where you want the needle. Enter finishes.", enabled: true },
+  { id: "select", label: "Выделение", key: "s", help: "Щёлкните для выделения, перетащите для перемещения, на пустом месте — рамкой. Shift добавляет к выделению.", enabled: true },
+  { id: "pan", label: "Панорама", key: " ", help: "Перетаскивайте вид. Пробел — быстрая панорама с любым инструментом.", enabled: true },
+  { id: "measure", label: "Измерение", key: "m", help: "Проведите между двумя точками, чтобы узнать расстояние.", enabled: true },
+  { id: "open", label: "Открытый контур", key: "1", help: "Щёлкайте для точек. ПКМ или двойной щелчок — точка кривой. Enter — готово, Esc — отмена.", enabled: true },
+  { id: "closed", label: "Замкнутый контур", key: "2", help: "Как открытый контур, но контур замыкается в заливку. Щёлкните первую точку или Enter.", enabled: true },
+  { id: "circle", label: "Круг", key: "3", help: "Потяните рамку для эллипса. Ctrl — идеальный круг.", enabled: true },
+  { id: "rect", label: "Прямоугольник", key: "4", help: "Потяните рамку. Ctrl — квадрат.", enabled: true },
+  { id: "pen", label: "Перо", key: "5", help: "Рисуйте от руки; линия сглаживается при отпускании. Завершите у начала, чтобы замкнуть.", enabled: true },
+  { id: "satin", label: "Атласные блоки", key: "6", help: "Левый край, затем правый, повторяйте вдоль колонки. Enter — готово.", enabled: true },
+  { id: "text", label: "Текст", key: "t", help: "Щёлкните место текста и введите в панели. Выделите слово для правки.", enabled: true },
+  { id: "clickstitch", label: "Щелчок для стежка", key: "k", help: "После изображения: выберите заливку или контур, щёлкайте области трассировки. Shift — несколько, Enter — вышить.", enabled: true },
+  { id: "manual", label: "Ручной стежок", key: "7", help: "Щёлкайте, где должна быть игла. Enter — готово.", enabled: true },
 ];
 
 export const toolInfo = (id: ToolId): ToolInfo => TOOLS.find((t) => t.id === id) ?? TOOLS[0];

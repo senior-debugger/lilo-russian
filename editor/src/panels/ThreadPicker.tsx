@@ -105,7 +105,7 @@ export function ThreadPicker({ current, onPick }: { current?: string; onPick: (t
     <div className="thread-picker" role="group" aria-label="Thread colour">
       <div className="thread-picker-bar">
         <select
-          aria-label="Thread brand"
+          aria-label="Бренд нитей"
           value={brand}
           onChange={(e) => {
             const b = e.target.value;
@@ -133,7 +133,7 @@ export function ThreadPicker({ current, onPick }: { current?: string; onPick: (t
           </select>
         )}
       </div>
-      <input type="search" placeholder="Search code or name" aria-label="Search threads" value={query} onChange={(e) => setQuery(e.target.value)} />
+      <input type="search" placeholder="Search code or name" aria-label="Поиск нитей" value={query} onChange={(e) => setQuery(e.target.value)} />
       <div className="thread-grid">
         {shown.map((e) => {
           const id = toDesignThread(e).id;

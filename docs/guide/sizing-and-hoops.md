@@ -1,7 +1,7 @@
 ---
 id: "sizing-and-hoops"
-title: "Sizing and hoops"
-summary: "Set a design's size, choose a hoop that fits, add your own hoop and see the design at real size."
+title: "Размер и пяльцы"
+summary: "Размер дизайна, выбор пяльцев по размеру, свои пяльцы и просмотр в натуральную величину."
 section: "digitizing"
 order: 5
 keywords: ["size", "hoop", "fit", "dimensions", "width", "height", "mm", "inches", "aspect", "custom hoop", "calibrate", "actual size", "safe margin", "placement", "rotate"]
@@ -9,49 +9,49 @@ appContext: ["panel.dimensions", "panel.hoop", "dialog.hoop-picker", "dialog.cal
 status: "ready"
 ---
 
-# Sizing and hoops
+# Размер и пяльцы
 
-A design has to fit inside the **sewing area** of the hoop. This page shows how to set the size and pick the hoop.
+Дизайн должен помещаться в **зону шитья** пяльцев. Здесь — размер и выбор пяльцев.
 
-![The standard hoop sizes drawn to scale](diagrams/hoop-sizes.svg)
+![Стандартные размеры пяльцев в масштабе](diagrams/hoop-sizes.svg)
 
-## Set the size
+## Задать размер
 
-Select a shape (or **⌘A** for everything) and open **Dimensions** in the left panel.
+Выделите фигуру (или **⌘A** для всего) и откройте **Dimensions** на левой панели.
 
-- Type a **Width** or **Height** in millimetres. Switch to inches with the **Units** buttons.
-- **Keep aspect ratio** (the padlock) changes width and height together so the shape does not squash. Turn it off to stretch one side.
-- Use **Flip left-right**, **Flip top-bottom** and **Rotate 90°** under the size boxes.
+- **Width** или **Height** в миллиметрах. **Units** переключает дюймы.
+- **Keep aspect ratio** (замок) меняет ширину и высоту вместе. Выкл. — растянуть одну сторону.
+- **Flip left-right**, **Flip top-bottom**, **Rotate 90°** под полями размера.
 
-The top-left corner stays put when you resize.
+При изменении размера верхний левый угол на месте.
 
-Nothing selected? **Auto-digitize** has its own width and height boxes. They set the size of the next result.
+Ничего не выделено? У **Auto-digitize** свои поля ширины и высоты — размер следующего результата.
 
-## Choose a hoop
+## Выбор пяльцев
 
-The **hoop chip** in the top bar and in the **Hoop** section shows the current hoop. Click it to open the picker.
+**Чип пяльцев** на верхней панели и в разделе **Hoop** показывает текущие. Щёлкните — откроется выбор.
 
-![The Choose a hoop window, with brands on the left, machines in the middle and hoop sizes on the right](screenshots/hoop-picker.png)
+![Окно Choose a hoop: бренды слева, машины в центре, размеры справа](screenshots/hoop-picker.png)
 
-- Search by **brand**, **machine** or hoop name.
-- Recently used hoops come first.
-- **Smallest hoop that fits** picks the smallest hoop that holds your design.
-- **Swap width and height** rotates the hoop between landscape and portrait.
-- **Add my own…** saves a custom hoop with your own width and height.
+- Поиск по **бренду**, **машине** или имени пяльцев.
+- Недавние — в начале списка.
+- **Smallest hoop that fits** — наименьшие пяльцы, куда влезает дизайн.
+- **Swap width and height** — альбомная/портретная ориентация пяльцев.
+- **Add my own…** — свои пяльцы с вашей шириной и высотой.
 
-Lilo ships a library of real hoops. Where a size could not be confirmed it says so. Check the numbers against your own hoop.
+В Lilo библиотека реальных пяльцев. Где размер не подтверждён — пометка. Сверьте с вашими пяльцами.
 
-## What the frame shows
+## Что показывает рамка
 
-- The **hoop frame** and its clamp are drawn around the sewing area.
-- The **safe margin** is a dashed line 5 mm inside the sewing area. Stitches close to the edge can hit the hoop.
-- **Rulers** run along the top and left. Drag from a ruler to pull out a guide line.
-- **Placement guides** show where a design usually goes: a left chest, a pocket, the centre of a hat. Pick one from the list.
+- **Рамка пяльцев** и зажим вокруг зоны шитья.
+- **Safe margin** — пунктир 5 мм внутри зоны. Стежки у края могут задеть пяльца.
+- **Линейки** сверху и слева. Тяните с линейки — направляющая.
+- **Placement guides** — типичное положение: левая грудь, карман, центр кепки. Выбор из списка.
 
-## See it at real size
+## Натуральный размер
 
-**Actual size** (**⌘0**) shows the design at its true size on your screen. Use **Calibrate screen…** once. You hold a ruler to the screen and Lilo learns how big a millimetre is on your display.
+**Actual size** (**⌘0**) — истинный размер на экране. Один раз **Calibrate screen…**: приложите линейку к экрану, Lilo узнает, сколько миллиметров на дисплее.
 
-## Fitting a design that is too big
+## Дизайн не помещается
 
-If the design sticks out, Lilo shows a warning in the tray. Pick a larger hoop or scale the design down. Do not squeeze a dense design into a small size without checking density. Read [What the warnings mean](warnings-explained.md).
+Если дизайн выходит за край — предупреждение в панели. Больше пяльца или уменьшите масштаб. Не сжимайте плотный дизайн без проверки плотности. Читайте [Что означают предупреждения](warnings-explained.md).

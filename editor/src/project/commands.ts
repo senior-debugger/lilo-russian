@@ -10,11 +10,11 @@ export function projectCommands(m: ProjectManager, app: AppApi | undefined, stat
   const c = (id: string, label: string, run: () => void, extra: Partial<Command> = {}): Command => ({ id: `file.${id}`, group: "File", label, enabled: true, run, ...extra });
   void state;
   return [
-    c("new", "New design", () => toEditor(m.newProject()), { shortcut: "⌘N", keywords: "blank empty project" }),
-    c("openProject", "Open…", () => toEditor(m.openDialog()), { shortcut: "⌘O", keywords: "project lilo file recent stitch embroidery import pes dst jef vp3 exp xxx u01 pec hus vip tbf" }),
-    c("save", "Save", () => void m.save(), { shortcut: "⌘S", keywords: "project lilo" }),
-    c("saveAs", "Save As…", () => void m.saveAs(), { shortcut: "⇧⌘S", keywords: "project lilo copy rename" }),
-    c("revert", "Revert to saved", () => void m.revert(), { enabled: p.dirty && p.savedAt !== null, keywords: "undo changes last saved" }),
-    c("images", "Reference images: add…", () => (app?.go("editor"), actions.setSeqTab("images")), { keywords: "trace picture behind" }),
+    c("new", "Новый дизайн", () => toEditor(m.newProject()), { shortcut: "⌘N", keywords: "blank empty project" }),
+    c("openProject", "Открыть…", () => toEditor(m.openDialog()), { shortcut: "⌘O", keywords: "project lilo file recent stitch embroidery import pes dst jef vp3 exp xxx u01 pec hus vip tbf" }),
+    c("save", "Сохранить", () => void m.save(), { shortcut: "⌘S", keywords: "project lilo" }),
+    c("saveAs", "Сохранить как…", () => void m.saveAs(), { shortcut: "⇧⌘S", keywords: "project lilo copy rename" }),
+    c("revert", "Вернуть к сохранённой", () => void m.revert(), { enabled: p.dirty && p.savedAt !== null, keywords: "undo changes last saved" }),
+    c("images", "Эталонные изображения…", () => (app?.go("editor"), actions.setSeqTab("images")), { keywords: "trace picture behind" }),
   ];
 }

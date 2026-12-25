@@ -35,7 +35,7 @@ export const converter = {
         bytes: f.bytes,
         kind,
         status: kind === "unknown" ? "error" : "ready",
-        error: kind === "unknown" ? "Lilo can't read this kind of file." : undefined,
+        error: kind === "unknown" ? "Lilo не может прочитать файлы этого типа." : undefined,
         outputs: [],
       };
     });

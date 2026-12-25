@@ -35,18 +35,18 @@ export function ShapeBar({ controller, view, width, height }: { controller: Canv
   const hasPathAndShape = objs.some((o) => o.kind === "run" && !o.geometry.closed) && objs.length > 1;
 
   const items: Item[] = [
-    { id: "reshape", label: "Reshape", title: "Move, add and delete points. Double-click a point to toggle curve. (Double-click a shape to start)", active: mode === "reshape", disabled: !single || allLocked, run: mode_("reshape") },
-    { id: "hole", label: "Cut hole", title: "Draw a closed shape inside the fill to cut it out as a hole.", active: mode === "hole", disabled: !single || single.kind !== "fill" || allLocked, run: mode_("hole") },
-    { id: "knife", label: "Knife", title: "Drag a line across the shape to slice it in two.", active: mode === "knife", disabled: allLocked, run: mode_("knife") },
-    { id: "start", label: "Start", title: "Click on the canvas to choose where sewing starts. Drag the green marker to adjust.", active: mode === "setStart", disabled: !single || allLocked, run: mode_("setStart") },
-    { id: "end", label: "End", title: "Click on the canvas to choose where sewing ends. Drag the red marker to adjust.", active: mode === "setEnd", disabled: !single || allLocked, run: mode_("setEnd") },
-    { id: "angle", label: "Angle", title: "Edit the stitch angle with a dial on the canvas.", active: mode === "angle", disabled: !objs.some((o) => o.kind === "fill") || allLocked, run: mode_("angle") },
-    { id: "map", label: hasPathAndShape ? "Map to path" : "Map…", title: "Repeat the selection along an open path (P). Select the shapes and an open line together, or choose a path afterwards.", disabled: allLocked, run: () => actions.openMapDraft() },
-    { id: "convert", label: closedish && objs[0].kind === "fill" ? "Outline" : "Fill", title: "Convert between an outlined shape and a filled one.", disabled: !closedish || allLocked, run: actions.convertSelectionOutline },
-    { id: "redwork", label: "Redwork", title: "Add an outline run along every edge of the selection, routed to keep jumps short.", disabled: allLocked, run: actions.redworkSelection },
-    { id: "lock", label: allLocked ? "Unlock" : "Lock", title: "Lock the selection so it can't be moved or edited.", active: allLocked, run: actions.toggleLockSelection },
-    { id: "dup", label: "Duplicate", title: "Duplicate (⌘D)", run: actions.duplicateSelection },
-    { id: "del", label: "Delete", title: "Delete (Backspace)", disabled: allLocked, run: actions.deleteSelection },
+    { id: "reshape", label: "Узлы", title: "Перемещать, добавлять и удалять точки. Двойной щелчок по точке — кривая/прямая. (Двойной щелчок по форме — начать)", active: mode === "reshape", disabled: !single || allLocked, run: mode_("reshape") },
+    { id: "hole", label: "Вырез", title: "Нарисуйте замкнутый контур внутри заливки, чтобы вырезать отверстие.", active: mode === "hole", disabled: !single || single.kind !== "fill" || allLocked, run: mode_("hole") },
+    { id: "knife", label: "Нож", title: "Проведите линию через форму, чтобы разрезать её.", active: mode === "knife", disabled: allLocked, run: mode_("knife") },
+    { id: "start", label: "Старт", title: "Щёлкните на холсте, где начинается вышивка. Перетащите зелёный маркер.", active: mode === "setStart", disabled: !single || allLocked, run: mode_("setStart") },
+    { id: "end", label: "Конец", title: "Щёлкните на холсте, где заканчивается вышивка. Перетащите красный маркер.", active: mode === "setEnd", disabled: !single || allLocked, run: mode_("setEnd") },
+    { id: "angle", label: "Угол", title: "Изменить угол стежка круговым регулятором на холсте.", active: mode === "angle", disabled: !objs.some((o) => o.kind === "fill") || allLocked, run: mode_("angle") },
+    { id: "map", label: hasPathAndShape ? "По пути" : "По пути…", title: "Повторить выделение вдоль открытого пути (P). Выделите формы и открытую линию вместе или выберите путь после.", disabled: allLocked, run: () => actions.openMapDraft() },
+    { id: "convert", label: closedish && objs[0].kind === "fill" ? "Контур" : "Заливка", title: "Преобразовать между контуром и заливкой.", disabled: !closedish || allLocked, run: actions.convertSelectionOutline },
+    { id: "redwork", label: "Контурная", title: "Добавить беговой контур по всем рёбрам выделения с короткими переходами.", disabled: allLocked, run: actions.redworkSelection },
+    { id: "lock", label: allLocked ? "Разблок." : "Блок.", title: "Заблокировать выделение от перемещения и правки.", active: allLocked, run: actions.toggleLockSelection },
+    { id: "dup", label: "Копия", title: "Дублировать (⌘D)", run: actions.duplicateSelection },
+    { id: "del", label: "Удалить", title: "Удалить (Backspace)", disabled: allLocked, run: actions.deleteSelection },
   ];
 
   const cx = view.x + ((box.minX + box.maxX) / 2) * view.zoom;
@@ -55,7 +55,7 @@ export function ShapeBar({ controller, view, width, height }: { controller: Canv
   const style = { left, top: Math.max(8, Math.min(height - 60, top < 8 ? view.y + box.maxY * view.zoom + 44 : top)) };
 
   return (
-    <div className="shape-bar" role="toolbar" aria-label="Shape actions" style={style} onMouseDown={(e) => (e.target as HTMLElement).closest("button") && e.preventDefault()}>
+    <div className="shape-bar" role="toolbar" aria-label="Действия с контуром" style={style} onMouseDown={(e) => (e.target as HTMLElement).closest("button") && e.preventDefault()}>
       {items.map((it) => {
         const h = hintById(`shape.${HINT_KEY[it.id] ?? it.id}`);
         return (
@@ -64,7 +64,7 @@ export function ShapeBar({ controller, view, width, height }: { controller: Canv
           </button>
         );
       })}
-      <HintList ids={items.map((it) => `shape.${HINT_KEY[it.id] ?? it.id}`)} label="Help: what each shape action does" guideId="editing-shapes" name="shape.shape-bar-help" />
+      <HintList ids={items.map((it) => `shape.${HINT_KEY[it.id] ?? it.id}`)} label="Справка: действия с контуром" guideId="editing-shapes" name="shape.shape-bar-help" />
     </div>
   );
 }

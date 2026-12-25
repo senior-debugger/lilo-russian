@@ -1,7 +1,7 @@
 ---
 id: "small-letters"
-title: "Small letters"
-summary: "The smallest letters you can sew: 6 mm with 40 wt thread, 4 mm with 60 wt, and how to make small text sew clean."
+title: "Мелкие буквы"
+summary: "Минимальная высота: 6 мм при 40 wt, 4 мм при 60 wt и как сделать мелкий текст читаемым."
 section: "lettering"
 order: 3
 keywords: ["small letters", "tiny text", "minimum height", "6 mm", "4 mm", "40 wt", "60 wt", "legible", "fill in", "warning"]
@@ -9,37 +9,37 @@ appContext: ["panel.text", "panel.warnings"]
 status: "ready"
 ---
 
-# Small letters
+# Мелкие буквы
 
-Thread has thickness. Make letters small enough, and the thread fills the gaps inside the letters ("e" and "a" turn into blobs).
+Нить имеет толщину. Слишком мелкие буквы забиваются нитью внутри («е» и «а» превращаются в пятна).
 
-## The limits
+## Пределы
 
-| Thread | Smallest letter height |
+| Нить | Минимальная высота буквы |
 | --- | --- |
-| **40 wt** (standard) | **6 mm** |
-| **60 wt** (fine) | **4 mm** |
+| **40 wt** (стандарт) | **6 мм** |
+| **60 wt** (тонкая) | **4 мм** |
 
-**Height** here means the height of a capital letter.
+**Высота** — высота заглавной буквы.
 
-Lilo checks this for every font. If your letters are shorter than the limit, a warning shows under the height box and in the warnings tray. It offers to switch to 60 wt thread.
+Lilo проверяет это для каждого шрифта. Если буквы ниже лимита — предупреждение под полем высоты и в панели предупреждений. Можно предложить перейти на 60 wt.
 
-## How to sew small text clean
+## Как прошить мелкий текст чисто
 
-1. Use **60 wt** thread. Change **Thread weight** in the Sewing setup. Then use a 65/9 or 70/10 needle.
-2. Choose **Premium** quality. It spaces narrow columns a bit wider (0.45 mm) so they do not clog.
-3. Pick a plain, sturdy font. Skip fonts with hairlines.
-4. Use **cut-away** stabiliser. It gives the cleanest detail. Read [Embroidery basics](basics-materials.md).
-5. Sew a test on scrap cloth first.
+1. Нить **60 wt**. **Thread weight** в Sewing setup. Игла 65/9 или 70/10.
+2. **Premium** — узкие колонки чуть шире (0,45 мм), чтобы не забивались.
+3. Простой устойчивый шрифт, без волосных штрихов.
+4. **Cut-away** стабилизатор — чище деталь. Читайте [Основы вышивки](basics-materials.md).
+5. Проба на обрезке.
 
-## Do not swap the thread without redigitizing
+## Не меняйте нить без переоцифровки
 
-If you design for 40 wt and then put 60 wt thread on the machine, you lose coverage. Change **Thread weight** in the Sewing setup instead, so Lilo tightens the spacing.
+Если делали под 40 wt, а на машине 60 wt — покрытие упадёт. Меняйте **Thread weight** в Sewing setup, чтобы Lilo ужал шаг.
 
-## Letters on the inside of a jacket
+## Буквы на внутренней стороне пиджака
 
-A 5 mm "JK" on a shirt-weight lining: **Shirting / lining**, **60 wt**, **Premium**, a font that suits 5 mm. Expect the letters to shrink slightly in the wash and the pull of the thread.
+«JK» 5 мм на подкладке рубашечной толщины: **Shirting / lining**, **60 wt**, **Premium**, шрифт под 5 мм. После стирки и стягивания нитью буквы чуть уменьшатся.
 
-## Related
+## См. также
 
-[Lettering: built-in fonts](lettering-fonts.md), [What the warnings mean](warnings-explained.md)
+[Надписи: встроенные шрифты](lettering-fonts.md), [Что означают предупреждения](warnings-explained.md)

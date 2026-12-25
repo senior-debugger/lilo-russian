@@ -3,44 +3,44 @@
     "id": "outside-hoop",
     "signal": "plan:outside-hoop",
     "severity": "care",
-    "message": "Your design is bigger than the hoop, so the machine cannot sew all of it. Pick a bigger hoop or shrink the design.",
-    "fix": { "label": "Pick the smallest hoop that fits", "action": "smallest-hoop" },
+    "message": "Дизайн больше пялец — машина не сможет прошить всё. Выберите пяльцы побольше или уменьшите дизайн.",
+    "fix": { "label": "Меньшие пяльцы, в которые влезает", "action": "smallest-hoop" },
     "guideId": "warnings-explained#outside-the-hoop"
   },
   {
     "id": "density",
     "signal": "plan:density",
     "severity": "care",
-    "message": "Some spots have too many stitches close together. Thread may break or the cloth may pucker. Loosen the spacing.",
-    "fix": { "label": "Loosen spacing by 15 percent", "action": "loosen-spacing" },
+    "message": "В некоторых местах слишком много стежков рядом. Нить может порваться или ткань соберётся. Увеличьте шаг.",
+    "fix": { "label": "Увеличить шаг на 15 процентов", "action": "loosen-spacing" },
     "guideId": "warnings-explained#too-dense"
   },
   {
     "id": "stitch-too-long",
     "signal": "plan:stitch-too-long",
     "severity": "info",
-    "message": "Some stitches were longer than 12 mm, so Lilo split them. The file is safe, but a tighter fill pattern looks neater.",
+    "message": "Некоторые стежки были длиннее 12 мм — Lilo разбила их. Файл в порядке, но более плотный узор заливки выглядит аккуратнее.",
     "guideId": "warnings-explained#a-stitch-was-too-long"
   },
   {
     "id": "thin-satin",
     "signal": "plan:thin-satin",
     "severity": "care",
-    "message": "A satin column is too thin for this thread. Stitches pile up and the thread can break. Try a running stitch or 60 wt.",
+    "message": "Атласная колонка слишком узкая для этой нити. Стежки наслаиваются, нить может порваться. Попробуйте беговой стежок или нить 60 wt.",
     "guideId": "warnings-explained#satin-too-thin"
   },
   {
     "id": "long-stitch-snag",
     "signal": "plan:long-stitch-snag",
     "severity": "info",
-    "message": "Some stitches are longer than 7 mm. On clothes they can snag on fingers and buttons. A shorter stitch length fixes it.",
+    "message": "Есть стежки длиннее 7 мм. На одежде они могут цепляться за пальцы и пуговицы. Сократите длину стежка.",
     "guideId": "warnings-explained#a-long-stitch-can-snag"
   },
   {
     "id": "object-failed",
     "signal": "plan:object-failed",
     "severity": "care",
-    "message": "A shape made no stitches. Check that it has a thread and a real size.",
+    "message": "У фигуры нет стежков. Проверьте, что заданы нить и реальный размер.",
     "guideId": "warnings-explained#a-shape-made-no-stitches"
   },
   {
@@ -48,8 +48,8 @@
     "signal": "colour-changes",
     "severity": "info",
     "threshold": 8,
-    "message": "This design has many colour changes. Each one is a stop to swap thread. Group or merge close colours.",
-    "fix": { "label": "Group by colour", "action": "group-by-colour" },
+    "message": "В дизайне много смен цвета. Каждая — остановка для смены нити. Сгруппируйте или объедините близкие цвета.",
+    "fix": { "label": "Группировать по цвету", "action": "group-by-colour" },
     "guideId": "fewer-colour-changes"
   },
   {
@@ -57,7 +57,7 @@
     "signal": "stitch-count",
     "severity": "info",
     "threshold": 30000,
-    "message": "This is a big design, over 30,000 stitches. Expect a long sew and a large file.",
+    "message": "Крупный дизайн — более 30 000 стежков. Ожидайте долгую вышивку и большой файл.",
     "guideId": "warnings-explained#a-high-stitch-count-or-long-sewing-time"
   },
   {
@@ -65,7 +65,7 @@
     "signal": "sewing-time",
     "severity": "info",
     "threshold": 60,
-    "message": "This will take over an hour to sew at a normal machine speed. Plan for it, or make the design smaller.",
+    "message": "При обычной скорости машины вышивка займёт больше часа. Заложите время или уменьшите дизайн.",
     "guideId": "warnings-explained#a-high-stitch-count-or-long-sewing-time"
   },
   {
@@ -73,8 +73,8 @@
     "signal": "tiny-region",
     "severity": "care",
     "threshold": 1,
-    "message": "Some filled shapes are under 1 mm wide. That is too small to sew clean. Remove them or make them bigger.",
-    "fix": { "label": "Remove tiny shapes", "action": "delete-tiny" },
+    "message": "Некоторые заливки уже 1 мм. Так мелко вышить чисто нельзя. Удалите их или увеличьте.",
+    "fix": { "label": "Удалить мелкие фигуры", "action": "delete-tiny" },
     "guideId": "warnings-explained#tiny-regions"
   },
   {
@@ -82,16 +82,16 @@
     "signal": "satin-too-wide",
     "severity": "care",
     "threshold": 6.8,
-    "message": "A satin column is wider than 6.8 mm. Long stitches can snag. Turn on splitting so it sews in two halves.",
-    "fix": { "label": "Split above 6.8 mm", "action": "enable-split" },
+    "message": "Атласная колонка шире 6,8 мм. Длинные стежки могут цепляться. Включите деление на две половины.",
+    "fix": { "label": "Делить при ширине 6,8 мм", "action": "enable-split" },
     "guideId": "satin-tips#split-above"
   },
   {
     "id": "letters-small",
     "signal": "letters-small",
     "severity": "care",
-    "message": "Your letters are too small to sew clean with this thread. Make them taller, or switch to finer 60 wt thread.",
-    "fix": { "label": "Use 60 wt thread", "action": "set-60wt" },
+    "message": "Буквы слишком мелкие для чистой вышивки этой нитью. Увеличьте высоту или перейдите на более тонкую нить 60 wt.",
+    "fix": { "label": "Использовать нить 60 wt", "action": "set-60wt" },
     "guideId": "small-letters"
   }
 ]

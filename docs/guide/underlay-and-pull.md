@@ -1,7 +1,7 @@
 ---
 id: "underlay-and-pull"
-title: "Underlay and pull compensation"
-summary: "How the hidden first layer works, which underlay to pick, and how to stop shapes shrinking."
+title: "Подложка и компенсация стягивания"
+summary: "Скрытый нижний слой, какой подложку выбрать и как не дать фигурам сжаться."
 section: "stitches"
 order: 3
 keywords: ["underlay", "pull compensation", "pull comp", "zig-zag", "contour", "center run", "edge", "inset", "fill", "satin", "shrink", "push"]
@@ -9,57 +9,57 @@ appContext: ["panel.underlay", "panel.satin", "panel.stitching"]
 status: "ready"
 ---
 
-# Underlay and pull compensation
+# Подложка и компенсация стягивания
 
-## Underlay
+## Подложка
 
-**Underlay** is the layer of light stitches sewn before the visible ones. Read the idea first in [Stitch terms](basics-stitch-terms.md).
+**Подложка** — лёгкие стежки до видимых. Идея — в [Термины стежков](basics-stitch-terms.md).
 
-![Cross-section: cloth, stabiliser, underlay, top stitches](diagrams/underlay-layers.svg)
+![Сечение: ткань, стабилизатор, подложка, верхние стежки](diagrams/underlay-layers.svg)
 
-### Satin underlay choices
+### Подложка для атласа {#satin-underlay-choices}
 
-Pick one from the **Underlay** list in the **Satin** section.
+Выберите в списке **Underlay** в разделе **Satin**.
 
-| Choice | What it is | Use for |
+| Вариант | Что это | Когда |
 | --- | --- | --- |
-| None | No underlay | Very thin columns, or when you add your own |
-| Center run | One line down the middle | Columns under about 2.5 mm |
-| Contour | A line right inside each edge | Medium columns |
-| Zig-zag | Back-and-forth across the column | Wider columns |
-| Contour + zig-zag | Edge walk plus zig-zag | Wide columns on soft cloth |
-| Center + contour | Middle line plus edge walk | Columns of about 2.5 to 4 mm |
-| Double zig-zag | Two zig-zag passes | Columns wider than about 6 mm |
+| None | Без подложки | Очень узкие колонки или своя подложка |
+| Center run | Линия по центру | Колонки до ~2,5 мм |
+| Contour | Линия у каждого края внутри | Средние колонки |
+| Zig-zag | Туда-обратно через колонку | Широкие колонки |
+| Contour + zig-zag | Обход края плюс зигзаг | Широкие на мягкой ткани |
+| Center + contour | Центр плюс обход края | Колонки ~2,5–4 мм |
+| Double zig-zag | Два прохода зигзага | Шире ~6 мм |
 
-When Lilo digitizes for you it picks one by width: centre run under 2.5 mm, centre plus edge up to 4 mm, edge plus zig-zag up to 6 mm, and double zig-zag beyond that. You can change it.
+При автооцифровке Lilo выбирает по ширине: centre run до 2,5 мм, centre+edge до 4 мм, edge+zig-zag до 6 мм, дальше double zig-zag. Можно поменять.
 
-### Fill underlay
+### Подложка заливки
 
-In the **Underlay** section of a fill:
+В разделе **Underlay** у заливки:
 
-- The **Underlay** switch adds one light pass at right angles to the fill.
-- **Customise underlays…** lets you add several passes. Each has an **Angle**, **Spacing**, **Length** and **Inset**. **Inset** is how far inside the edge the underlay stops, so it stays hidden.
-- Open patterns (motifs, crosshatch) skip the automatic underlay, because it would show through the gaps.
+- Переключатель **Underlay** — один лёгкий проход поперёк заливки.
+- **Customise underlays…** — несколько проходов. У каждого **Angle**, **Spacing**, **Length**, **Inset**. **Inset** — насколько внутрь от края, чтобы подложка не была видна.
+- У открытых узоров (мотивы, перекрёст) автоматическая подложка пропускается — просвечивала бы в промежутках.
 
-Heavy fills on soft cloth benefit from two passes at different angles.
+Плотные заливки на мягкой ткани выигрывают от двух проходов под разными углами.
 
-## Pull compensation
+## Компенсация стягивания {#pull-compensation}
 
-Thread pulls cloth inward, so stitched shapes come out smaller than you drew. **Pull compensation** makes the shape a little bigger on purpose.
+Нить стягивает ткань внутрь — прошитая фигура меньше, чем на экране. **Pull compensation** слегка увеличивает фигуру намеренно.
 
-![A column before and after pull compensation](diagrams/pull-compensation.svg)
+![Колонка до и после компенсации стягивания](diagrams/pull-compensation.svg)
 
-- **Satin columns:** widens each side. 0.15 mm per side is the Standard starting value. Premium uses 0.20 mm. The slider goes up to 0.8 mm.
-- **Fills:** grows the shape. The slider goes up to 1 mm.
+- **Атлас:** расширение с каждой стороны. 0,15 мм на сторону — старт Standard. Premium — 0,20 мм. Ползунок до 0,8 мм.
+- **Заливка:** рост всей фигуры. Ползунок до 1 мм.
 
-Stretchy cloth pulls more. Lilo's Sewing setup raises compensation for knits to about 1.8 times the woven value.
+Растяжимая ткань тянет сильнее. В Sewing setup для трикотажа компенсация ~в 1,8 раза выше, чем для полотна.
 
-### How to tell if you need more
+### Нужно ли больше
 
-Sew a test. If a 4 mm column measures 3.7 mm, or if the outline of a fill sits inside its border, raise pull compensation. If it looks fatter than your drawing or it overlaps its neighbours, lower it.
+Пробная прошивка. Колонка 4 мм стала 3,7 мм — или контур заливки внутри каймы — увеличьте компенсацию. Толще нарисованного или наехало на соседей — уменьшите.
 
-## Related
+## См. также
 
-- [Satin tips](satin-tips.md)
-- [Sewing setup](sewing-setup.md)
-- [Fixing sew-out problems](sewout-troubleshooting.md)
+- [Советы по атласу](satin-tips.md)
+- [Настройки шитья](sewing-setup.md)
+- [Исправление проблем прошивки](sewout-troubleshooting.md)

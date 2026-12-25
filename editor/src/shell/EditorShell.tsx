@@ -60,7 +60,7 @@ export function EditorShell() {
           </DigitizePanel>
         )}
 
-        <main className="canvas" aria-label="Canvas" data-tour="canvas">
+        <main className="canvas" aria-label="Холст" data-tour="canvas">
           <div className="canvas-area">
             <CanvasView onOpen={open} />
             <HoopAssist />

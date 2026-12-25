@@ -11,9 +11,9 @@ export const STITCH_EXTENSIONS: readonly string[] = READABLE_EXTENSIONS;
 /** The "Open" dialog's list: Lilo projects first, then the stitch formats. */
 export const OPEN_EXTENSIONS: readonly string[] = ["lilo", ...STITCH_EXTENSIONS];
 
-export const TOO_BIG_MESSAGE = `This file is too big to open (the limit is ${MAX_STITCH_FILE_BYTES / 1024 / 1024} MB).`;
+export const TOO_BIG_MESSAGE = `Файл слишком большой (лимит ${MAX_STITCH_FILE_BYTES / 1024 / 1024} МБ).`;
 
-export const UNREADABLE_MESSAGE = "Lilo couldn't read this file — it may be damaged or a format we don't support.";
+export const UNREADABLE_MESSAGE = "Lilo не смог прочитать файл — возможно, он повреждён или формат не поддерживается.";
 
 export const extOf = (name: string) => (name.includes(".") ? name.slice(name.lastIndexOf(".") + 1).toLowerCase() : "");
 export const stemOf = (name: string) => name.replace(/\.[^.\\/]+$/, "") || name;

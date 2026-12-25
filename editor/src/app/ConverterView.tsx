@@ -10,7 +10,7 @@ import { useEditor } from "../state/store";
 import { useApp } from "./AppContext";
 
 const TARGET_ORDER: ConvTarget[] = ["pes", "dst", "jef", "vp3", "exp", "xxx", "u01", "pec", "hus", "vip", "tbf", "gcode", "svg"];
-const targetLabel = (t: ConvTarget) => (t === "svg" ? "SVG (traced)" : (FORMATS.find((f) => f.ext === t)?.label ?? t.toUpperCase()));
+const targetLabel = (t: ConvTarget) => (t === "svg" ? "SVG (трассировка)" : (FORMATS.find((f) => f.ext === t)?.label ?? t.toUpperCase()));
 const sizeLabel = (n: number) => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(0)} KB` : `${(n / 1048576).toFixed(1)} MB`);
 
 /**
@@ -42,31 +42,31 @@ export function ConverterView() {
   const saveAll = async () => {
     try {
       const where = await getPlatform().saveFilesToFolder(outputs.map((o) => ({ name: o.name, bytes: o.bytes })));
-      if (where) setMessage({ kind: "ok", text: `Saved ${outputs.length} file${outputs.length === 1 ? "" : "s"} to ${where}.` });
+      if (where) setMessage({ kind: "ok", text: `Сохранено файлов: ${outputs.length} → ${where}.` });
     } catch (e) {
-      setMessage({ kind: "error", text: `Could not save: ${e instanceof Error ? e.message : String(e)}` });
+      setMessage({ kind: "error", text: `Не удалось сохранить: ${e instanceof Error ? e.message : String(e)}` });
     }
   };
   const saveOne = async (name: string, bytes: Uint8Array) => {
     try {
       const where = await getPlatform().saveFile(name, bytes);
-      if (where) setMessage({ kind: "ok", text: `Saved ${where}` });
+      if (where) setMessage({ kind: "ok", text: `Сохранено: ${where}` });
     } catch (e) {
-      setMessage({ kind: "error", text: `Could not save: ${e instanceof Error ? e.message : String(e)}` });
+      setMessage({ kind: "error", text: `Не удалось сохранить: ${e instanceof Error ? e.message : String(e)}` });
     }
   };
   const openInEditor = async (item: ConvItem) => {
     // the same path as Open… and a drop on the editor: a new project, or a new layer when a design is open
     const ok = await project.addStitchFile({ name: item.name, bytes: item.bytes });
     if (ok) app.go("editor");
-    else setMessage({ kind: "error", text: project.store.getState().notice?.text ?? "Lilo couldn't open this file." });
+    else setMessage({ kind: "error", text: project.store.getState().notice?.text ?? "Lilo не удалось открыть этот файл." });
   };
 
   return (
-    <div className="screen converter" aria-label="Converter">
+    <div className="screen converter" aria-label="Конвертер">
       <header className="screen-head">
-        <h1>Converter</h1>
-        <p className="muted">Change an embroidery file to another format, or turn a picture into stitches or a traced SVG.</p>
+        <h1>Конвертер</h1>
+        <p className="muted">Смените формат файла вышивки или превратите изображение в стежки или SVG-трассировку.</p>
       </header>
 
       <div
@@ -82,26 +82,26 @@ export function ConverterView() {
           void read([...e.dataTransfer.files]);
         }}
       >
-        <p className="dropzone-title">Drop files here</p>
+        <p className="dropzone-title">Перетащите файлы сюда</p>
         <p className="muted small">{READABLE_EXTENSIONS.map((e) => e.toUpperCase()).join(", ")}, or PNG, JPG, WEBP, SVG</p>
         <button className="primary" onClick={() => void pick()}>
-          Choose files…
+          Выбрать файлы…
         </button>
       </div>
 
       {items.length > 0 && (
         <>
-          <ul className="conv-list" aria-label="Files to convert">
+          <ul className="conv-list" aria-label="Файлы для конвертации">
             {items.map((i) => (
               <li key={i.id} className={`conv-row ${i.status}`}>
                 <div className="conv-main">
                   <strong title={i.name}>{i.name}</strong>
                   <span className="muted small">
-                    {i.kind === "embroidery" ? "embroidery file" : i.kind === "image" ? "picture (will be digitized)" : "not supported"} · {sizeLabel(i.bytes.length)}
+                    {i.kind === "embroidery" ? "файл вышивки" : i.kind === "image" ? "изображение (будет оцифровано)" : "не поддерживается"} · {sizeLabel(i.bytes.length)}
                   </span>
                   {i.status === "working" && (
                     <span className="small" role="status">
-                      Converting…
+                      Конвертация…
                     </span>
                   )}
                   {i.status === "error" && (
@@ -109,11 +109,11 @@ export function ConverterView() {
                       {i.error}
                     </span>
                   )}
-                  {i.status === "done" && <span className="small ok">Converted: {i.outputs.map((o) => o.name).join(", ") || "nothing to make for those formats"}</span>}
+                  {i.status === "done" && <span className="small ok">Готово: {i.outputs.map((o) => o.name).join(", ") || "нечего создать в выбранных форматах"}</span>}
                 </div>
                 {i.kind === "embroidery" && (
-                  <button onClick={() => void openInEditor(i)} title="Add the stitches to the editor as manual-stitch objects">
-                    Open in editor
+                  <button onClick={() => void openInEditor(i)} title="Добавить стежки в редактор">
+                    Открыть в редакторе
                   </button>
                 )}
                 <button className="icon" aria-label={`Remove ${i.name}`} onClick={() => converter.remove(i.id)}>
@@ -124,23 +124,23 @@ export function ConverterView() {
           </ul>
 
           <fieldset className="conv-targets">
-            <legend>Convert to</legend>
+            <legend>Преобразовать в</legend>
             {shown.map((t) => (
               <label key={t} className="check">
-                <input type="checkbox" checked={targets.includes(t)} onChange={() => converter.toggleTarget(t)} /> {t === "svg" ? "SVG (traced picture)" : `${t.toUpperCase()} · ${targetLabel(t)}`}
+                <input type="checkbox" checked={targets.includes(t)} onChange={() => converter.toggleTarget(t)} /> {t === "svg" ? "SVG (трассировка)" : `${t.toUpperCase()} · ${targetLabel(t)}`}
               </label>
             ))}
           </fieldset>
           {items.some((i) => i.kind === "image") && (
-            <p className="muted small">Pictures are digitized with the Auto digitize settings in the editor ({state.options.colors} colours, {state.options.catalogueId.replace(/-/g, " ")}).</p>
+            <p className="muted small">Оцифровка с настройками авто-оцифровки в редакторе ({state.options.colors} цветов, {state.options.catalogueId.replace(/-/g, " ")}).</p>
           )}
 
           <div className="button-row">
             <button className="primary" disabled={!ready} onClick={() => void converter.run(engine, toEngineOptions(state.options))}>
-              {running ? "Converting…" : "Convert"}
+              {running ? "Конвертация…" : "Convert"}
             </button>
             <button onClick={converter.clear} disabled={running}>
-              Clear list
+              Очистить список
             </button>
           </div>
         </>
@@ -153,8 +153,8 @@ export function ConverterView() {
       )}
 
       {outputs.length > 0 && (
-        <section aria-label="Results">
-          <h2>Results</h2>
+        <section aria-label="Результаты">
+          <h2>Результаты</h2>
           <ul className="conv-list">
             {outputs.map((o) => (
               <li key={`${o.from}|${o.name}`} className="conv-row done">
@@ -176,7 +176,7 @@ export function ConverterView() {
             ))}
           </ul>
           <button className="primary" onClick={() => void saveAll()}>
-            Save all to a folder…
+            Сохранить всё в папку…
           </button>
         </section>
       )}

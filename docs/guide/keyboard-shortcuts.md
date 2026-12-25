@@ -19,44 +19,44 @@ You do not have to remember these. Press **⌘K** and type what you want. The se
 
 | Action | Keys |
 | --- | --- |
-| Select tool | S |
-| Pan tool | Space |
-| Measure tool | M |
-| Open shape tool | 1 |
-| Closed shape tool | 2 |
-| Circle tool | 3 |
-| Rectangle tool | 4 |
-| Pen tool | 5 |
-| Satin blocks tool | 6 |
-| Text tool | T |
-| Click to stitch tool | K |
-| Manual stitch tool | 7 |
+| Выделение tool | S |
+| Панорама tool | Space |
+| Измерение tool | M |
+| Открытый контур tool | 1 |
+| Замкнутый контур tool | 2 |
+| Круг tool | 3 |
+| Прямоугольник tool | 4 |
+| Перо tool | 5 |
+| Атласные блоки tool | 6 |
+| Текст tool | T |
+| Щелчок для стежка tool | K |
+| Ручной стежок tool | 7 |
 
-## Edit
-
-| Action | Keys |
-| --- | --- |
-| Undo | ⌘Z |
-| Redo | ⇧⌘Z |
-| Select all | ⌘A |
-| Deselect | Esc |
-| Duplicate | ⌘D |
-| Delete | ⌫ |
-
-## Shape
+## Правка
 
 | Action | Keys |
 | --- | --- |
-| Map to path | P |
+| Отменить | ⌘Z |
+| Повторить | ⇧⌘Z |
+| Выделить всё | ⌘A |
+| Снять выделение | Esc |
+| Дублировать | ⌘D |
+| Удалить | ⌫ |
+
+## Контур
+
+| Action | Keys |
+| --- | --- |
+| Разместить по пути | P |
 
 ## File
 
 | Action | Keys |
 | --- | --- |
-| New design | ⌘N |
-| Open… | ⌘O |
-| Save | ⌘S |
-| Save As… | ⇧⌘S |
+| Новый дизайн | ⌘N |
+| Открыть… | ⌘O |
+| Сохранить | ⌘S |
+| Сохранить как… | ⇧⌘S |
 
 ## Help
 

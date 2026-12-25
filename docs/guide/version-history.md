@@ -1,7 +1,7 @@
 ---
 id: "version-history"
-title: "Version history"
-summary: "Browse the last 50 saved versions of a project, preview one and bring it back."
+title: "История версий"
+summary: "Просмотр последних 50 сохранённых версий проекта, превью и восстановление."
 section: "projects"
 order: 2
 keywords: ["version", "history", "restore", "undo", "autosave", "previous", "recover", "50", "backup"]
@@ -9,30 +9,30 @@ appContext: ["dialog.history"]
 status: "ready"
 ---
 
-# Version history
+# История версий
 
-Every project keeps its **last 50 versions**. Each save and each autosave adds one. When there are more than 50, the oldest drops off.
+Каждый проект хранит **последние 50 версий**. Каждое сохранение и автосохранение добавляет запись. Свыше 50 — самая старая удаляется.
 
-## Open it
+## Как открыть
 
-Open the **File** menu and choose **Version history**.
+Меню **Файл** → **Version history**.
 
-## What you see
+## Что на экране
 
-- A list of saved versions, newest first, each with its time.
-- A **Preview** of the selected version.
+- Список версий, новые сверху, с временем.
+- **Preview** выбранной версии.
 
-## Bring one back
+## Восстановить версию
 
-1. Click a version to see its preview.
-2. Press **Restore this version**, or double-click the version.
+1. Щёлкните версию для превью.
+2. **Restore this version** или двойной щелчок по версии.
 
-Restoring replaces your current work with that version. If you are not sure, save a copy first with **Save As…**.
+Восстановление заменяет текущую работу этой версией. Если сомневаетесь — **Save As…** для копии.
 
-## Undo is different
+## Отмена — другое
 
-**Undo** (⌘Z) steps back through your edits in the current session, up to 200 steps. **Version history** is for bigger jumps, or for when you closed the app.
+**Undo** (⌘Z) — шаги правок в текущей сессии, до 200 шагов. **История версий** — большие откаты или после закрытия приложения.
 
-## Related
+## См. также
 
-[Projects and autosave](projects-and-autosave.md)
+[Проекты и автосохранение](projects-and-autosave.md)

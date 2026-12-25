@@ -1,7 +1,7 @@
 ---
 id: "fewer-colour-changes"
-title: "Fewer colour changes"
-summary: "Why each thread swap costs time, and four ways to cut them."
+title: "Меньше смен цвета"
+summary: "Почему каждая смена нити отнимает время и четыре способа их сократить."
 section: "preview"
 order: 4
 keywords: ["colour changes", "color changes", "thread changes", "merge", "group", "reduce colours", "time", "swap", "stops", "needle"]
@@ -9,36 +9,36 @@ appContext: ["panel.sequencer-colours", "panel.warnings"]
 status: "ready"
 ---
 
-# Fewer colour changes
+# Меньше смен цвета
 
-A single-needle home machine stops at every colour change. You swap the thread by hand, thread the needle and restart. A design with 12 colour changes can take longer to swap than to sew.
+Домашняя машина с одной иглой останавливается на каждой смене цвета. Нить меняете вручную, заправляете иглу и продолжаете. У дизайна с 12 сменами на перестановки может уйти больше времени, чем на шитьё.
 
-The stitch player counts them, and the warnings tray tells you when there are many.
+Проигрыватель стежков считает смены, лоток предупреждений сообщает, когда их много.
 
-## Four ways to cut them
+## Четыре способа сократить
 
-### 1. Use fewer colours when you digitize
+### 1. Меньше цветов при оцифровке
 
-In **Auto digitize**, lower **Colours**. A logo that looks fine with 4 colours does not need 8.
+В **Auto digitize** уменьшите **Colours**. Логотипу, которому хватает 4 цветов, не нужно 8.
 
-### 2. Merge similar colours
+### 2. Объединить похожие цвета
 
-Open the **Colours** tab in the Sew order panel. Pick **Merge into** on a colour that is close to another. Every shape in the first colour joins the second.
+Вкладка **Colours** на панели порядка вышивки. **Merge into** у цвета, близкого к другому. Все фигуры первого цвета переходят во второй.
 
-### 3. Group by colour
+### 3. Группировать по цвету
 
-If the same thread is used in several places, the machine may swap away and back. Press **Group by colour** in the **Colours** tab. Lilo reorders the objects so each colour is sewn in one block.
+Если одна нить в нескольких местах, машина может сменить и вернуться. **Group by colour** на вкладке **Colours**. Lilo переставляет объекты так, чтобы каждый цвет шился одним блоком.
 
-Check the new order in the stitch player. Sewing order affects what covers what.
+Проверьте новый порядок в проигрывателе стежков. Порядок шитья влияет на то, что что перекрывает.
 
-### 4. Reuse a thread
+### 4. Повторно использовать нить
 
-Use one thread for two roles. For a garment-bag crest, sew the outline and the lettering in the same gold. That is one swap saved.
+Одна нить для двух ролей. На гербе сумки для одежды контур и буквы в одном золоте — одна смена сэкономлена.
 
-## What counts as many
+## Что считается «много»
 
-Lilo's tray suggests a look at your colours when a design has more than 8 colour changes. That is a guide, not a rule. A rich crest may need more.
+Лоток Lilo предлагает проверить цвета, когда смен больше 8. Это ориентир, не правило. Богатый герб может требовать больше.
 
-## Related
+## См. также
 
 [Thread brands and matching](thread-brands-matching.md), [Layers and sew order](layers.md)

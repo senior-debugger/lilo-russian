@@ -4,7 +4,7 @@
  * `@tauri-apps/*` outside `src/platform/` and `src/link/`.
  */
 
-export interface PlatformMachine {
+export interface PlatformМашина {
   ip: string;
   /** Nickname if saved, else the machine's own name/model. */
   name: string;
@@ -57,7 +57,7 @@ export interface OcrLine {
 /** A `.lilo` file in the default projects folder. The thumbnail is inside the file (`readProjectInfo`). */
 export interface RecentProject {
   path: string;
-  /** File name without `.lilo`. */
+  /** Имя файла without `.lilo`. */
   name: string;
   modifiedMs: number;
   sizeBytes: number;

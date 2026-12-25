@@ -1,7 +1,7 @@
 ---
 id: "faq"
-title: "Frequently asked questions"
-summary: "Quick answers: cost, accounts, privacy, machines, formats, photos and more."
+title: "Частые вопросы"
+summary: "Краткие ответы: стоимость, учётные записи, конфиденциальность, машины, форматы, фото и другое."
 section: "help"
 order: 3
 keywords: ["faq", "questions", "free", "account", "privacy", "photo", "machine", "wifi", "linux", "update", "offline", "licence"]
@@ -9,64 +9,64 @@ appContext: ["panel.help"]
 status: "ready"
 ---
 
-# Frequently asked questions
+# Частые вопросы
 
-## Does Lilo cost anything?
+## Lilo платный?
 
-No. Lilo is free and open source under the GPL-3.0 licence.
+Нет. Lilo бесплатен и с открытым исходным кодом по лицензии GPL-3.0.
 
-## Do I need an account?
+## Нужна ли учётная запись?
 
-No. There is no sign-in.
+Нет. Входа нет.
 
-## Where do my designs go?
+## Где хранятся мои дизайны?
 
-They stay on your computer. Lilo only contacts one place: the GitHub Releases page, to check for updates once a day. You can switch that off.
+На вашем компьютере. Lilo обращается только в одно место: страницу GitHub Releases, чтобы раз в день проверять обновления. Это можно отключить.
 
-## Which machines can I send to over Wi-Fi?
+## На какие машины можно отправлять по Wi-Fi?
 
-Brother and Baby Lock machines with built-in Wi-Fi. Every other machine works through a file on a USB stick. Read [Set up Wi-Fi sending](lilo-link-wifi.md) and [USB stick](usb-stick.md).
+Brother и Baby Lock со встроенным Wi-Fi. Все остальные — через файл на USB-накопителе. См. [Set up Wi-Fi sending](lilo-link-wifi.md) и [USB stick](usb-stick.md).
 
-## My machine is on a 5 GHz network. Will it work?
+## Машина в сети 5 GHz. Будет работать?
 
-Most embroidery machines only use 2.4 GHz. Connect the machine to 2.4 GHz. Your computer can be on either band if both bands share one network.
+Большинство вышивальных машин используют только 2,4 GHz. Подключите машину к 2,4 GHz. Компьютер может быть в любой полосе, если обе в одной сети.
 
-## Can I stitch a photo?
+## Можно вышить фото?
 
-You can, but photos turn out muddy. Thread has no soft shading. Use a simple logo or drawing, or reduce the photo to a few flat colours first.
+Можно, но фото получаются мутными. У нити нет мягких переходов. Используйте простой логотип или рисунок или сначала сведите фото к нескольким плоским цветам.
 
-## What is the biggest design I can make?
+## Какой максимальный размер дизайна?
 
-It depends on your hoop. The sewing area of the hoop is the limit. Read [Sizing and hoops](sizing-and-hoops.md).
+Зависит от пялец. Предел — зона шитья пялиц. См. [Sizing and hoops](sizing-and-hoops.md).
 
-## Why does my design look smaller when sewn?
+## Почему после шитья дизайн меньше?
 
-Thread pulls the cloth in. Raise **Pull compensation**. Read [Underlay and pull compensation](underlay-and-pull.md).
+Нить стягивает ткань. Увеличьте **Pull compensation**. См. [Underlay and pull compensation](underlay-and-pull.md).
 
-## Why are my letters filled in?
+## Почему буквы заливаются?
 
-They are too small for the thread. Read [Small letters](small-letters.md).
+Они слишком малы для нити. См. [Small letters](small-letters.md).
 
-## Can I use my own fonts?
+## Можно свои шрифты?
 
-Yes. TTF, OTF and TTC files. Read [Using your own fonts](own-fonts.md).
+Да. Файлы TTF, OTF и TTC. См. [Using your own fonts](own-fonts.md).
 
-## Can I turn off the tour and the tips?
+## Можно отключить тур и подсказки?
 
-You can skip the tour at any step. Hints only show when you ask for them. Dismiss a warning note with its close button.
+Тур можно пропустить на любом шаге. Подсказки только по запросу. Заметку-предупреждение закройте крестиком.
 
-## How do I replay the tour?
+## Как повторить тур?
 
-Open **Help** and press **Replay the tour**.
+Откройте **Help** и нажмите **Replay the tour**.
 
-## What if Lilo closes without saving?
+## Что если Lilo закрылся без сохранения?
 
-Lilo autosaves every 30 seconds. Reopen the project and look in **Version history**. Read [Version history](version-history.md).
+Lilo автосохраняет каждые 30 секунд. Откройте проект снова и загляните в **Version history**. См. [Version history](version-history.md).
 
-## Windows says "Windows protected your PC".
+## Windows пишет «Windows protected your PC».
 
-That is SmartScreen, because the installer is not signed yet. Click **More info**, then **Run anyway**. Read [Install Lilo](install.md).
+Это SmartScreen: установщик пока без подписи. **More info**, затем **Run anyway**. См. [Install Lilo](install.md).
 
-## Where do I report a problem?
+## Куда сообщить о проблеме?
 
-Read [Report a bug or a machine](bug-reports.md).
+См. [Report a bug or a machine](bug-reports.md).

@@ -1,7 +1,7 @@
 ---
 id: "own-fonts"
-title: "Using your own fonts"
-summary: "Upload a TTF, OTF or TTC font and turn it into satin lettering."
+title: "Свои шрифты"
+summary: "Загрузите шрифт TTF, OTF или TTC и сделайте из него атласную надпись."
 section: "lettering"
 order: 2
 keywords: ["custom font", "upload", "ttf", "otf", "ttc", "own font", "brand font", "column", "satin", "licence", "remove"]
@@ -9,38 +9,38 @@ appContext: ["panel.fonts", "panel.text"]
 status: "ready"
 ---
 
-# Using your own fonts
+# Свои шрифты
 
-You can add a font from your computer. This is how you stitch the exact typeface from a brand's logo.
+Можно добавить шрифт с компьютера. Так вы прошиваете тот же гарнитур, что в логотипе бренда.
 
-## Upload
+## Загрузка
 
-In the **Text** panel, scroll to **Your fonts** and press **Upload font (TTF, OTF, TTC)...**. Choose the file. Lilo adds it to the list. Press it to use it.
+На панели **Текст** прокрутите до **Ваши шрифты** и нажмите **Загрузить шрифт (TTF, OTF, TTC)...**. Выберите файл. Lilo добавит его в список. Нажмите на него, чтобы использовать.
 
-Press **Remove** next to a font to take it out.
+**Удалить** рядом со шрифтом убирает его из списка.
 
-## How it sews
+## Как это шьётся
 
-An ordinary font has outlines, not stitches. Lilo converts each letter into **satin columns** that follow the shape of the strokes.
+Обычный шрифт — это контуры, а не стежки. Lilo превращает каждую букву в **атласные колонки** по форме штрихов.
 
-- Thick strokes become columns.
-- Strokes that are too thin for a clean column are widened up to a minimum width.
-- **Standard** quality sews columns no narrower than 1.5 mm. **Premium** also keeps columns down to 1.5 mm with 40 wt thread, and allows 1.0 mm with 60 wt.
+- Толстые штрихи становятся колонками.
+- Слишком тонкие для чистой колонки расширяются до минимальной ширины.
+- **Standard:** колонки не уже 1,5 мм. **Premium:** при нити 40 wt тоже от 1,5 мм, при 60 wt допускается 1,0 мм.
 
-## Choose a font that suits stitching
+## Шрифт под вышивку
 
-- **Good:** sturdy sans-serif fonts and slab serifs, with strokes of even weight.
-- **Tricky:** fonts with hairline strokes and heavy strokes together, like a high-contrast serif. The hairlines drop out.
-- **Avoid:** very thin script fonts and fonts with tiny details.
+- **Хорошо:** устойчивые гротески и slab serif с равномерной толщиной штрихов.
+- **Сложно:** контрастные serif с тонкими и толстыми штрихами — тонкие пропадают.
+- **Избегайте:** очень тонкие рукописные шрифты и шрифты с мелкими деталями.
 
-## The small warning
+## Небольшое предупреждение
 
-If your font is too small to sew cleanly, a note says "Custom fonts sew best above N mm". Make the text taller or pick a built-in font.
+Если шрифт слишком мелкий для чистой прошивки, появится заметка «Свои шрифты лучше шить выше N мм». Увеличьте высоту текста или выберите встроенный шрифт.
 
-## Licence
+## Лицензия
 
-You are responsible for the licence of any font you upload. Lilo keeps the font on your computer.
+Вы сами отвечаете за лицензию загружаемого шрифта. Lilo хранит шрифт только на вашем компьютере.
 
-## Related
+## См. также
 
-[Small letters](small-letters.md), [Lettering: built-in fonts](lettering-fonts.md)
+[Мелкие буквы](small-letters.md), [Надписи: встроенные шрифты](lettering-fonts.md)

@@ -20,13 +20,13 @@ export function SequencerImages() {
   return (
     <div className="seq-images">
       <div className="with-hint">
-        <button onClick={() => void add()}>Add image…</button>
+        <button onClick={() => void add()}>Добавить изображение…</button>
         <Hint id="seq.add-image" />
         <Hint id="seq.image-opacity" />
         <Hint id="seq.image-width" />
       </div>
-      <p className="muted small">Reference images sit behind your shapes. Drag one on the canvas to move it, unless it is locked.</p>
-      {refImages.length === 0 && <p className="muted small">No images yet.</p>}
+      <p className="muted small">Эталонные изображения за фигурами. Drag one on the canvas to move it, unless it is locked.</p>
+      {refImages.length === 0 && <p className="muted small">Изображений пока нет.</p>}
       <ul className="image-list">
         {[...refImages].reverse().map((img, ri) => {
           const i = refImages.length - 1 - ri; // list order is bottom first; show the top image first
@@ -38,8 +38,8 @@ export function SequencerImages() {
                 </span>
                 <button
                   className="icon"
-                  aria-label={`Move ${img.name} up`}
-                  title="Bring forward"
+                  aria-label={`Поднять «${img.name}»`}
+                  title="Вперёд по порядку"
                   disabled={i === refImages.length - 1}
                   onClick={(e) => {
                     e.stopPropagation();
@@ -50,8 +50,8 @@ export function SequencerImages() {
                 </button>
                 <button
                   className="icon"
-                  aria-label={`Move ${img.name} down`}
-                  title="Send back"
+                  aria-label={`Опустить «${img.name}»`}
+                  title="Назад по порядку"
                   disabled={i === 0}
                   onClick={(e) => {
                     e.stopPropagation();
@@ -62,7 +62,7 @@ export function SequencerImages() {
                 </button>
                 <button
                   className={`icon${img.visible ? "" : " off"}`}
-                  aria-label={`${img.visible ? "Hide" : "Show"} ${img.name}`}
+                  aria-label={`${img.visible ? "Скрыть" : "Показать"} «${img.name}»`}
                   aria-pressed={img.visible}
                   onClick={(e) => {
                     e.stopPropagation();
@@ -73,9 +73,9 @@ export function SequencerImages() {
                 </button>
                 <button
                   className={`icon${img.locked ? " on" : ""}`}
-                  aria-label={`${img.locked ? "Unlock" : "Lock"} ${img.name}`}
+                  aria-label={`${img.locked ? "Разблокировать" : "Заблокировать"} «${img.name}»`}
                   aria-pressed={img.locked}
-                  title={img.locked ? "Locked: can't be dragged" : "Lock in place"}
+                  title={img.locked ? "Заблокировано: нельзя перетаскивать" : "Зафиксировать на месте"}
                   onClick={(e) => {
                     e.stopPropagation();
                     actions.updateRefImage(img.id, { locked: !img.locked });

@@ -1,7 +1,7 @@
 ---
 id: "run-types"
-title: "Run types"
-summary: "The seven ways Lilo can sew along a line: single, triple, satin, E-stitch, double rope, triple rope and manual."
+title: "Типы прошивки"
+summary: "Семь способов прошить линию в Lilo: single, triple, satin, E-stitch, double rope, triple rope и manual."
 section: "stitches"
 order: 2
 keywords: ["run type", "single", "triple", "bean", "satin", "e-stitch", "estitch", "rope", "manual", "stitch length", "tolerance", "width", "flipped", "applique"]
@@ -9,43 +9,43 @@ appContext: ["panel.run-type"]
 status: "ready"
 ---
 
-# Run types
+# Типы прошивки
 
-A **run** follows a line you drew. Lilo has seven ways to sew it. Choose one in **Run type** in the left panel.
+**Прошивка по линии** следует нарисованной линии. В Lilo семь вариантов. Выберите в **Run type** на левой панели.
 
 ## Single
 
-One line of stitches. The everyday **running stitch**. Use it for fine outlines, stems and quilting lines.
+Одна линия стежков. Обычный **беговой стежок**. Контуры, стебли, стёжки для стёгания.
 
-- **Stitch length** is the distance between needle drops. 2.5 to 3 mm is typical.
-- **Tolerance** is how far a stitch may stray from the curve you drew. Lower follows curves more closely. The minimum is 0.1 mm.
+- **Stitch length** — расстояние между проколами. Обычно 2,5–3 мм.
+- **Tolerance** — насколько стежок может отклониться от кривой. Меньше — точнее по кривой. Минимум 0,1 мм.
 
 ## Triple
 
-Each stitch is sewn forward, back and forward again. The line is heavier and bolder. Also called a **bean stitch**. Use it for outlines that need to stand out, or for thin details that a single line would lose.
+Каждый стежок: вперёд, назад, вперёд. Линия толще и заметнее. Ещё **bean stitch**. Контуры, которые должны выделяться, или тонкие детали, которые single потеряет.
 
 ## Satin
 
-A column of fixed width along the line, like a pen stroke with thread across it. Set the **Width** in the panel, usually 2 to 6 mm. It also has a **Satin** section for density, pull compensation and underlay. Read [Satin tips](satin-tips.md).
+Колонка фиксированной ширины вдоль линии, как мазок с нитью поперёк. **Width** в панели, обычно 2–6 мм. Есть раздел **Satin** с плотностью, компенсацией стягивания и подложкой. Читайте [Советы по атласу](satin-tips.md).
 
 ## E-stitch
 
-Comb-shaped stitches that reach out from the line. Use it for appliqué edges and decorative borders. **Width** sets how far the teeth reach. **Flipped** puts the teeth on the other side of the line.
+Гребнеобразные стежки от линии. Края аппликации, декоративные каймы. **Width** — насколько далеко «зубцы». **Flipped** переносит зубцы на другую сторону линии.
 
 ## Double rope
 
-A twisted cord sewn in two passes. Use it for a thin braid border, like piping around a patch. **Width** is how wide the twist is. The default is 0.4 mm.
+Скрученный шнур в два прохода. Тонкая кайма-плетенька, как окантовка нашивки. **Width** — ширина скрутки. По умолчанию 0,4 мм.
 
 ## Triple rope
 
-A thicker twisted cord from three passes. Use it for a bolder braid.
+Толще — три прохода. Для более заметной плетёнки.
 
 ## Manual
 
-Sews exactly the stitch points you placed with the **Manual stitch** tool, in order. Lilo does not move them. Reshape the shape to move points.
+Шьёт ровно те точки, что вы поставили инструментом **Manual stitch**, по порядку. Lilo их не двигает. Меняйте форму фигуры, чтобы сдвинуть точки.
 
-## Changing the type
+## Смена типа
 
-Select the shape. Click a type. Lilo keeps your length and swaps the other settings to sensible defaults for the new type. Press **⌘Z** to undo.
+Выделите фигуру. Щёлкните тип. Lilo сохранит длину и подставит разумные значения для нового типа. **⌘Z** отменит.
 
-![Seven run types side by side](screenshots/run-types.png)
+![Семь типов прошивки рядом](screenshots/run-types.png)

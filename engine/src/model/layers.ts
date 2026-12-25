@@ -9,8 +9,8 @@
  */
 import type { Design, DesignImage, DesignObject, Layer } from "./types";
 
-export const DEFAULT_STITCH_LAYER_NAME = "Stitches";
-export const DEFAULT_PICTURE_LAYER_NAME = "Picture";
+export const DEFAULT_STITCH_LAYER_NAME = "Стежки";
+export const DEFAULT_PICTURE_LAYER_NAME = "Изображение";
 
 export interface NormalizeOptions {
   /** Where brand-new (unlabelled) objects at the end of the list go. Default: the layer of the object before them. */
@@ -180,7 +180,7 @@ export function hiddenStitchLayers(design: Design): Layer[] {
 export function hiddenLayerMessage(hidden: readonly Layer[]): string | null {
   if (hidden.length === 0) return null;
   const names = hidden.map((l) => l.name).join(", ");
-  return hidden.length === 1 ? `1 layer is hidden — it won't be sewn: ${names}` : `${hidden.length} layers are hidden — they won't be sewn: ${names}`;
+  return hidden.length === 1 ? `1 слой скрыт — он не будет вышит: ${names}` : `${hidden.length} слоёв скрыто — они не будут вышиты: ${names}`;
 }
 
 /** Where a layer sits in the sew order. `first`/`last` are 1-based sew numbers; null when it sews nothing. */

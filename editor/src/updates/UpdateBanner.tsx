@@ -6,7 +6,7 @@ export const RELEASES_URL = "https://github.com/Kadwood/lilo/releases";
 export const releaseUrl = (version: string): string => `${RELEASES_URL}/tag/v${version}`;
 
 /**
- * "Lilo 1.0.1 is available — What's new · Install and restart". A thin bar under the nav, never a
+ * "Lilo 1.0.1 доступна — What's new · Установить и перезапустить". A thin bar under the nav, never a
  * modal: the user keeps working until they choose to install.
  */
 export function UpdateBanner() {
@@ -28,7 +28,7 @@ function Banner({ updates }: { updates: Updates }) {
     return (
       <div className="update-banner" role="status">
         <span>
-          {progress === null ? `Downloading ${name}…` : progress >= 1 ? `Installing ${name}…` : `Downloading ${name}… ${Math.round(progress * 100)}%`}
+          {progress === null ? `Загрузка ${name}…` : progress >= 1 ? `Установка ${name}…` : `Загрузка ${name}… ${Math.round(progress * 100)}%`}
         </span>
       </div>
     );
@@ -40,23 +40,23 @@ function Banner({ updates }: { updates: Updates }) {
         <span className="update-banner-error">{error}</span>
       ) : (
         <span>
-          <strong>{name}</strong> is available
+          <strong>{name}</strong> доступна
         </span>
       )}
       <span className="update-banner-sep" aria-hidden="true">
         —
       </span>
       <button type="button" className="link" onClick={() => void getPlatform().openUrl(releaseUrl(update.version))}>
-        What&apos;s new
+        Что нового
       </button>
       <span className="update-banner-sep" aria-hidden="true">
         ·
       </span>
       <button type="button" className="primary" onClick={() => void updates.install()}>
-        {error ? "Try again" : "Install and restart"}
+        {error ? "Повторить" : "Установить и перезапустить"}
       </button>
       <span className="spacer" />
-      <button type="button" className="update-banner-close" aria-label="Dismiss" title="Dismiss" onClick={() => updates.dismiss()}>
+      <button type="button" className="update-banner-close" aria-label="Скрыть" title="Скрыть" onClick={() => updates.dismiss()}>
         ×
       </button>
     </div>

@@ -1,7 +1,7 @@
 ---
 id: "sewout-troubleshooting"
-title: "Fixing sew-out problems"
-summary: "Puckering, gaps, thread breaks and birdnesting: what causes each and which Lilo setting to change."
+title: "Исправление проблем прошивки"
+summary: "Сборки, щели, обрывы и «птичьи гнёзда»: причины и какие настройки Lilo менять."
 section: "help"
 order: 1
 keywords: ["puckering", "pucker", "gaps", "thread break", "birdnest", "bird nest", "bobbin", "loose", "shrink", "outline", "registration", "problem", "sew-out", "fix", "troubleshoot", "tension", "needle"]
@@ -9,72 +9,72 @@ appContext: ["panel.warnings", "dialog.before-you-sew"]
 status: "ready"
 ---
 
-# Fixing sew-out problems
+# Исправление проблем прошивки
 
-A **sew-out** is the real stitched result. When it looks wrong, find your symptom below. Each one lists the cause and the Lilo setting that helps. Change one thing at a time and sew a small test again.
+**Прошивка на изделии** — реальный результат на ткани. Если что-то не так, найдите симптом ниже: причина и настройка Lilo. Меняйте по одному параметру и снова шейте небольшую пробу.
 
-## Puckering
+## Сборка (puckering)
 
-The cloth bunches up or ripples around the design.
+Ткань собирается или волнится вокруг дизайна.
 
-**Causes and fixes:**
+**Причины и что делать:**
 
-1. **Too dense.** Too many stitches in a small area. Raise **Row spacing** (fill) or **Density** (satin). Check for a density warning.
-2. **Not enough underlay.** Turn on **Underlay**. Read [Underlay and pull compensation](underlay-and-pull.md).
-3. **Wrong stabiliser.** Use cut-away for knits and thin cloth. See [Sewing setup presets](sewing-presets.md).
-4. **Hooped too tight or stretched.** The cloth springs back. Hoop firm, not stretched.
-5. **Wrong fabric in the Sewing setup.** Pick the one that matches.
+1. **Слишком плотно.** Много стежков на малой площади. Увеличьте **Row spacing** (заливка) или **Density** (атлас). Проверьте предупреждение о плотности.
+2. **Мало подложки.** Включите **Underlay**. Читайте [Подложка и компенсация стягивания](underlay-and-pull.md).
+3. **Не тот стабилизатор.** На трикотаже и тонкой ткани — cut-away. См. [Пресеты настроек шитья](sewing-presets.md).
+4. **Пяльцы слишком туго или ткань вытянута.** Ткань отпружинивает. Натянуто, без растяжения.
+5. **Не та ткань в Sewing setup.** Выберите подходящую.
 
-## Gaps
+## Щели
 
-White cloth shows between a fill and its outline, or between two shapes.
+Видна ткань между заливкой и контуром или между фигурами.
 
-**Causes and fixes:**
+**Причины и что делать:**
 
-1. **Pull compensation too low.** The thread pulled the shapes in. Raise **Pull compensation**.
-2. **Cloth moved.** Use firmer stabiliser and hoop tighter.
-3. **Shapes did not overlap.** Slightly enlarge one of them, or let Lilo overlap columns with **Premium** quality.
-4. **Fill underlay missing.** The fill sank into the cloth. Turn on underlay.
+1. **Мало компенсации стягивания.** Нить стянула фигуры. Увеличьте **Pull compensation**.
+2. **Ткань сдвинулась.** Плотнее стабилизатор и плотнее в пяльцах.
+3. **Фигуры не перекрывались.** Чуть увеличьте одну или **Premium** даст нахлёст колонок.
+4. **Нет подложки у заливки.** Заливка ушла в ткань. Включите подложку.
 
-![A fill with a gap to its outline, and the fixed version](screenshots/gap-fix.png)
+![Заливка с щелью к контуру и исправленный вариант](screenshots/gap-fix.png)
 
-## Thread breaks
+## Обрывы верхней нити
 
-The top thread snaps again and again.
+Верхняя нить рвётся снова и снова.
 
-**Causes and fixes:**
+**Причины и что делать:**
 
-1. **Stitches too dense.** Needle holes cut the thread. Raise spacing. A density warning is a clue.
-2. **Tiny stitches piled up.** Use **Standard** quality, or raise stitch length. Tiny stitches are merged automatically.
-3. **Old or wrong needle.** Replace it. Use the size in **Before you sew**.
-4. **Thread too thick for the detail.** Use **60 wt** for tiny letters.
-5. **Poor or dry thread.** Try a fresh spool.
+1. **Слишком плотно.** Отверстия режут нить. Увеличьте шаг. Подсказка — предупреждение о плотности.
+2. **Мелкие стежки наслоились.** **Standard** или большая длина стежка. Крошечные стежки Lilo объединяет сам.
+3. **Старая или не та игла.** Замените. Размер в **Before you sew**.
+4. **Нить толста для детали.** **60 wt** для мелких букв.
+5. **Плохая или сухая нить.** Свежая катушка.
 
-## Birdnesting
+## «Птичье гнездо» (birdnesting)
 
-A tangled lump of thread forms under the cloth, and the machine jams.
+Снизу клубок нити, машина заклинило.
 
-**Causes and fixes:**
+**Причины и что делать:**
 
-1. **The top thread slipped out of tension.** Rethread the top thread with the presser foot **up**.
-2. **Fluff in the bobbin area.** Clean the bobbin case.
-3. **Hoop not seated.** Cloth lifting off the plate. Re-hoop.
-4. **Long jump at the start.** In Lilo, move the start point close to where sewing begins. Use **Start** in the shape bar.
+1. **Верхняя нить вышла из натяжения.** Перетяните при **поднятой** лапке.
+2. **Пух в челноке.** Почистите корпус челнока.
+3. **Пяльцы не сели.** Ткань отошла от плиты. Перенатяните.
+4. **Длинный переход в начале.** В Lilo сдвиньте точку старта ближе к началу шитья. **Start** на панели фигуры.
 
-Lilo cannot see your machine. The first two causes are in the machine.
+Lilo не видит машину. Первые две причины — на машине.
 
-## Bobbin thread shows on top
+## Видна нить челнока сверху
 
-The top thread is too tight. Loosen the top tension a little. Read your machine's manual.
+Верхняя нить слишком туго. Чуть ослабьте верхнее натяжение. Руководство машины.
 
-## Outline does not line up with the fill
+## Контур не совпадает с заливкой
 
-Called **registration**. Cloth shifted. Use firm stabiliser, tighter hoop and **Pull compensation** on the fill.
+**Регистрация.** Ткань сдвинулась. Плотный стабилизатор, туже пяльцы, **Pull compensation** на заливке.
 
-## Letters look filled in
+## Буквы «залипли»
 
-Letters are too small for the thread. Read [Small letters](small-letters.md).
+Буквы слишком малы для нити. Читайте [Мелкие буквы](small-letters.md).
 
-## Always sew a test
+## Всегда проба
 
-Before the real garment, sew the design on a scrap of the same cloth with the same stabiliser. It takes minutes and saves a ruined jacket.
+До основного изделия прошейте дизайн на обрезке той же ткани с тем же стабилизатором. Несколько минут — и вы спасли пиджак.

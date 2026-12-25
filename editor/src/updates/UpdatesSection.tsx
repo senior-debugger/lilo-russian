@@ -2,7 +2,7 @@ import "./updates.css";
 import { Section } from "../link/components/ui";
 import { useOptionalUpdates, useUpdateState, type Updates } from "./updates";
 
-/** Settings > Updates: the automatic-check switch and "Check for updates now". */
+/** Settings > Updates: the automatic-check switch and "Проверить обновления сейчас". */
 export function UpdatesSection({ version }: { version?: string }) {
   const updates = useOptionalUpdates();
   return updates ? <Inner updates={updates} version={version} /> : null;
@@ -17,26 +17,26 @@ function Inner({ updates, version }: { updates: Updates; version?: string }) {
   const installing = useUpdateState(updates, (s) => s.installing);
 
   let message: string | null = null;
-  if (status === "checking") message = "Checking for updates…";
-  else if (status === "error") message = `Couldn't check for updates: ${error ?? "unknown error"}`;
+  if (status === "checking") message = "Проверка обновлений…";
+  else if (status === "error") message = `Не удалось проверить обновления: ${error ?? "неизвестная ошибка"}`;
   else if (status === "unavailable") message = unavailable;
-  else if (update) message = `Lilo ${update.version} is available.`;
-  else if (status === "up-to-date") message = "Lilo is up to date.";
+  else if (update) message = `Доступна Lilo ${update.version}.`;
+  else if (status === "up-to-date") message = "У вас актуальная версия Lilo.";
 
   return (
-    <Section title="Updates">
-      {version && <p className="dim">You have Lilo {version}.</p>}
+    <Section title="Обновления">
+      {version && <p className="dim">У вас Lilo {version}.</p>}
       <label className="update-auto">
         <input type="checkbox" checked={auto} onChange={(e) => updates.setAutoCheck(e.target.checked)} />
         Automatically check for updates
       </label>
       <div className="update-check-row">
         <button type="button" onClick={() => void updates.checkNow()} disabled={status === "checking" || installing}>
-          Check for updates now
+          Проверить обновления сейчас
         </button>
         {update && (
           <button type="button" className="primary" onClick={() => void updates.install()} disabled={installing}>
-            Install and restart
+            Установить и перезапустить
           </button>
         )}
         {message && (

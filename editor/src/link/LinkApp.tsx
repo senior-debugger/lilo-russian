@@ -19,10 +19,10 @@ import "./link.css";
 type Page = "machines" | "send" | "logs" | "settings";
 
 const PAGES: { id: Page; label: string }[] = [
-  { id: "machines", label: "Machines" },
-  { id: "send", label: "Send" },
-  { id: "logs", label: "Logs" },
-  { id: "settings", label: "Settings" },
+  { id: "machines", label: "Машины" },
+  { id: "send", label: "Отправка" },
+  { id: "logs", label: "Журнал" },
+  { id: "settings", label: "Настройки" },
 ];
 
 /**
@@ -56,8 +56,7 @@ function PairingBanner({ client }: { client: BridgeClient }) {
     <div className="pairing-banner">
       <div className="pairing-text">
         <strong>{request.origin}</strong>
-        {request.appName !== "Unnamed app" && ` (${request.appName})`} wants to
-        connect to machines on your local network.
+        {request.appName !== "Unnamed app" && ` (${request.appName})`} запрашивает доступ к машинам в локальной сети.
       </div>
       <div className="pairing-actions">
         <button
@@ -65,14 +64,14 @@ function PairingBanner({ client }: { client: BridgeClient }) {
           disabled={busy}
           onClick={() => respond(false)}
         >
-          Deny
+          Отклонить
         </button>
         <button
           className="primary"
           disabled={busy}
           onClick={() => respond(true)}
         >
-          Approve
+          Разрешить
         </button>
       </div>
     </div>

@@ -1,7 +1,7 @@
 ---
 id: "export-formats"
-title: "Choosing a format and exporting"
-summary: "Pick the right file format for your machine, set a name and origin, and save."
+title: "Выбор формата и экспорт"
+summary: "Подберите формат файла для машины, задайте имя и начало координат и сохраните."
 section: "sending"
 order: 5
 keywords: ["export", "format", "pes", "dst", "save", "origin", "png", "file name", "machine", "stats", "before you sew"]
@@ -9,46 +9,46 @@ appContext: ["dialog.export", "dialog.before-you-sew"]
 status: "ready"
 ---
 
-# Choosing a format and exporting
+# Выбор формата и экспорт
 
-Press **Export** at the top right. It is greyed out until the design has stitches.
+Нажмите **Export** вверху справа. Кнопка неактивна, пока в дизайне нет стежков.
 
-## Choose the format
+## Выбор формата
 
-![The Export window with the format buttons, the design details, the file name and the origin grid](screenshots/export-dialog.png)
+![Окно Export: кнопки форматов, сведения о дизайне, имя файла и сетка начала](screenshots/export-dialog.png)
 
-Under **File format**, press the one your machine reads. If you do not know:
+В **File format** выберите формат, который читает ваша машина. Если не уверены:
 
-- **Brother or Baby Lock:** PES.
+- **Brother или Baby Lock:** PES.
 - **Janome:** JEF.
-- **Pfaff or Husqvarna Viking:** VP3.
+- **Pfaff или Husqvarna Viking:** VP3.
 - **Singer:** XXX.
-- **Commercial multi-needle machines:** DST.
-- **Melco:** EXP. **Barudan:** U01. **Tajima with colours:** TBF.
-- **Older Husqvarna Viking:** HUS. **Pfaff and Viking with exact colours:** VIP.
-- **CNC, plotter and DIY tools:** G-code, a stitch path that Lilo writes but cannot read back.
+- **Коммерческие многоголовочные:** DST.
+- **Melco:** EXP. **Barudan:** U01. **Tajima с цветами:** TBF.
+- **Старые Husqvarna Viking:** HUS. **Pfaff и Viking с точными цветами:** VIP.
+- **ЧПУ, плоттеры и DIY:** G-code — путь стежков, который Lilo пишет, но не читает обратно.
 
-There is also a **PNG** picture of the design. Use it for emails and mock-ups.
+Есть также **PNG** — картинка дизайна. Для писем и макетов.
 
-Read [File formats](formats-reference.md) for the full list. Formats such as DST, EXP and U01 do not keep thread colours.
+Полный список — в [File formats](formats-reference.md). Форматы DST, EXP и U01 не сохраняют цвета нити.
 
-## The details
+## Сведения
 
-The window shows **Export stats**: stitches, colour changes, size and time. Check them.
+В окне **Export stats**: стежки, смены цвета, размер и время. Проверьте их.
 
-- **File name:** set the name. Lilo adds the right ending.
-- **Origin point:** where the design's zero sits in the hoop. The centre is right for most machines. Some commercial machines start from a corner.
+- **File name:** имя. Lilo добавит нужное расширение.
+- **Origin point:** где нуль дизайна в пяльцах. Центр подходит большинству машин. Некоторые коммерческие начинают от угла.
 
 ## Before you sew
 
-The **Before you sew** list sits in the same window. It lists the needle, stabiliser and hooping tips for your fabric. Read it, then press **Save**.
+Список **Before you sew** в том же окне: игла, стабилизатор и советы по натяжению в пяльцах под вашу ткань. Прочитайте, затем **Save**.
 
-## Warnings
+## Предупреждения
 
-Warnings list anything that may sew badly, like stitches longer than 12 mm that Lilo had to split. Read [What the warnings mean](warnings-explained.md).
+Предупреждения перечисляют то, что может плохо прошиться, например стежки длиннее 12 мм, которые Lilo пришлось разбить. См. [What the warnings mean](warnings-explained.md).
 
-## Press Save
+## Save
 
-Press **Save**. Your computer asks where to put the file. Choose a USB stick for a machine without Wi-Fi. Read [USB stick](usb-stick.md).
+Нажмите **Save**. Компьютер спросит, куда положить файл. Для машины без Wi-Fi выберите USB-накопитель. См. [USB stick](usb-stick.md).
 
-Saving ticks the **Send** step in the workflow strip.
+Сохранение отмечает шаг **Send** на полосе рабочего процесса.

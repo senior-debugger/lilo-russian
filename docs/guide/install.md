@@ -1,7 +1,7 @@
 ---
 id: "install"
-title: "Install Lilo on Mac, Windows or Linux"
-summary: "Download Lilo, open it the first time, and get past the Windows SmartScreen and Linux AppImage prompts."
+title: "Установка Lilo на Mac, Windows или Linux"
+summary: "Скачайте Lilo, откройте впервые, обойдите SmartScreen в Windows и подсказки AppImage в Linux."
 section: "getting-started"
 order: 2
 keywords: ["install", "download", "mac", "macos", "windows", "smartscreen", "linux", "appimage", "deb", "update", "dmg"]
@@ -9,40 +9,40 @@ appContext: ["view.home"]
 status: "ready"
 ---
 
-# Install Lilo on Mac, Windows or Linux
+# Установка Lilo на Mac, Windows или Linux
 
-Get the newest version from the **Releases page** on the Lilo GitHub project (github.com/Kadwood/lilo/releases/latest). Every release has a `SHA256SUMS` file. It lets you check that your download was not changed on the way.
+Новейшую версию берите на **Releases page** проекта Lilo на GitHub (github.com/Kadwood/lilo/releases/latest). У каждого релиза есть файл `SHA256SUMS` — им проверяют, что загрузку не изменили по пути.
 
 ## Mac
 
-You need macOS 13 or newer. Apple Silicon and Intel Macs both work.
+Нужен macOS 13 или новее. Подходят Apple Silicon и Intel.
 
-1. Download `Lilo_<version>_universal.dmg`.
-2. Open it and drag **Lilo** onto **Applications**.
-3. Open Lilo. Lilo is signed and notarized by Apple. The first time, macOS says it was downloaded from the internet. Click **Open**.
-4. The first time you look for machines on your network, macOS asks to allow **Local Network** access. Say yes. Without it Lilo cannot find your sewing machine.
+1. Скачайте `Lilo_<version>_universal.dmg`.
+2. Откройте и перетащите **Lilo** в **Applications**.
+3. Запустите Lilo. Lilo подписан и нотаризован Apple. В первый раз macOS сообщит, что программу скачали из интернета. Нажмите **Open**.
+4. При первом поиске машин в сети macOS спросит доступ к **Local Network**. Разрешите. Без этого Lilo не найдёт вышивальную машину.
 
 ## Windows
 
-You need 64-bit Windows.
+Нужна 64-bit Windows.
 
-1. Download `Lilo_<version>_x64-setup.exe` and run it.
-2. Windows may show a blue box that says **Windows protected your PC**. That is SmartScreen. It appears because the Lilo installer is not code-signed yet. It does not mean the file is bad.
-3. Click **More info**, then **Run anyway**.
+1. Скачайте `Lilo_<version>_x64-setup.exe` и запустите.
+2. Windows может показать синее окно **Windows protected your PC**. Это SmartScreen: установщик Lilo пока без подписи кода. Это не значит, что файл плохой.
+3. **More info**, затем **Run anyway**.
 
-The installer works for your user only. You do not need admin rights.
+Установщик только для вашего пользователя. Права администратора не нужны.
 
 ## Linux
 
-You need 64-bit Linux. Pick one file.
+Нужен 64-bit Linux. Выберите один файл.
 
-- **AppImage:** download `Lilo_<version>_amd64.AppImage`. Make it runnable with `chmod +x Lilo_*.AppImage`, then double-click it or run it from a terminal. On newer Ubuntu you also need FUSE 2. Install it with `sudo apt install libfuse2`.
-- **Deb package:** download `Lilo_<version>_amd64.deb` and run `sudo apt install ./Lilo_*.deb`.
+- **AppImage:** `Lilo_<version>_amd64.AppImage`. Сделайте исполняемым: `chmod +x Lilo_*.AppImage`, затем двойной щелчок или запуск из терминала. На новых Ubuntu нужен FUSE 2: `sudo apt install libfuse2`.
+- **Deb package:** `Lilo_<version>_amd64.deb`, затем `sudo apt install ./Lilo_*.deb`.
 
-## Updates
+## Обновления
 
-Lilo checks the Releases page once a day when it starts. If there is a new version, a banner offers **Install and restart**. Lilo only talks to that page. You can turn the check off, or run it by hand, under **Lilo Link**, then **Settings**, then **Updates**.
+Lilo при запуске раз в день проверяет Releases. Если есть новая версия, баннер предлагает **Install and restart**. Lilo обращается только к этой странице. Проверку можно отключить или запустить вручную: **Lilo Link** → **Settings** → **Updates**.
 
-## Next step
+## Дальше
 
-Open Lilo and follow [Your first design in five minutes](first-design.md).
+Откройте Lilo и следуйте [Your first design in five minutes](first-design.md).

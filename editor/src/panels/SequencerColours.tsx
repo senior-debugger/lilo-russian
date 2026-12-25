@@ -23,7 +23,7 @@ export function SequencerColours() {
     return out;
   }, [design, planResult]);
 
-  if (!design || rows.length === 0) return <p className="muted small">Colours used in the design will be listed here.</p>;
+  if (!design || rows.length === 0) return <p className="muted small">Здесь будут цвета дизайна.</p>;
 
   const blocks = planResult?.stats.colorChanges !== undefined ? planResult.stats.colorChanges + 1 : rows.length;
   return (
@@ -73,7 +73,7 @@ export function SequencerColours() {
                   if (to) actions.mergeColours(thread.id, to);
                 }}
               >
-                <option value="">Merge into…</option>
+                <option value="">Объединить с…</option>
                 {rows
                   .filter((r) => r.thread.id !== thread.id)
                   .map((r) => (

@@ -1,7 +1,7 @@
 ---
 id: "send-a-design"
-title: "Send a design to your machine"
-summary: "Press Send, choose a machine and watch the progress. What Lilo checks first."
+title: "Отправка дизайна на машину"
+summary: "Кнопка Send, выбор машины и индикатор прогресса. Что Lilo проверяет заранее."
 section: "sending"
 order: 2
 keywords: ["send", "machine", "wifi", "progress", "pes", "transfer", "before you sew", "checklist", "replace"]
@@ -9,41 +9,41 @@ appContext: ["dialog.send", "link.send"]
 status: "ready"
 ---
 
-# Send a design to your machine
+# Отправка дизайна на машину
 
-Before you send, set up your machine in [Lilo Link](lilo-link-wifi.md).
+Перед отправкой настройте машину в [Lilo Link](lilo-link-wifi.md).
 
-## Steps
+## Шаги
 
-1. Press **Send** at the top right of the editor. It is greyed out until the design has stitches.
-2. The **Send to machine** window opens. It says how many stitches and colour changes the file has.
-3. Read **Before you sew**. It lists the needle, stabiliser and hooping tips for your fabric.
-4. Check the **Machine** list. Pick your machine. Press **Search network** if it is missing.
-5. Press **Send**.
-6. A progress line shows how many bytes have gone across. When it finishes it says **Sent** and the name the machine stored it under.
+1. Нажмите **Send** справа вверху в редакторе. Неактивна, пока в дизайне нет стежков.
+2. Откроется окно **Send to machine**. Показаны число стежков и смен цвета.
+3. Прочитайте **Before you sew** — игла, стабилизатор, советы по натяжению в пяльцах для вашей ткани.
+4. Проверьте список **Machine**. Выберите машину. Если её нет — **Search network**.
+5. Нажмите **Send**.
+6. Полоса прогресса показывает переданные байты. В конце — **Sent** и имя, под которым файл на машине.
 
-Lilo sends a **PES** file, the format Brother and Baby Lock use. The file keeps your thread colours.
+Lilo отправляет **PES** — формат Brother и Baby Lock. Цвета нитей сохраняются.
 
-## What the warnings at the top mean
+## Предупреждения вверху окна
 
-The window can list warnings about the design, like stitches that were too long and were split. Read them before you send. Read [What the warnings mean](warnings-explained.md).
+Могут быть замечания о дизайне, например слишком длинные стежки, которые разделили. Прочитайте перед отправкой. Читайте [Что означают предупреждения](warnings-explained.md).
 
-## On the machine
+## На машине
 
-The design appears in the machine's memory or its Wi-Fi inbox. The exact place depends on the model, so follow the machine's own manual to open it.
+Дизайн появится в памяти машины или в Wi‑Fi-входящих. Точное место зависит от модели — смотрите руководство машины.
 
-## If a file with the same name exists
+## Если файл с таким именем уже есть
 
-Lilo asks you to confirm before it replaces it. Rename the project in the top bar if you want to keep both.
+Lilo спросит подтверждение перед заменой. Переименуйте проект на верхней панели, чтобы оставить оба.
 
-## If it fails
+## Если не удалось
 
-Lilo shows a plain message. Look it up in [Wi-Fi troubleshooting](send-troubleshooting.md).
+Lilo покажет понятное сообщение. Ищите в [Устранение неполадок Wi‑Fi](send-troubleshooting.md).
 
-## Sending from Lilo Link
+## Отправка из Lilo Link
 
-You can also send from **Lilo Link**, **Machines**, with the **Send** button next to a saved machine. That page also sends an existing file.
+Также можно из **Lilo Link**, **Machines**, кнопка **Send** у сохранённой машины. Там же можно отправить уже готовый файл.
 
-## Sending to another make of machine
+## Другая марка машины
 
-Use **Export** and save a file for the machine. Read [Choosing a format](export-formats.md) and [USB stick](usb-stick.md).
+Используйте **Export** и сохраните формат для вашей машины. Читайте [Выбор формата](export-formats.md) и [USB-накопитель](usb-stick.md).

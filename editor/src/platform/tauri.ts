@@ -6,7 +6,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { readFile, stat, writeFile } from "@tauri-apps/plugin-fs";
 import { MAX_STITCH_FILE_BYTES, OPEN_EXTENSIONS, STITCH_EXTENSIONS, TOO_BIG_MESSAGE, isProjectFile } from "../io/stitchFiles";
 import { BridgeClient } from "../link/api/client";
-import type { SavedMachine } from "../link/api/types";
+import type { SavedМашина } from "../link/api/types";
 import type { JobRecord } from "../link/api/types";
 import type { HoopsFile, MyThreadsFile, OcrLine, OpenedPath, Platform, PlatformMachine, RecentProject, ScreenInfo, SendResult, WindowMaterial } from "./types";
 
@@ -35,7 +35,7 @@ const joinPath = (dir: string, name: string) => `${dir}${dir.includes("\\") && !
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-function fromSaved(m: SavedMachine): PlatformMachine {
+function fromSaved(m: SavedMachine): PlatformМашина {
   return {
     ip: m.ip,
     name: m.nickname || m.ip,
@@ -125,7 +125,7 @@ export const tauriPlatform: Platform = {
   },
 
   async saveFilesToFolder(files) {
-    const dir = await open({ multiple: false, directory: true, title: "Choose a folder to save into" });
+    const dir = await open({ multiple: false, directory: true, title: "Выберите папку для сохранения" });
     if (!dir) return null;
     for (const f of files) await writeFile(joinPath(dir, f.name), f.bytes);
     return dir;

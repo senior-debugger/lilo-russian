@@ -82,25 +82,25 @@ export function SendDialog({ onClose }: { onClose: () => void }) {
   return (
     <div className="dialog-backdrop" role="presentation">
       <div className="dialog" role="dialog" aria-modal="true" aria-labelledby="send-title">
-        <h2 id="send-title">Send to machine</h2>
-        <p className="muted">Sends {label}.pes{prepared ? ` (${prepared.stats.stitchCount.toLocaleString()} stitches, ${prepared.stats.colorChanges} colour changes)` : ""}. Pair and save machines under Lilo Link.</p>
+        <h2 id="send-title">Отправить на машину</h2>
+        <p className="muted">Sends {label}.pes{prepared ? ` (${prepared.stats.stitchCount.toLocaleString()} стежков, ${prepared.stats.colorChanges} смен цвета)` : ""}. Сохраните машины в Lilo Link.</p>
         {prepError && <p className="error">{prepError}</p>}
         {prepared && <WarningList warnings={prepared.warnings} extra={notes} />}
         <BeforeYouSew />
 
         {loadError && <p className="error">{loadError}</p>}
         {machines && machines.length === 0 && (
-          <p>No saved machines yet. Search the network, or add one under Lilo Link.</p>
+          <p>Нет сохранённых машин. Найдите в сети или добавьте в Lilo Link.</p>
         )}
         {machines && machines.length > 0 && (
           <label className="field">
             <span className="field-row">
-              Machine <Hint id="send.machine" />
+              Машина <Hint id="send.machine" />
             </span>
             <select value={selected} onChange={(e) => setSelected(e.target.value)} disabled={busy}>
               {machines.map((m) => (
                 <option key={m.ip} value={m.ip}>
-                  {m.name} ({m.ip}){m.saved ? "" : " - not saved"}
+                  {m.name} ({m.ip}){m.saved ? "" : " — не сохранена"}
                 </option>
               ))}
             </select>
@@ -111,19 +111,19 @@ export function SendDialog({ onClose }: { onClose: () => void }) {
           <p role="status">
             {phase.progress
               ? `${phase.progress.state}: ${phase.progress.sentBytes} / ${phase.progress.totalBytes} bytes`
-              : "Starting…"}
+              : "Запуск…"}
           </p>
         )}
-        {phase.kind === "done" && <p role="status">Sent{phase.storedAs ? ` as ${phase.storedAs}` : ""}.</p>}
+        {phase.kind === "done" && <p role="status">Отправлено{phase.storedAs ? ` as ${phase.storedAs}` : ""}.</p>}
         {phase.kind === "error" && <p className="error">{phase.message}</p>}
 
         <div className="dialog-actions">
           <Hint id="send.search-network" />
           <button onClick={scan} disabled={busy || scanning}>
-            {scanning ? "Searching…" : "Search network"}
+            {scanning ? "Поиск…" : "Искать в сети"}
           </button>
           <span className="spacer" />
-          <button onClick={onClose}>Close</button>
+          <button onClick={onClose}>Закрыть</button>
           <Hint id="send.send" />
           <button className="primary" onClick={send} disabled={busy || !selected || !prepared}>
             Send

@@ -27,19 +27,19 @@ export function HoopSelect({ compact = false }: { compact?: boolean } = {}) {
 
   const smallest = () => {
     const r = pickFor(state.design, hoop, custom);
-    if (!r) return setNote("Draw or digitize something first.");
+    if (!r) return setNote("Сначала нарисуйте или оцифруйте дизайн.");
     if (r.kind === "fit") {
       actions.setHoop(r.hoop);
       rememberHoop(r.hoop);
-      return setNote(`${r.hoop.name}${r.rotated ? " (turned a quarter)" : ""} is the smallest that fits.`);
+      return setNote(`${r.hoop.name}${r.rotated ? " (повёрнуты)" : ""} — наименьшие подходящие пяльцы.`);
     }
     const o = r.overflowMm;
-    setNote(`Needs re-hooping: ${r.closest?.name ?? "no hoop"} is ${[o.x > 0.05 ? `${fmtMm(o.x)} too narrow` : null, o.y > 0.05 ? `${fmtMm(o.y)} too short` : null].filter(Boolean).join(" and ")}.`);
+    setNote(`Нужна перенаскивка: ${r.closest?.name ?? "нет пялец"} — ${[o.x > 0.05 ? `на ${fmtMm(o.x)} уже` : null, o.y > 0.05 ? `на ${fmtMm(o.y)} ниже` : null].filter(Boolean).join(" и ")}.`);
   };
 
   return (
     <div className={`hoop-select${compact ? " compact" : ""}`}>
-      <button className="hoop-button" onClick={() => setHoopView({ pickerOpen: true })} aria-label={`Hoop: ${hoop.name}, ${fmtSize(hoop)}. Change`} title="Choose a hoop" data-tour={compact ? "hoop-chip" : undefined}>
+      <button className="hoop-button" onClick={() => setHoopView({ pickerOpen: true })} aria-label={`Пяльцы: ${hoop.name}, ${fmtSize(hoop)}. Изменить`} title="Выбрать пяльцы" data-tour={compact ? "hoop-chip" : undefined}>
         <span className="hoop-button-icon" aria-hidden="true" data-shape={hoop.shape ?? "rect"} />
         <span className="hoop-button-name">{hoop.name}</span>
         {!compact && <span className="muted small">{fmtSize(hoop)}</span>}
@@ -48,21 +48,21 @@ export function HoopSelect({ compact = false }: { compact?: boolean } = {}) {
       {!compact && (
         <>
           <div className="button-row">
-            <button onClick={smallest}>Smallest hoop that fits</button>
-            <button onClick={() => actions.setHoop(rotateHoop(hoop))} title="Swap width and height">
-              Turn 90°
+            <button onClick={smallest}>Меньшие подходящие пяльцы</button>
+            <button onClick={() => actions.setHoop(rotateHoop(hoop))} title="Поменять ширину и высоту">
+              Повернуть 90°
             </button>
-            <button onClick={() => setHoopView({ customEditor: { id: null } })}>Add my own…</button>
+            <button onClick={() => setHoopView({ customEditor: { id: null } })}>Добавить свои…</button>
           </div>
-          <div className="hint-strip" aria-label="Hoop help">
+          <div className="hint-strip" aria-label="Подсказки по пяльцам">
             <span>
-              Smallest hoop <Hint id="hoop.smallest-hoop-that-fits" />
+              Меньшие пяльцы <Hint id="hoop.smallest-hoop-that-fits" />
             </span>
             <span>
-              Turn 90° <Hint id="hoop.swap" />
+              Повернуть 90° <Hint id="hoop.swap" />
             </span>
             <span>
-              Your own hoop <Hint id="hoop.add-own" />
+              Свои пяльцы <Hint id="hoop.add-own" />
             </span>
           </div>
           {note && (
@@ -70,15 +70,15 @@ export function HoopSelect({ compact = false }: { compact?: boolean } = {}) {
               {note}
             </p>
           )}
-          <Toggle label="Show hoop frame" checked={view.showFrame} onChange={(v) => setHoopView({ showFrame: v })} help="Draws the frame and its clamp around the sewing area, like the real hoop." />
-          <Toggle label="Show safe margin" checked={view.showSafeArea} onChange={(v) => setHoopView({ showSafeArea: v })} help="A dashed line 5 mm inside the sewing area. Stitches closer to the edge are close to the presser foot and the frame." />
-          <Toggle label="Show rulers" checked={view.showRulers} onChange={(v) => setHoopView({ showRulers: v })} help="Rulers along the top and left of the canvas. Drag from a ruler to pull out a guide." />
+          <Toggle label="Показать рамку пялец" checked={view.showFrame} onChange={(v) => setHoopView({ showFrame: v })} help="Рамка и зажим вокруг зоны вышивки, как у настоящих пялец." />
+          <Toggle label="Показать безопасное поле" checked={view.showSafeArea} onChange={(v) => setHoopView({ showSafeArea: v })} help="Пунктир на 5 мм внутри зоны вышивки. Ближе к краю — рядом с лапкой и рамкой." />
+          <Toggle label="Показать линейки" checked={view.showRulers} onChange={(v) => setHoopView({ showRulers: v })} help="Линейки сверху и слева на холсте. Перетащите с линейки, чтобы вытянуть направляющую." />
           <label className="field-line">
             <span className="field-label">
-              Placement guide <Hint id="hoop.placement-guide" />
+              Шаблон размещения <Hint id="hoop.placement-guide" />
             </span>
-            <select aria-label="Placement guide" value={view.placementId ?? ""} onChange={(e) => setHoopView({ placementId: e.target.value || null })}>
-              <option value="">None</option>
+            <select aria-label="Шаблон размещения" value={view.placementId ?? ""} onChange={(e) => setHoopView({ placementId: e.target.value || null })}>
+              <option value="">Нет</option>
               {PLACEMENT_GUIDES.map((g) => (
                 <option key={g.id} value={g.id}>
                   {g.label}
@@ -86,19 +86,19 @@ export function HoopSelect({ compact = false }: { compact?: boolean } = {}) {
               ))}
             </select>
           </label>
-          <div className="hint-strip" aria-label="Real size help">
+          <div className="hint-strip" aria-label="Подсказки реального размера">
             <span>
-              Actual size <Hint id="hoop.actual-size" />
+              Реальный размер <Hint id="hoop.actual-size" />
             </span>
             <span>
-              Calibrate screen <Hint id="hoop.calibrate-screen" />
+              Калибровка экрана <Hint id="hoop.calibrate-screen" />
             </span>
           </div>
           <div className="button-row">
-            <button onClick={() => window.dispatchEvent(new Event(ACTUAL_SIZE_EVENT))} title="Show the design at its real size on this screen (⌘0)">
-              Actual size <kbd>⌘0</kbd>
+            <button onClick={() => window.dispatchEvent(new Event(ACTUAL_SIZE_EVENT))} title="Показать дизайн в реальном размере на этом экране (⌘0)">
+              Реальный размер <kbd>⌘0</kbd>
             </button>
-            <button onClick={() => setHoopView({ calibrationOpen: true })}>Calibrate screen…</button>
+            <button onClick={() => setHoopView({ calibrationOpen: true })}>Калибровка экрана…</button>
           </div>
         </>
       )}
@@ -113,10 +113,10 @@ export function DesignSection() {
   const t = (state.threadId && (state.design?.threads.find((x) => x.id === state.threadId) ?? findThread(state.threadId))) || state.design?.threads[0] || defaultThread();
   return (
     <>
-      <Section title="Hoop" help="The embroidery area of your machine. Shapes outside it can't be sewn. Pick yours from the list, or add your own." id="hoop">
+      <Section title="Пяльцы" help="Зона вышивки машины. Фигуры снаружи не прошиваются. Выберите из списка или добавьте свои." id="hoop">
         <HoopSelect />
       </Section>
-      <Section title="Drawing colour" help="New shapes are drawn in this thread. Select a shape to change its own colour." id="drawing-colour">
+      <Section title="Цвет рисования" help="Новые фигуры рисуются этой нитью. Выделите фигуру, чтобы сменить её цвет." id="drawing-colour">
         <button className="colour-current" onClick={() => setPick((v) => !v)} aria-expanded={pick}>
           <span className="swatch" style={{ background: t.hex }} aria-hidden="true" />
           <span>

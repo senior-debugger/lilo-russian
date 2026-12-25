@@ -127,12 +127,12 @@ export interface SafeRow {
 }
 
 const ROW_LABEL: Record<SliderParam, string> = {
-  satinWidth: "Satin width",
-  satinDensity: "Satin spacing",
-  fillRowSpacing: "Fill row spacing",
-  fillStitchLength: "Fill stitch length",
-  runStitchLength: "Running stitch length",
-  pullComp: "Pull compensation",
+  satinWidth: "Ширина атласа",
+  satinDensity: "Интервал атласа",
+  fillRowSpacing: "Интервал рядов заливки",
+  fillStitchLength: "Длина стежка заливки",
+  runStitchLength: "Длина контурного стежка",
+  pullComp: "Компенсация стягивания",
 };
 
 /** One row per parameter the design uses, in a fixed order. */
@@ -182,5 +182,5 @@ export function safetyRows(design: Design | null): SafeRow[] {
 export function safetyNotes(design: Design | null): string[] {
   return safetyRows(design)
     .filter((r) => r.param !== "satinWidth" && r.check.status !== "ok")
-    .map((r) => `${r.label}: ${r.outside === r.ids.length && r.ids.length === 1 ? "" : `${r.outside} of ${r.ids.length} shapes. `}${r.check.reason}`);
+    .map((r) => `${r.label}: ${r.outside === r.ids.length && r.ids.length === 1 ? "" : `${r.outside} из ${r.ids.length} фигур. `}${r.check.reason}`);
 }

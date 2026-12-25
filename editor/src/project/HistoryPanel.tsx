@@ -9,15 +9,15 @@ const PREVIEW = 360;
 /** "3 min ago", "yesterday 14:05", or a date. */
 export function whenLabel(iso: string, now = new Date()): string {
   const t = new Date(iso);
-  if (Number.isNaN(t.getTime())) return "unknown time";
+  if (Number.isNaN(t.getTime())) return "неизвестное время";
   const s = Math.round((now.getTime() - t.getTime()) / 1000);
-  if (s < 45) return "just now";
-  if (s < 3600) return `${Math.max(1, Math.round(s / 60))} min ago`;
+  if (s < 45) return "только что";
+  if (s < 3600) return `${Math.max(1, Math.round(s / 60))} мин назад`;
   const clock = t.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  if (t.toDateString() === now.toDateString()) return `today ${clock}`;
+  if (t.toDateString() === now.toDateString()) return `сегодня ${clock}`;
   const y = new Date(now);
   y.setDate(now.getDate() - 1);
-  if (t.toDateString() === y.toDateString()) return `yesterday ${clock}`;
+  if (t.toDateString() === y.toDateString()) return `вчера ${clock}`;
   return `${t.toLocaleDateString([], { day: "numeric", month: "short", year: t.getFullYear() === now.getFullYear() ? undefined : "numeric" })} ${clock}`;
 }
 
@@ -109,12 +109,12 @@ export function HistoryPanel({ onClose }: { onClose: () => void }) {
   return (
     <div className="dialog-backdrop" role="presentation">
       <div ref={modal} tabIndex={-1} className="dialog dialog-wide history" role="dialog" aria-modal="true" aria-labelledby="history-title" onKeyDown={(e) => e.key === "Escape" && onClose()}>
-        <h2 id="history-title">Version history</h2>
+        <h2 id="history-title">История версий</h2>
         {entries.length === 0 ? (
-          <p className="muted">No versions yet. Lilo keeps one every 30 seconds while you work, and each time you save.</p>
+          <p className="muted">Версий пока нет. Lilo сохраняет снимок каждые 30 секунд и при каждом сохранении.</p>
         ) : (
           <div className="history-body">
-            <ul className="history-list" role="listbox" aria-label="Saved versions">
+            <ul className="history-list" role="listbox" aria-label="Сохранённые версии">
               {entries.map((e, i) => (
                 <li key={e.id} role="option" aria-selected={selected === e.id}>
                   <button className={selected === e.id ? "active" : ""} onClick={() => setSelected(e.id)} onDoubleClick={() => void restore()}>
@@ -132,20 +132,20 @@ export function HistoryPanel({ onClose }: { onClose: () => void }) {
               {doc && (
                 <dl className="stats">
                   <div>
-                    <dt>Shapes</dt>
+                    <dt>Фигуры</dt>
                     <dd>{doc.design.objects.length}</dd>
                   </div>
                   <div>
-                    <dt>Colours</dt>
+                    <dt>Цвета</dt>
                     <dd>{doc.design.threads.length}</dd>
                   </div>
                   <div>
-                    <dt>Name</dt>
+                    <dt>Имя</dt>
                     <dd>{doc.title}</dd>
                   </div>
                 </dl>
               )}
-              <p className="muted small">Restoring puts this version in the editor. It is one step: Undo brings back what you have now.</p>
+              <p className="muted small">Восстановление подставит эту версию в редактор. Это один шаг: отмена вернёт текущее состояние.</p>
             </div>
           </div>
         )}
@@ -156,7 +156,7 @@ export function HistoryPanel({ onClose }: { onClose: () => void }) {
         )}
         <div className="dialog-actions">
           <span className="spacer" />
-          <button onClick={onClose}>Close</button>
+          <button onClick={onClose}>Закрыть</button>
           <button className="primary" onClick={() => void restore()} disabled={!selected || !doc}>
             Restore this version
           </button>

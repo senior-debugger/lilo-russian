@@ -1,7 +1,7 @@
 ---
 id: "layers"
-title: "Layers and sew order"
-summary: "Pictures and stitch layers in one list. The list is the order the machine sews: bottom first, top last."
+title: "Слои и порядок шитья"
+summary: "Картинки и слои стежков в одном списке. Список — порядок шитья машины: снизу первым, сверху последним."
 section: "preview"
 order: 3
 keywords: ["layers", "layer", "sew order", "sewing order", "order", "reorder", "hide", "lock", "opacity", "merge", "picture", "reference image", "stack", "top", "bottom"]
@@ -9,79 +9,79 @@ appContext: ["panel.layers"]
 status: "ready"
 ---
 
-# Layers and sew order
+# Слои и порядок шитья
 
-The **Layers** tab is in the Sew order panel on the right. It holds your pictures and your stitches in one list. Think of a stack of paper. The paper at the bottom goes down first. The paper on top goes down last, so it sits on top.
+Вкладка **Layers** на панели порядка вышивки справа. В ней картинки и стежки в одном списке. Представьте стопку бумаги. Нижний лист кладётся первым. Верхний — последним и оказывается сверху.
 
-**The list is the sew order. The bottom layer sews first. The top layer sews last.**
+**Список — это порядок шитья. Нижний слой шьётся первым. Верхний — последним.**
 
-A banner at the top of the panel says the same thing: "Bottom sews first. Top sews last and sits on top."
+Вверху панели баннер: «Bottom sews first. Top sews last and sits on top.»
 
-## Two kinds of layer
+## Два вида слоёв
 
-- A **stitch layer** holds shapes. Lilo sews them.
-- A **picture layer** holds reference images. Lilo never sews them. They are there to trace over or compare to.
+- **Слой стежков** содержит фигуры. Lilo их шьёт.
+- **Слой картинки** — опорные изображения. Lilo их не шьёт. Они для обводки или сравнения.
 
-A new design starts with one stitch layer called **Stitches**. Add a picture and Lilo makes a **Picture** layer under it.
+Новый дизайн начинается со слоя стежков **Stitches**. Картинка добавляет под ним слой **Picture**.
 
-## What each layer row shows
+## Что в строке слоя
 
-- The **eye** shows or hides the layer.
-- The **padlock** locks it. Nothing in a locked layer can be picked on the canvas or changed.
-- A small **icon** tells you if it is a stitch layer or a picture layer.
-- The **name**. Double-click it to rename the layer, or press F2.
-- A **sew range**, like "sews 4–7". That means the shapes in this layer are the 4th to the 7th things the machine sews.
-- **Up** and **down** arrows move the layer. Up sews it later. Down sews it earlier.
-- On a picture layer, an **opacity** slider. Lower it so your stitches stay easy to see.
-- The little arrow on the left opens or closes the layer.
+- **Глаз** показывает или скрывает слой.
+- **Замок** блокирует. В заблокированном слое нельзя выбрать объекты на холсте и менять их.
+- Маленькая **иконка** — слой стежков или картинки.
+- **Имя**. Двойной щелчок — переименовать, или F2.
+- **Диапазон шитья**, например «sews 4–7»: фигуры слоя — 4‑е–7‑е по порядку на машине.
+- Стрелки **вверх** и **вниз** двигают слой. Вверх — шить позже. Вниз — раньше.
+- На слое картинки — ползунок **opacity**. Уменьшите, чтобы стежки были виднее.
+- Стрелка слева сворачивает и разворачивает слой.
 
-Open a stitch layer to see its shapes. Each shape has its own **sew number**. The top of the list sews last, here too.
+Разверните слой стежков — видны фигуры. У каждой **номер шитья**. Вверху списка шьётся последним.
 
-## Change the order
+## Изменить порядок
 
-1. Drag a shape up or down. Drop it on another shape, or on a layer to put it at the end of that layer.
-2. Drag a layer by its name to move the whole layer.
-3. Or use the keyboard. Click a row, then press **Alt + Up** or **Alt + Down**.
+1. Перетащите фигуру вверх или вниз. На другую фигуру или на слой — в конец слоя.
+2. Перетащите слой за имя — весь слой.
+3. Или клавиатура: щелчок по строке, **Alt + Up** или **Alt + Down**.
 
-Every move is one undo step. Pictures only go into picture layers. Shapes only go into stitch layers.
+Каждый перенос — один шаг отмены. Картинки только в слои картинок. Фигуры только в слои стежков.
 
-### Why order matters
+### Зачем важен порядок
 
-Sew big fills first, then borders, then small details on top. If a fill is sewn after its outline, the fill covers the outline. Put the fill in a lower layer and the outline in a higher one.
+Сначала крупные заливки, потом контуры, потом мелкие детали сверху. Если заливка после контура, она перекрывает контур. Заливку — в нижний слой, контур — в верхний.
 
-## Hidden layers are not sewn
+## Скрытые слои не шьются
 
-Hiding a **stitch layer** takes it out of the file too. That is how you check one part of a design at a time. It also means a forgotten hidden layer is missing from your sewing. So Lilo tells you:
+Скрытие **слоя стежков** убирает его и из файла. Так проверяют часть дизайна. Значит, забытый скрытый слой не попадёт в шитьё. Поэтому Lilo предупреждает:
 
-- The Export and Send windows list "1 layer is hidden — it won't be sewn", with its name.
-- The Before you sew card says it too.
-- The stitch count, the time and the thread list only count layers you can see.
+- Окна Export и Send: «1 layer is hidden — it won't be sewn» с именем.
+- Карточка Before you sew тоже.
+- Число стежков, время и список нитей считают только видимые слои.
 
-Hiding a **picture layer** changes nothing in the file.
+Скрытие **слоя картинки** на файл не влияет.
 
-## Buttons under the banner
+## Кнопки под баннером
 
-- **New stitch layer** and **New picture layer** add an empty layer above the one you have selected.
-- **Add image…** puts a picture into the selected picture layer. If there is no picture layer yet, Lilo makes one.
-- **Delete layer** removes the selected layer. If it has things in it, Lilo asks first. You can undo it.
-- **Merge down** folds the selected layer into the layer below it. Both must be the same kind. The sew order does not change.
+- **New stitch layer** и **New picture layer** — пустой слой над выбранным.
+- **Add image…** — картинка в выбранный слой картинки. Если слоя ещё нет, Lilo создаст.
+- **Delete layer** — удалить выбранный слой. Если не пуст, спросит. Можно отменить.
+- **Merge down** — выбранный слой в слой ниже. Оба одного типа. Порядок шитья не меняется.
 
-## Keyboard
+## Клавиатура
 
 | Key | What it does |
 |---|---|
-| Up, Down | Move between rows |
-| Left, Right | Close or open a layer |
-| Space | Show or hide the row |
-| L | Lock or unlock a layer |
-| Enter | Select the row |
-| F2 | Rename |
-| Alt + Up, Alt + Down | Move the row. Up sews later |
+| Up, Down | Переход между строками |
+| Left, Right | Свернуть или развернуть слой |
+| Space | Показать или скрыть строку |
+| L | Заблокировать или разблокировать слой |
+| Enter | Выбрать строку |
+| F2 | Переименовать |
+| Alt + Up, Alt + Down | Переместить строку. Вверх — шить позже |
 
-## Old files
+## Старые файлы
 
-A project from Lilo 1.2 or earlier opens with its pictures in a **Picture** layer and its shapes in a **Stitches** layer. The shapes keep their order, so the stitches come out exactly the same. When you save, the file is in the new format. An older Lilo cannot open it. It says the project was made with a newer Lilo.
+Проект из Lilo 1.2 и старше открывается с картинками в слое **Picture** и фигурами в **Stitches**. Порядок фигур сохранён — стежки те же. При сохранении — новый формат. Старый Lilo не откроет и сообщит, что проект из более новой версии.
 
-## Related
+## См. также
 
 [The Sew order panel](sequencer.md), [The stitch player](stitch-player.md), [Fewer colour changes](fewer-colour-changes.md)

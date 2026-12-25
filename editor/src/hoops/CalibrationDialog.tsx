@@ -62,7 +62,7 @@ export function CalibrationDialog({ onClose }: { onClose: () => void }) {
         className="dialog calibration"
         role="dialog"
         aria-modal="true"
-        aria-label="Calibrate the screen"
+        aria-label="Калибровка экрана"
         tabIndex={-1}
         ref={ref}
         onKeyDown={(e) => {
@@ -72,32 +72,32 @@ export function CalibrationDialog({ onClose }: { onClose: () => void }) {
           }
         }}
       >
-        <h2>Calibrate the screen</h2>
+        <h2>Калибровка экрана</h2>
         <p className="muted small">
           {fromOs
-            ? `Your computer says this screen is about ${pxPerInch(fromOs)} pixels per inch. Check it: hold a credit card flat against the screen and stretch the grey card until it is the same size.`
-            : "Lilo can't tell how big this screen is. Hold a credit card (or any ID card) flat against the screen and stretch the grey card until it is the same size."}
+            ? `Система считает, что на этом экране около ${pxPerInch(fromOs)} пикселей на дюйм. Проверьте: приложите банковскую карту к экрану и растяните серую карточку до того же размера.`
+            : "Lilo не знает размер этого экрана. Приложите банковскую (или любую ID) карту к экрану и растяните серую карточку до того же размера."}
         </p>
         <div className="calibration-stage">
-          <div className="calibration-card" style={{ width: widthPx, height: CARD_HEIGHT_MM * pxPerMm }} aria-label={`Card, ${CARD_WIDTH_MM} by ${CARD_HEIGHT_MM} millimetres`}>
+          <div className="calibration-card" style={{ width: widthPx, height: CARD_HEIGHT_MM * pxPerMm }} aria-label={`Карта ${CARD_WIDTH_MM}×${CARD_HEIGHT_MM} миллиметров`}>
             <span>
               {CARD_WIDTH_MM} × {CARD_HEIGHT_MM} mm
             </span>
           </div>
         </div>
         <label className="field">
-          Size on screen
-          <input type="range" min={2.5} max={9} step={0.01} value={pxPerMm} onChange={(e) => setPxPerMm(Number(e.target.value))} aria-label="Card size" />
+          Размер на экране
+          <input type="range" min={2.5} max={9} step={0.01} value={pxPerMm} onChange={(e) => setPxPerMm(Number(e.target.value))} aria-label="Размер карты" />
         </label>
         <div className="button-row">
-          <button onClick={() => setPxPerMm((v) => Math.max(2.5, v - 0.02))} aria-label="Smaller">
+          <button onClick={() => setPxPerMm((v) => Math.max(2.5, v - 0.02))} aria-label="Меньше">
             −
           </button>
-          <button onClick={() => setPxPerMm((v) => Math.min(9, v + 0.02))} aria-label="Bigger">
+          <button onClick={() => setPxPerMm((v) => Math.min(9, v + 0.02))} aria-label="Больше">
             +
           </button>
-          {fromOs && <button onClick={() => setPxPerMm(fromOs)}>Use what the computer says</button>}
-          <button onClick={() => setPxPerMm(ASSUMED_PX_PER_MM)}>Assume 96 dpi</button>
+          {fromOs && <button onClick={() => setPxPerMm(fromOs)}>Как в системе</button>}
+          <button onClick={() => setPxPerMm(ASSUMED_PX_PER_MM)}>Принять 96 dpi</button>
         </div>
         <div className="dialog-actions">
           {calibrated !== null && (
@@ -107,13 +107,13 @@ export function CalibrationDialog({ onClose }: { onClose: () => void }) {
                 onClose();
               }}
             >
-              Forget my calibration
+              Забыть калибровку
             </button>
           )}
           <span className="spacer" />
-          <button onClick={close}>Cancel</button>
+          <button onClick={close}>Отмена</button>
           <button className="primary" onClick={save}>
-            Save
+            Сохранить
           </button>
         </div>
       </div>

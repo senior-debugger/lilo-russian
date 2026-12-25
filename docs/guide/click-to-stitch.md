@@ -1,7 +1,7 @@
 ---
 id: "click-to-stitch"
 title: "Click to stitch"
-summary: "Choose, region by region, which parts of a traced picture get stitched and how."
+summary: "По областям выбирайте, какие части обведённой картинки вышивать и как."
 section: "digitizing"
 order: 2
 keywords: ["click to stitch", "regions", "trace", "manual", "choose", "fill", "outline", "shift-click", "k"]
@@ -11,27 +11,27 @@ status: "ready"
 
 # Click to stitch
 
-**Auto digitize** decides everything for you. **Click to stitch** hands you the controls. Lilo traces the picture into **regions**, the coloured areas. You click the ones you want.
+**Auto digitize** решает всё за вас. **Click to stitch** отдаёт управление вам. Lilo разбивает картинку на **regions** — цветные области. Вы щёлкаете те, что нужны.
 
-Use it when you want the crest's border as satin, the fabric background left alone, and only the centre filled.
+Используйте, когда хотите атласный контур герба, фон ткани без стежков и заливку только в центре.
 
-## Steps
+## Шаги
 
-1. Open an image. Lilo traces it.
-2. Choose the **Click to stitch** tool (press **K**), or press **Click to stitch…** in the left panel.
-3. Pick **fill** or **outline** settings in the panel.
-4. Click a region to stitch it.
-5. To stitch several regions together, **Shift**-click each one, then press **Enter**.
-6. Press **Esc** to leave the tool.
+1. Откройте изображение. Lilo обводит его.
+2. Выберите инструмент **Click to stitch** (клавиша **K**) или нажмите **Click to stitch…** на левой панели.
+3. Задайте в панели параметры **fill** или **outline**.
+4. Щёлкните область, чтобы вышить её.
+5. Чтобы вышить несколько областей вместе, **Shift**-щелчок по каждой, затем **Enter**.
+6. **Esc** — выйти из инструмента.
 
-Each click is one undo step. Press **⌘Z** if you do not like it.
+Каждый щелчок — один шаг отмены. Нажмите **⌘Z**, если не понравилось.
 
-## Starting from a bare trace
+## С чистой обводки
 
-If you already used **Digitize**, use the panel's clear button to remove all stitches. You then start from the bare trace and stitch only what you pick.
+Если уже использовали **Digitize**, кнопкой очистки на панели уберите все стежки. Дальше начинайте с голой обводки и вышивайте только выбранное.
 
-## Tips
+## Советы
 
-- Stitch the biggest regions first, then the details on top.
-- Choose **outline** for regions thinner than a few millimetres, where a fill would look heavy.
-- You can change a stitched region afterwards. Select it and use the left panel. Read [Editing shapes](editing-shapes.md).
+- Сначала вышивайте самые крупные области, затем детали сверху.
+- Выбирайте **outline** для областей тоньше нескольких миллиметров, где заливка выглядела бы тяжело.
+- Вышитую область потом можно изменить. Выделите её и используйте левую панель. См. [Editing shapes](editing-shapes.md).

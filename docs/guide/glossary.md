@@ -1,7 +1,7 @@
 ---
 id: "glossary"
-title: "Glossary"
-summary: "Plain-word meanings for every embroidery and Lilo term, from appliqué to zig-zag."
+title: "Глоссарий"
+summary: "Простые определения терминов вышивки и Lilo — от аппликации до зигзага."
 section: "reference"
 order: 30
 keywords: ["glossary", "terms", "dictionary", "meaning", "definition", "words", "jargon"]
@@ -9,77 +9,77 @@ appContext: ["panel.help"]
 status: "ready"
 ---
 
-# Glossary
+# Глоссарий
 
-Words are in alphabetical order. A word in **bold** inside a meaning has its own entry.
+Слова в алфавитном порядке. Слово **жирным** в определении имеет свою статью.
 
-## A to C
+## A–C
 
-- **Appliqué.** A patch of cloth stitched onto a garment. An **E-stitch** edge is often used to hold it.
-- **Aspect ratio.** The relationship between width and height. Locking it keeps a shape from squashing.
-- **Auto digitize.** Lilo turns a picture into stitches in one step. Read [Turn a picture into stitches](auto-digitize.md).
-- **Backing.** Another word for **stabiliser**.
-- **Bean stitch.** Another name for a **triple** run.
-- **Birdnesting.** A tangle of thread under the cloth that jams the machine.
-- **Bobbin.** The small spool under the needle plate that makes the back of the stitch.
-- **Colour block.** A run of shapes sewn in one thread, with no thread change inside.
-- **Colour change.** A stop to swap the top thread for the next colour.
-- **Column.** A **satin** stripe. Its width is the distance across it.
-- **Cut-away.** A **stabiliser** you trim around the design. It stays in the garment.
+- **Appliqué (аппликация).** Кусок ткани, пришитый к изделию. Край часто фиксируют **E-stitch**.
+- **Aspect ratio (соотношение сторон).** Связь ширины и высоты. Блокировка не даёт сплющить фигуру.
+- **Auto digitize.** Lilo за один шаг превращает картинку в стежки. См. [Turn a picture into stitches](auto-digitize.md).
+- **Backing (подложка).** Другое слово для **стабилизатора**.
+- **Bean stitch.** Другое имя **тройного** бегового стежка.
+- **Birdnesting («птичье гнездо»).** Скопление нити под тканью, заклинивающее машину.
+- **Bobbin (шпулька).** Маленькая катушка под игольной пластиной — изнанка стежка.
+- **Colour block (цветовой блок).** Серия фигур в одной нити без смены цвета внутри.
+- **Colour change (смена цвета).** Остановка, чтобы сменить верхнюю нить.
+- **Column (колонка).** Полоса **атласа**. Ширина — расстояние поперёк.
+- **Cut-away.** **Стабилизатор**, обрезаемый вокруг дизайна. Остаётся в изделии.
 
-## D to H
+## D–H
 
-- **Density.** How close stitches sit together. A smaller gap means higher density.
-- **Digitizing.** Turning a picture or drawing into stitch instructions.
-- **DST.** A file format used by many commercial machines. It does not keep thread colours.
-- **E-stitch.** A comb-shaped run stitch.
-- **Edge outline.** A running line sewn round the edge of a **fill**.
-- **Fill.** Rows of stitches covering an area.
-- **Font (embroidery).** Letters drawn to be sewn, with a height range where they sew well.
-- **Format.** The kind of file a machine reads, like PES or DST.
-- **Gradient.** A fade in a **fill**, made by changing row spacing across the shape.
-- **Hoop.** The frame that holds cloth tight while it is sewn.
+- **Density (плотность).** Насколько близко стоят стежки. Меньший зазор — выше плотность.
+- **Digitizing (оцифровка).** Превращение картинки или рисунка в инструкции для стежков.
+- **DST.** Формат файла многих коммерческих машин. Не сохраняет цвета нити.
+- **E-stitch.** Гребнеобразный беговой стежок.
+- **Edge outline (контур по краю).** Беговая линия вокруг края **заливки**.
+- **Fill (заливка).** Ряды стежков, закрывающие область.
+- **Font (embroidery) (шрифт вышивки).** Буквы, нарисованные для шитья, с диапазоном высоты, где они шьются хорошо.
+- **Format (формат).** Тип файла, который читает машина, например PES или DST.
+- **Gradient (градиент).** Переход в **заливке** за счёт изменения шага рядов по фигуре.
+- **Hoop (пяльцы).** Рамка, натягивающая ткань на время шитья.
 
-## I to O
+## I–O
 
-- **Inset.** How far inside the edge an **underlay** stops, so it stays hidden.
-- **Jump.** Thread that travels from one point to another without sewing.
-- **Knit.** Stretchy cloth. It needs more **pull compensation** and a firm **stabiliser**.
-- **Lilo Link.** The part of Lilo that sends designs to a machine over Wi-Fi.
-- **Lock stitches.** Tiny stitches at the start and end of a run that stop it unravelling. Also called tie-in and tie-off.
-- **Manual stitch.** A stitch placed exactly where you click.
-- **Monogram.** Initials sewn as a mark, like "JK" inside a jacket.
-- **Motif.** A small shape repeated across a **fill**.
-- **Needle drop.** One point where the needle goes through the cloth. Also called a stitch.
-- **Needle size.** The thickness of the needle, like 75/11.
-- **Origin.** The point in the design that sits at the centre of the hoop.
+- **Inset (отступ).** Насколько **подложка** не доходит до края, чтобы её не было видно.
+- **Jump (прыжок).** Перемещение нити без стежка между точками.
+- **Knit (трикотаж).** Эластичная ткань. Нужна большая **компенсация усадки** и прочный **стабилизатор**.
+- **Lilo Link.** Часть Lilo, отправляющая дизайны на машину по Wi-Fi.
+- **Lock stitches (закрепки).** Крошечные стежки в начале и конце беговой линии, чтобы не распускалась. Ещё tie-in и tie-off.
+- **Manual stitch (ручной стежок).** Стежок точно в месте щелчка.
+- **Monogram (монограмма).** Инициалы как метка, например «JK» на подкладке пиджака.
+- **Motif (мотив).** Маленькая фигура, повторяемая по **заливке**.
+- **Needle drop (прокол иглы).** Точка, где игла проходит через ткань. То же, что стежок.
+- **Needle size (размер иглы).** Толщина иглы, например 75/11.
+- **Origin (начало координат).** Точка дизайна в центре пялиц.
 
-## P to S
+## P–S
 
-- **PES.** The file format of Brother and Baby Lock machines. It keeps thread colours.
-- **Pile.** The fluffy surface of cloth like towel or velvet.
-- **Pull compensation.** Making a shape slightly bigger to allow for the thread pulling cloth inward.
-- **Pucker.** Ripples in the cloth around a design.
-- **Realistic view.** A preview that draws each stitch as shaded thread.
-- **Registration.** How well one shape lines up with its neighbour.
-- **Row spacing.** The gap between rows of stitches in a **fill**.
-- **Run.** A stitch that follows a line.
-- **Satin.** Side-to-side stitches in a column. Smooth and shiny.
-- **Sew-out.** The real stitched result.
-- **Sewing area.** The part of the hoop the machine can sew.
-- **Stabiliser.** A sheet under the cloth that stops it moving and bunching.
-- **Stitch length.** The distance between two needle drops.
-- **Split satin.** A wide **satin** column divided so no stitch is too long.
+- **PES.** Формат файлов Brother и Baby Lock. Сохраняет цвета нити.
+- **Pile (ворс).** Пушистая поверхность ткани вроде полотенца или бархата.
+- **Pull compensation (компенсация усадки).** Небольшое увеличение фигуры из‑за стягивания ткани нитью.
+- **Pucker (сборка).** Волны ткани вокруг дизайна.
+- **Realistic view (реалистичный вид).** Просмотр с затенённой нитью на каждом стежке.
+- **Registration (совмещение).** Насколько одна фигура совпадает с соседней.
+- **Row spacing (шаг рядов).** Зазор между рядами стежков в **заливке**.
+- **Run (беговой стежок).** Стежок вдоль линии.
+- **Satin (атлас).** Стежки туда-обратно в колонке. Гладкий, блестящий.
+- **Sew-out (пробная вышивка).** Реальный прошитый результат.
+- **Sewing area (зона шитья).** Часть пялиц, где машина может шить.
+- **Stabiliser (стабилизатор).** Слой под тканью против смещения и сборки.
+- **Stitch length (длина стежка).** Расстояние между двумя проколами.
+- **Split satin (разделённый атлас).** Широкая **атласная** колонка, разбитая, чтобы ни один стежок не был слишком длинным.
 
-## T to Z
+## T–Z
 
-- **Tatami.** The common name for a standard **fill** with offset rows.
-- **Tear-away.** A **stabiliser** that rips off after sewing.
-- **Thread weight.** How thin thread is. 40 wt is standard. 60 wt is finer.
-- **Tie-in and tie-off.** See **lock stitches**.
-- **Tolerance.** How far a stitch may stray from the line you drew.
-- **Topping.** A thin water-soluble sheet on top of fluffy cloth.
-- **Trim.** A cut of the thread between shapes, done by the machine.
-- **Underlay.** Light stitches sewn first, under the top stitches.
-- **Underpath.** Travelling through a **fill** under the stitches instead of jumping.
-- **Zig-zag underlay.** An **underlay** that goes back and forth across a column.
+- **Tatami.** Обычное имя стандартной **заливки** со смещёнными рядами.
+- **Tear-away.** **Стабилизатор**, отрываемый после шитья.
+- **Thread weight (толщина нити).** Насколько тонкая нить. 40 wt — стандарт. 60 wt — тоньше.
+- **Tie-in и tie-off.** См. **закрепки**.
+- **Tolerance (допуск).** Насколько стежок может отклониться от нарисованной линии.
+- **Topping (верхний растворимый слой).** Тонкий водорастворимый лист на ворсистой ткани.
+- **Trim (обрезка).** Обрез нити между фигурами машиной.
+- **Underlay (подложка).** Лёгкие стежки, прошиваемые первыми под верхними.
+- **Underpath (подпуть).** Проход через **заливку** под стежками вместо прыжка.
+- **Zig-zag underlay (зигзагообразная подложка).** **Подложка** туда-обратно поперёк колонки.

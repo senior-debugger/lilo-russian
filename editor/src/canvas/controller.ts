@@ -226,7 +226,7 @@ export class CanvasController {
       const o = this.selected()[0];
       if (o && i.button === 0) {
         const key = s.mode === "setStart" ? "startPoint" : "endPoint";
-        this.a.updateObjects([o.id], s.mode === "setStart" ? "Set start point" : "Set end point", (x) => void (x[key] = p));
+        this.a.updateObjects([o.id], s.mode === "setStart" ? "Точка начала" : "Точка конца", (x) => void (x[key] = p));
       }
       this.a.setMode("none");
       return;
@@ -504,7 +504,7 @@ export class CanvasController {
       }
       case "move": {
         if (d.moved) {
-          this.a.transformObjects(d.ids, moveTransform(d.from, p, i.ctrl), "Move");
+          this.a.transformObjects(d.ids, moveTransform(d.from, p, i.ctrl), "Переместить");
         } else if (!d.shift && d.ids.length > 1 && s.selectedIds.includes(d.hit)) {
           // a plain click on one of several selected objects narrows the selection to it
           this.a.setSelection([d.hit]);
@@ -513,29 +513,29 @@ export class CanvasController {
       }
       case "resize": {
         const m = resizeTransform(d.box, d.handle, p, s.aspectLock !== i.ctrl);
-        this.a.transformSelection(m, "Resize");
+        this.a.transformSelection(m, "Изменить размер");
         break;
       }
       case "rotate": {
         const { m } = rotateTransform(d.centre, d.start, p, i.ctrl ? 15 : undefined);
-        this.a.transformSelection(m, "Rotate");
+        this.a.transformSelection(m, "Повернуть");
         break;
       }
       case "node":
         if (d.moved) {
           const o = s.design?.objects.find((x) => x.id === d.id);
-          if (o) this.a.updateObjects([d.id], "Reshape", (draft) => void Object.assign(draft, withRingNodes(o, d.ring, d.nodes)));
+          if (o) this.a.updateObjects([d.id], "Узлы", (draft) => void Object.assign(draft, withRingNodes(o, d.ring, d.nodes)));
         }
         break;
       case "marker": {
         if (d.which === "center") {
-          this.a.updateObjects([d.id], "Move pattern centre", (o) => {
+          this.a.updateObjects([d.id], "Центр узора", (o) => {
             if (o.kind === "fill") o.params.center = p;
           });
           break;
         }
         const key = d.which === "start" ? "startPoint" : "endPoint";
-        this.a.updateObjects([d.id], d.which === "start" ? "Move start point" : "Move end point", (o) => void (o[key] = p));
+        this.a.updateObjects([d.id], d.which === "start" ? "Точка начала" : "Точка конца", (o) => void (o[key] = p));
         break;
       }
       case "shapeBox":
@@ -632,7 +632,7 @@ export class CanvasController {
       const o = this.selected().find((x) => x.kind === "fill");
       if (o && d.nodes.length >= 2) {
         const guide = flat(d.nodes, false);
-        this.a.updateObjects([o.id], "Add guide curve", (x) => {
+        this.a.updateObjects([o.id], "Добавить направляющую", (x) => {
           if (x.kind === "fill") x.params.guides = [...(x.params.guides ?? []), guide];
         });
       }
@@ -653,22 +653,22 @@ export class CanvasController {
       const pts = d.nodes.map((n) => n.p);
       const even = pts.length - (pts.length % 2);
       if (even >= 4) {
-        this.a.addObjects([makeSatin(id, this.nextName("Satin"), t, pts.slice(0, even))], "Draw satin");
+        this.a.addObjects([makeSatin(id, this.nextName("Satin"), t, pts.slice(0, even))], "Сатин");
         this.created();
       }
     } else if (d.kind === "manual") {
       if (d.nodes.length >= 2) {
         const o = makeRun(id, this.nextName("Stitches"), t, d.nodes, false, { ...DEFAULT_RUN_PARAMS, type: "manual" });
-        this.a.addObjects([o], "Place stitches");
+        this.a.addObjects([o], "Расставить стежки");
         this.created();
       }
     } else if (d.closed) {
       if (d.nodes.length >= 3) {
-        this.a.addObjects([makeFill(id, this.nextName("Shape"), t, d.nodes)], "Draw shape");
+        this.a.addObjects([makeFill(id, this.nextName("Shape"), t, d.nodes)], "Форма");
         this.created();
       }
     } else if (d.nodes.length >= 2) {
-      this.a.addObjects([makeRun(id, this.nextName("Path"), t, d.nodes, false)], "Draw path");
+      this.a.addObjects([makeRun(id, this.nextName("Path"), t, d.nodes, false)], "Путь");
       this.created();
     }
   }
@@ -680,11 +680,11 @@ export class CanvasController {
     const id = this.newId();
     const t = this.threadId();
     if (d.shape === "rect") {
-      this.a.addObjects([makeFill(id, this.nextName("Rectangle"), t, rectNodes(b.minX, b.minY, b.maxX, b.maxY))], "Draw rectangle");
+      this.a.addObjects([makeFill(id, this.nextName("Rectangle"), t, rectNodes(b.minX, b.minY, b.maxX, b.maxY))], "Прямоугольник");
       this.created();
     } else {
       const nodes = ellipseNodes((b.minX + b.maxX) / 2, (b.minY + b.maxY) / 2, (b.maxX - b.minX) / 2, (b.maxY - b.minY) / 2);
-      this.a.addObjects([makeFill(id, this.nextName("Circle"), t, nodes)], "Draw circle");
+      this.a.addObjects([makeFill(id, this.nextName("Circle"), t, nodes)], "Круг");
       this.created();
     }
   }
@@ -701,11 +701,11 @@ export class CanvasController {
     if (closed) {
       const nodes = smoothStroke(d.pts.slice(0, -1), 0.3).map((n) => ({ ...n, curve: true }));
       if (nodes.length >= 3) {
-        this.a.addObjects([makeFill(id, this.nextName("Freehand"), t, nodes)], "Draw freehand shape");
+        this.a.addObjects([makeFill(id, this.nextName("Freehand"), t, nodes)], "От руки");
         this.created();
       }
     } else {
-      this.a.addObjects([makeRun(id, this.nextName("Freehand"), t, smoothStroke(d.pts, 0.3), false)], "Draw freehand line");
+      this.a.addObjects([makeRun(id, this.nextName("Freehand"), t, smoothStroke(d.pts, 0.3), false)], "Линия от руки");
       this.created();
     }
   }
@@ -738,7 +738,7 @@ export class CanvasController {
       const pts = ring.closed || o.kind !== "run" ? flattenNodes(ring.nodes, ring.closed) : flattenNodes(ring.nodes, false);
       if (distToPolyline(p, pts, ring.closed) <= tol) {
         const { nodes, index } = insertNodeNear(ring.nodes, ring.closed, p);
-        this.a.updateObjects([o.id], "Add point", (draft) => void Object.assign(draft, withRingNodes(o, ri, nodes)));
+        this.a.updateObjects([o.id], "Добавить точку", (draft) => void Object.assign(draft, withRingNodes(o, ri, nodes)));
         this.nodeSel = { ring: ri, index };
         this.drag = { kind: "node", id: o.id, ring: ri, index, nodes, moved: false };
         this.changed();
@@ -753,7 +753,7 @@ export class CanvasController {
 
   private toggleCurve(o: DesignObject, ring: number, index: number): void {
     const nodes = editRings(o)[ring].nodes.map((n, k) => (k === index ? { ...n, curve: !n.curve } : n));
-    this.a.updateObjects([o.id], "Toggle curve", (draft) => void Object.assign(draft, withRingNodes(o, ring, nodes)));
+    this.a.updateObjects([o.id], "Кривая", (draft) => void Object.assign(draft, withRingNodes(o, ring, nodes)));
   }
 
   // ---- angle dial -----------------------------------------------------------------------------
@@ -778,7 +778,7 @@ export class CanvasController {
     let deg = (Math.atan2(p[1] - c[1], p[0] - c[0]) * 180) / Math.PI;
     if (snap) deg = Math.round(deg / 15) * 15;
     deg = Math.round(deg * 10) / 10;
-    this.a.updateObjects([o.id], "Stitch angle", (draft) => {
+    this.a.updateObjects([o.id], "Угол стежка", (draft) => {
       if (draft.kind === "fill") draft.params.angleDeg = deg;
     }, { merge: "angle" });
   }
@@ -850,7 +850,7 @@ export class CanvasController {
           const nodes = deleteNode(ring.nodes, ring.closed, this.nodeSel.index);
           const ri = this.nodeSel.ring;
           this.nodeSel = null;
-          this.a.updateObjects([o.id], "Delete point", (draft) => void Object.assign(draft, withRingNodes(o, ri, nodes)));
+          this.a.updateObjects([o.id], "Удалить точку", (draft) => void Object.assign(draft, withRingNodes(o, ri, nodes)));
           this.changed();
           return true;
         }

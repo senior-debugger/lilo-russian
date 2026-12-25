@@ -35,9 +35,9 @@ import { PixelCanvas } from "./PixelCanvas";
 import { PlanPreview } from "./PlanPreview";
 
 const STYLES: { id: PixelStyle; label: string; help: string }[] = [
-  { id: "tatami", label: "Tatami", help: "Each cell a block of fill rows." },
-  { id: "cross", label: "Cross", help: "An X in each cell." },
-  { id: "satin", label: "Satin", help: "A satin bar across each cell." },
+  { id: "tatami", label: "Татами", help: "В каждой клетке блок рядов заливки." },
+  { id: "cross", label: "Крест", help: "Крестик в каждой клетке." },
+  { id: "satin", label: "Атлас", help: "Атласная полоска через клетку." },
 ];
 
 const isTyping = (t: EventTarget | null) => t instanceof HTMLElement && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
@@ -81,7 +81,7 @@ export function PixelView() {
   const needsColour = px.tool !== "erase" && px.tool !== "eyedropper" && !px.threadId;
   const [hint, setHint] = useState<string | null>(null);
   const noColour = () => {
-    setHint("Pick a colour first: a thread in the palette on the left.");
+    setHint("Сначала выберите цвет — нить в палитре слева.");
     return true;
   };
 
@@ -93,7 +93,7 @@ export function PixelView() {
     switch (px.tool) {
       case "pencil":
       case "erase":
-        pixel.actions.beginStroke(px.tool === "erase" ? "Erase" : "Draw");
+        pixel.actions.beginStroke(px.tool === "erase" ? "Ластик" : "Рисование");
         pixel.actions.paintCells([cell], erasing);
         last.current = cell;
         break;
@@ -137,7 +137,7 @@ export function PixelView() {
     switch (px.tool) {
       case "pencil":
       case "erase":
-        pixel.actions.beginStroke(px.tool === "erase" ? "Erase" : "Draw");
+        pixel.actions.beginStroke(px.tool === "erase" ? "Ластик" : "Рисование");
         pixel.actions.paintCells([cell], erasing);
         pixel.actions.endStroke();
         break;
@@ -247,12 +247,12 @@ export function PixelView() {
       const f = await getPlatform().openFile({ extensions: ["png", "jpg", "jpeg", "webp"] });
       if (!f) return;
       const d = await decodeFile({ name: f.name, bytes: f.bytes });
-      if (d.kind !== "raster") throw new Error("Pick a PNG, JPG or WEBP picture.");
+      if (d.kind !== "raster") throw new Error("Выберите PNG, JPG или WEBP.");
       const threads = source === "mine" && shelf.entries.length > 0 ? snapPalette(shelf, brandThreads) : brandThreads;
-      if (threads.length === 0) throw new Error("The palette is still loading. Try again in a moment.");
+      if (threads.length === 0) throw new Error("Палитра ещё загружается. Повторите через мгновение.");
       const next = pixelArtFromImage(d.image, { palette: threads, maxCells: Math.max(art.width, art.height), maxColors: maxColours, removeBackground: !keepBackground, cellMm: art.cellMm, style: art.style });
-      pixel.actions.replace(next, "Import picture");
-      setMessage({ kind: "ok", text: `Made a ${next.width} × ${next.height} grid in ${next.threads.length} colour${next.threads.length === 1 ? "" : "s"} from ${f.name}.` });
+      pixel.actions.replace(next, "Импорт изображения");
+      setMessage({ kind: "ok", text: `Сетка ${next.width} × ${next.height}, ${next.threads.length} цвет${next.threads.length === 1 ? "" : next.threads.length >= 2 && next.threads.length <= 4 ? "а" : "ов"} из ${f.name}.` });
     } catch (e) {
       setMessage({ kind: "error", text: e instanceof Error ? e.message : String(e) });
     }
@@ -262,7 +262,7 @@ export function PixelView() {
     const nw = Math.round(Number(w));
     const nh = Math.round(Number(h));
     if (!(nw >= 1 && nh >= 1 && nw <= MAX_GRID_SIZE && nh <= MAX_GRID_SIZE)) {
-      setMessage({ kind: "error", text: `The grid is 1 to ${MAX_GRID_SIZE} cells on each side.` });
+      setMessage({ kind: "error", text: `Сетка от 1 до ${MAX_GRID_SIZE} клеток по каждой стороне.` });
       return;
     }
     setMessage(null);
@@ -287,10 +287,10 @@ export function PixelView() {
   const heightMm = art.height * art.cellMm;
 
   return (
-    <div className="pixel-view" aria-label="Pixel art">
-      <aside className="panel panel-left" aria-label="Pixel art tools">
-        <h2>Pixel art</h2>
-        <div className="pixel-tools" role="toolbar" aria-label="Pixel tools">
+    <div className="pixel-view" aria-label="Пиксель-арт">
+      <aside className="panel panel-left" aria-label="Инструменты пиксель-арта">
+        <h2>Пиксель-арт</h2>
+        <div className="pixel-tools" role="toolbar" aria-label="Инструменты">
           {PIXEL_TOOLS.map((t) => (
             <button key={t.id} className={px.tool === t.id ? "active" : ""} aria-pressed={px.tool === t.id} title={`${t.label} (${t.key.toUpperCase()}): ${t.help}`} onClick={() => pixel.actions.setTool(t.id)}>
               {t.label}
@@ -298,37 +298,37 @@ export function PixelView() {
             </button>
           ))}
         </div>
-        {px.tool === "rect" && <Toggle label="Filled rectangles" checked={px.rectFilled} onChange={pixel.actions.setRectFilled} />}
+        {px.tool === "rect" && <Toggle label="Залитые прямоугольники" checked={px.rectFilled} onChange={pixel.actions.setRectFilled} />}
         <div className="button-row">
-          <button onClick={pixel.actions.undo} disabled={px.undoDepth === 0} title={px.undoLabel ? `Undo ${px.undoLabel} (⌘Z)` : "Undo (⌘Z)"}>
-            Undo
+          <button onClick={pixel.actions.undo} disabled={px.undoDepth === 0} title={px.undoLabel ? `Отменить: ${px.undoLabel} (⌘Z)` : "Отменить (⌘Z)"}>
+            Отменить
           </button>
-          <button onClick={pixel.actions.redo} disabled={px.redoDepth === 0} title="Redo (⇧⌘Z)">
-            Redo
+          <button onClick={pixel.actions.redo} disabled={px.redoDepth === 0} title="Повторить (⇧⌘Z)">
+            Повторить
           </button>
           <button onClick={pixel.actions.clear} disabled={empty}>
-            Clear
+            Очистить
           </button>
         </div>
 
-        <h2 className="spaced">Colour</h2>
+        <h2 className="spaced">Цвет</h2>
         <div className="colour-current static">
           <span className="swatch" style={{ background: colour ?? "transparent" }} aria-hidden="true" />
-          <span>{px.threadId ? (art.threads.find((t) => t.id === px.threadId)?.name ?? "") : "No colour chosen"}</span>
+          <span>{px.threadId ? (art.threads.find((t) => t.id === px.threadId)?.name ?? "") : "Цвет не выбран"}</span>
         </div>
         <Segmented
-          label="Palette"
+          label="Палитра"
           value={source}
           options={[
-            { id: "brand", label: "Brand" },
-            { id: "mine", label: `My Threads (${shelf.entries.length})` },
+            { id: "brand", label: "Бренд" },
+            { id: "mine", label: `Мои нити (${shelf.entries.length})` },
           ]}
           onChange={setSource}
         />
         {source === "brand" && (
           <div className="thread-picker-bar">
             <select
-              aria-label="Palette brand"
+              aria-label="Бренд палитры"
               value={brand}
               onChange={(e) => {
                 setBrand(e.target.value);
@@ -343,7 +343,7 @@ export function PixelView() {
               ))}
             </select>
             {lines.length > 1 && (
-              <select aria-label="Palette line" value={lineId} onChange={(e) => setLineId(e.target.value)}>
+              <select aria-label="Линия палитры" value={lineId} onChange={(e) => setLineId(e.target.value)}>
                 {lines.map((l) => (
                   <option key={l.id} value={l.id}>
                     {l.line}
@@ -353,21 +353,21 @@ export function PixelView() {
             )}
           </div>
         )}
-        {source === "mine" && shelf.entries.length === 0 && <p className="muted small">Your shelf is empty. Add spools in the editor (Sew order, Threads tab), or use a brand palette.</p>}
-        <div className="thread-grid pixel-palette" role="group" aria-label="Palette colours">
+        {source === "mine" && shelf.entries.length === 0 && <p className="muted small">Полка пуста. Добавьте катушки в редакторе (Порядок вышивания → Нити) или выберите бренд.</p>}
+        <div className="thread-grid pixel-palette" role="group" aria-label="Цвета палитры">
           {palette.slice(0, PALETTE_MAX).map((e) => {
             const id = toDesignThread(e).id;
             return <button key={`${e.line}|${e.code}`} className={`thread-swatch${px.threadId === id ? " active" : ""}`} style={{ background: e.hex }} title={`${e.brand} ${e.code} ${e.name}`} aria-label={`${e.brand} ${e.code} ${e.name}`} onClick={() => pickEntry(e)} />;
           })}
         </div>
         <button className="link-button" onClick={() => setPickAny((v) => !v)} aria-expanded={pickAny}>
-          {pickAny ? "Hide the full thread list" : "Any thread, any brand…"}
+          {pickAny ? "Скрыть полный список нитей" : "Любая нить, любой бренд…"}
         </button>
         {pickAny && <ThreadPicker current={px.threadId ?? undefined} onPick={(t: Thread) => pixel.actions.setThread(t)} />}
         {used.length > 0 && (
           <>
-            <p className="muted small">In this picture</p>
-            <ul className="pixel-used" aria-label="Colours in the picture">
+            <p className="muted small">На этом рисунке</p>
+            <ul className="pixel-used" aria-label="Цвета на рисунке">
               {used.map(({ thread, cells }) => (
                 <li key={thread.id}>
                   <button className={px.threadId === thread.id ? "active" : ""} onClick={() => pixel.actions.selectThread(thread.id)} title={`${thread.brand} ${thread.code} ${thread.name}`}>
@@ -383,21 +383,21 @@ export function PixelView() {
           </>
         )}
 
-        <h2 className="spaced">Grid</h2>
+        <h2 className="spaced">Сетка</h2>
         <div className="size-row">
-          <input type="number" min={1} max={MAX_GRID_SIZE} aria-label="Grid width in cells" value={w} onChange={(e) => setW(e.target.value)} onKeyDown={(e) => e.key === "Enter" && resize()} />
+          <input type="number" min={1} max={MAX_GRID_SIZE} aria-label="Ширина сетки в клетках" value={w} onChange={(e) => setW(e.target.value)} onKeyDown={(e) => e.key === "Enter" && resize()} />
           <span aria-hidden="true">×</span>
-          <input type="number" min={1} max={MAX_GRID_SIZE} aria-label="Grid height in cells" value={h} onChange={(e) => setH(e.target.value)} onKeyDown={(e) => e.key === "Enter" && resize()} />
-          <button onClick={resize}>Resize</button>
+          <input type="number" min={1} max={MAX_GRID_SIZE} aria-label="Высота сетки в клетках" value={h} onChange={(e) => setH(e.target.value)} onKeyDown={(e) => e.key === "Enter" && resize()} />
+          <button onClick={resize}>Изменить размер</button>
         </div>
         <label className="inline-field">
-          <span className="field-label">Cell size</span>
+          <span className="field-label">Размер клетки</span>
           <input
             type="number"
             min={0.6}
             max={10}
             step={0.1}
-            aria-label="Cell size in millimetres"
+            aria-label="Размер клетки в миллиметрах"
             value={art.cellMm}
             onChange={(e) => {
               const v = Number(e.target.value);
@@ -407,19 +407,19 @@ export function PixelView() {
           <span className="muted small">mm</span>
         </label>
         <p className="muted small">
-          Stitched size {widthMm.toFixed(1)} × {heightMm.toFixed(1)} mm
-          {widthMm > hoop.widthMm || heightMm > hoop.heightMm ? " (bigger than the hoop)" : ""}
+          Размер вышивки {widthMm.toFixed(1)} × {heightMm.toFixed(1)} мм
+          {widthMm > hoop.widthMm || heightMm > hoop.heightMm ? " (больше пялец)" : ""}
         </p>
-        <Segmented label="Stitch style" value={art.style} options={STYLES} onChange={pixel.actions.setStyle} />
+        <Segmented label="Стиль стежков" value={art.style} options={STYLES} onChange={pixel.actions.setStyle} />
 
-        <h2 className="spaced">From a picture</h2>
+        <h2 className="spaced">Из картинки</h2>
         <label className="inline-field">
-          <span className="field-label">Colours</span>
-          <input type="number" min={1} max={16} aria-label="Most colours" value={maxColours} onChange={(e) => setMaxColours(Math.max(1, Math.min(16, Math.round(Number(e.target.value) || 1))))} />
+          <span className="field-label">Цветов</span>
+          <input type="number" min={1} max={16} aria-label="Максимум цветов" value={maxColours} onChange={(e) => setMaxColours(Math.max(1, Math.min(16, Math.round(Number(e.target.value) || 1))))} />
         </label>
-        <Toggle label="Keep the background" checked={keepBackground} onChange={setKeepBackground} />
-        <button onClick={() => void importPicture()}>Import a picture…</button>
-        <p className="muted small">The picture is shrunk to the grid and its colours snapped to the palette above.</p>
+        <Toggle label="Сохранить фон" checked={keepBackground} onChange={setKeepBackground} />
+        <button onClick={() => void importPicture()}>Импорт картинки…</button>
+        <p className="muted small">Картинка уменьшается до сетки, цвета подгоняются к палитре выше.</p>
         {message && (
           <p className={message.kind === "error" ? "error small" : "muted small"} role={message.kind === "error" ? "alert" : "status"}>
             {message.text}
@@ -436,17 +436,17 @@ export function PixelView() {
         <PixelCanvas art={art} preview={preview} previewHex={erasing ? null : colour} cursor={cursor} cellPx={cellPx} onDown={down} onMove={move} onUp={up} onCursor={setCursor} onActivate={activate} />
       </main>
 
-      <aside className="panel panel-right pixel-preview" aria-label="Stitch preview">
-        <h2>Stitch preview</h2>
-        <PlanPreview plan={result?.plan ?? null} player={player} label="Stitch preview of the pixel art" />
+      <aside className="panel panel-right pixel-preview" aria-label="Превью стежков">
+        <h2>Превью стежков</h2>
+        <PlanPreview plan={result?.plan ?? null} player={player} label="Превью стежков пиксель-арта" />
         {planError && (
           <p className="error small" role="alert">
             {planError}
           </p>
         )}
-        <StitchPlayerBar player={player} planResult={result && result.stats.stitchCount > 0 ? result : null} emptyText="Paint some cells to see the stitches." />
+        <StitchPlayerBar player={player} planResult={result && result.stats.stitchCount > 0 ? result : null} emptyText="Закрасьте клетки, чтобы увидеть стежки." />
         {result && result.warnings.filter((x) => x.code !== "empty").length > 0 && (
-          <ul className="warnings" aria-label="Warnings">
+          <ul className="warnings" aria-label="Предупреждения">
             {result.warnings
               .filter((x) => x.code !== "empty")
               .map((x, i) => (
@@ -455,18 +455,18 @@ export function PixelView() {
           </ul>
         )}
         <div className="button-row">
-          <button className="primary" disabled={empty} onClick={() => void sendToEditor()} title="Add the stitches to the design in the editor">
-            Send to editor
+          <button className="primary" disabled={empty} onClick={() => void sendToEditor()} title="Добавить стежки в дизайн редактора">
+            В редактор
           </button>
           <button disabled={empty} onClick={() => pixel.actions.setExportOpen(true)}>
-            Export…
+            Экспорт…
           </button>
         </div>
       </aside>
 
       {px.exportOpen && (
         <ExportPanel
-          defaultName={`${editor.projectName === "Untitled design" ? "pixel-art" : editor.projectName}`}
+          defaultName={`${editor.projectName === "Дизайн без названия" ? "pixel-art" : editor.projectName}`}
           objects={used.length}
           prepare={prepare}
           deps={[engine, art, hoop]}

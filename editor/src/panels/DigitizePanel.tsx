@@ -40,21 +40,21 @@ export function DigitizePanel({ onOpen, children }: { onOpen: () => void; childr
   };
 
   return (
-    <aside className="panel panel-left" aria-label="Settings" data-tour="settings-panel">
+    <aside className="panel panel-left" aria-label="Настройки" data-tour="settings-panel">
       <HintScope scope="digitize">
-      <h2>Auto digitize</h2>
+      <h2>Авто-оцифровка</h2>
 
       <div className="field">
         <button onClick={onOpen} disabled={working}>
-          {source ? "Open another image…" : "Open image…"}
+          {source ? "Другое изображение…" : "Открыть изображение…"}
         </button>
         <Hint id="digitize.open-image" />
-        <span className="muted small">{source ? source.name : "or drop PNG / JPG / WEBP / SVG (or a stitch file like PES) on the canvas"}</span>
+        <span className="muted small">{source ? source.name : "или перетащите PNG / JPG / WEBP / SVG (или PES и др.) на холст"}</span>
       </div>
 
       <label className="field" data-tour="digitize-colours">
         <span className="field-row">
-          Colours <output>{options.colors}</output> <Hint id="digitize.colours" />
+          Цвета <output>{options.colors}</output> <Hint id="digitize.colours" />
         </span>
         <input
           type="range"
@@ -62,14 +62,14 @@ export function DigitizePanel({ onOpen, children }: { onOpen: () => void; childr
           max={12}
           step={1}
           value={options.colors}
-          aria-label="Colour count"
+          aria-label="Число цветов"
           onChange={(e) => actions.setOptions({ colors: Number(e.target.value) })}
         />
       </label>
 
       <div className="field" data-tour="digitize-size">
         <span className="field-row">
-          Size (mm) <Hint id="digitize.size" /> <Hint id="digitize.lock-aspect" />
+          Размер (мм) <Hint id="digitize.size" /> <Hint id="digitize.lock-aspect" />
         </span>
         <div className="size-row">
           <input
@@ -77,8 +77,8 @@ export function DigitizePanel({ onOpen, children }: { onOpen: () => void; childr
             min={5}
             max={260}
             step={1}
-            aria-label="Width in millimetres"
-            placeholder="auto"
+            aria-label="Ширина в миллиметрах"
+            placeholder="авто"
             value={widthShown}
             onChange={(e) => setWidth(e.target.valueAsNumber)}
           />
@@ -88,20 +88,20 @@ export function DigitizePanel({ onOpen, children }: { onOpen: () => void; childr
             min={5}
             max={260}
             step={1}
-            aria-label="Height in millimetres"
-            placeholder="auto"
+            aria-label="Высота в миллиметрах"
+            placeholder="авто"
             value={heightShown}
             onChange={(e) => setHeight(e.target.valueAsNumber)}
           />
         </div>
         <label className="check">
-          <input type="checkbox" checked={options.aspectLock} onChange={(e) => actions.setOptions({ aspectLock: e.target.checked })} /> Lock aspect ratio
+          <input type="checkbox" checked={options.aspectLock} onChange={(e) => actions.setOptions({ aspectLock: e.target.checked })} /> Сохранять пропорции
         </label>
       </div>
 
       <label className="field">
         <span className="field-row">
-          Smallest region <output>{options.minRegionMm2} mm²</output> <Hint id="digitize.smallest-region" />
+          Минимальная область <output>{options.minRegionMm2} mm²</output> <Hint id="digitize.smallest-region" />
         </span>
         <input
           type="range"
@@ -109,20 +109,20 @@ export function DigitizePanel({ onOpen, children }: { onOpen: () => void; childr
           max={10}
           step={0.5}
           value={options.minRegionMm2}
-          aria-label="Minimum region size"
+          aria-label="Минимальный размер области"
           onChange={(e) => actions.setOptions({ minRegionMm2: Number(e.target.value) })}
         />
       </label>
 
-      <div className="field" role="group" aria-label="Background">
+      <div className="field" role="group" aria-label="Фон">
         <span className="field-row">
-          Background <Hint id="digitize.background" />
+          Фон <Hint id="digitize.background" />
         </span>
         <div className="segmented">
-          <button className={options.removeBackground ? "active" : ""} aria-pressed={options.removeBackground} onClick={() => actions.setOptions({ removeBackground: true })}>
+          <button className={options.removeФон ? "active" : ""} aria-pressed={options.removeBackground} onClick={() => actions.setOptions({ removeBackground: true })}>
             Remove
           </button>
-          <button className={!options.removeBackground ? "active" : ""} aria-pressed={!options.removeBackground} onClick={() => actions.setOptions({ removeBackground: false })}>
+          <button className={!options.removeФон ? "active" : ""} aria-pressed={!options.removeBackground} onClick={() => actions.setOptions({ removeBackground: false })}>
             Keep
           </button>
         </div>
@@ -130,9 +130,9 @@ export function DigitizePanel({ onOpen, children }: { onOpen: () => void; childr
 
       <label className="field">
         <span className="field-row">
-          Thread brand <Hint id="digitize.thread-brand" />
+          Бренд нитей <Hint id="digitize.thread-brand" />
         </span>
-        <select value={options.catalogueId} aria-label="Thread brand" onChange={(e) => actions.setOptions({ catalogueId: e.target.value })}>
+        <select value={options.catalogueId} aria-label="Бренд нитей" onChange={(e) => actions.setOptions({ catalogueId: e.target.value })}>
           {CATALOGUES.map((c) => (
             <option key={c.id} value={c.id}>
               {c.label} ({c.threads.length})
@@ -143,9 +143,9 @@ export function DigitizePanel({ onOpen, children }: { onOpen: () => void; childr
 
       <label className="field">
         <span className="field-row">
-          Quality <Hint id="digitize.quality" />
+          Качество <Hint id="digitize.quality" />
         </span>
-        <select value={sewing.quality} aria-label="Quality" onChange={(e) => actions.setSewing({ quality: e.target.value as Quality })}>
+        <select value={sewing.quality} aria-label="Качество" onChange={(e) => actions.setSewing({ quality: e.target.value as Качество })}>
           {QUALITY_IDS.map((q) => (
             <option key={q} value={q}>
               {QUALITIES[q].label}
@@ -155,9 +155,9 @@ export function DigitizePanel({ onOpen, children }: { onOpen: () => void; childr
       </label>
       <label className="field">
         <span className="field-row">
-          Thread weight <Hint id="digitize.thread-weight" />
+          Толщина нити <Hint id="digitize.thread-weight" />
         </span>
-        <select value={sewing.threadWeight} aria-label="Thread weight" onChange={(e) => actions.setSewing({ threadWeight: Number(e.target.value) as ThreadWeight })}>
+        <select value={sewing.threadWeight} aria-label="Толщина нити" onChange={(e) => actions.setSewing({ threadWeight: Number(e.target.value) as ThreadWeight })}>
           {THREAD_WEIGHT_IDS.map((w) => (
             <option key={w} value={w}>
               {THREAD_WEIGHTS[w].label}
@@ -167,9 +167,9 @@ export function DigitizePanel({ onOpen, children }: { onOpen: () => void; childr
       </label>
       <label className="field">
         <span className="field-row">
-          Fabric <Hint id="digitize.fabric" />
+          Ткань <Hint id="digitize.fabric" />
         </span>
-        <select value={sewing.fabric} aria-label="Fabric" onChange={(e) => actions.setSewing({ fabric: e.target.value as FabricId })}>
+        <select value={sewing.fabric} aria-label="Ткань" onChange={(e) => actions.setSewing({ fabric: e.target.value as FabricId })}>
           {FABRIC_IDS.map((f) => (
             <option key={f} value={f}>
               {FABRICS[f].label}
@@ -177,43 +177,43 @@ export function DigitizePanel({ onOpen, children }: { onOpen: () => void; childr
           ))}
         </select>
       </label>
-      <p className="muted small" aria-label="Sewing setup summary">
+      <p className="muted small" aria-label="Сводка настроек вышивки">
         {resolveSewingSetup(sewing).summary}
       </p>
 
       <div className="field">
         <Toggle
-          label="Use my threads"
+          label="Использовать мои нити"
           checked={options.useMyThreads}
           onChange={(v) => actions.setOptions({ useMyThreads: v })}
-          help="Match the picture's colours to the spools on My Threads first. If the shelf is empty, the brand above is used."
+          help="Сначала подбирать цвета по катушкам из «Мои нити». Если полка пуста — бренд выше."
         />
         {options.useMyThreads && (
-          <span className="muted small">{shelf.entries.length > 0 ? `Matching to ${shelf.entries.length} spool${shelf.entries.length === 1 ? "" : "s"} on your shelf.` : "Your shelf is empty, so the brand above is used."}</span>
+          <span className="muted small">{shelf.entries.length > 0 ? `Подбор по ${shelf.entries.length} катушк${shelf.entries.length === 1 ? "е" : "ам"} на полке.` : "Полка пуста — используется бренд выше."}</span>
         )}
       </div>
 
       <div className="with-hint">
         <button className="primary wide" onClick={() => void actions.digitize()} disabled={!source || working}>
-          {working ? "Digitizing…" : "Digitize"}
+          {working ? "Оцифровка…" : "Оцифровать"}
         </button>
         <Hint id="digitize.digitize" />
       </div>
       <div className="with-hint">
-      <button className="wide" onClick={() => actions.setTool("clickstitch")} disabled={!state.trace || working} title={state.trace ? "Pick the regions of the trace to stitch yourself" : "Open an image first"}>
-        Click to stitch…
+      <button className="wide" onClick={() => actions.setTool("clickstitch")} disabled={!state.trace || working} title={state.trace ? "Выберите области трассировки для ручной вышивки" : "Сначала откройте изображение"}>
+        Щелчок для стежка…
       </button>
         <Hint id="digitize.click-to-stitch" />
       </div>
 
       <div className="with-hint">
-        <h2 className="spaced">Threads used</h2>
+        <h2 className="spaced">Использованные нити</h2>
         <Hint id="digitize.threads-used" />
       </div>
       {palette.length === 0 ? (
-        <p className="muted small">Colours will appear here.</p>
+        <p className="muted small">Цвета появятся здесь.</p>
       ) : (
-        <ul className="chips" aria-label="Palette">
+        <ul className="chips" aria-label="Палитра">
           {palette.map((c) => (
             <li key={c.thread.code + c.thread.line} className="chip">
               <span className="swatch" style={{ background: c.thread.hex }} aria-hidden="true" />

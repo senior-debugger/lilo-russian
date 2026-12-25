@@ -27,10 +27,10 @@ export function Card({ card, onOpen }: { card: RecentCard; onOpen: () => void })
   const title = card.title || card.name;
   return (
     <li>
-      <button className="recent-card" onClick={onOpen} title={card.path} disabled={!!card.error} aria-label={`Open ${title}`}>
+      <button className="recent-card" onClick={onOpen} title={card.path} disabled={!!card.error} aria-label={`Открыть ${title}`}>
         <span className="recent-thumb">{url ? <img src={url} alt="" /> : <span className="thumb-blank" aria-hidden="true" />}</span>
         <strong>{title}</strong>
-        <span className="muted small">{card.error ? "Can't be read" : whenLabel(new Date(card.modifiedMs).toISOString())}</span>
+        <span className="muted small">{card.error ? "Не читается" : whenLabel(new Date(card.modifiedMs).toISOString())}</span>
       </button>
     </li>
   );
@@ -102,7 +102,7 @@ export function HomeView() {
   return (
     <div
       className={`screen home${over ? " drag-over" : ""}`}
-      aria-label="Home"
+      aria-label="Главная"
       onDragOver={(e) => {
         e.preventDefault();
         setOver(true);
@@ -117,24 +117,24 @@ export function HomeView() {
       <header className="home-hero">
         <img className="home-icon" src={iconUrl} alt="" width={96} height={96} />
         <div className="home-welcome">
-          <h1>Welcome to Lilo</h1>
-          <p className="muted">Free embroidery digitizing. Turn a picture into stitches, type a monogram, or pick up where you left off.</p>
+          <h1>Добро пожаловать в Lilo</h1>
+          <p className="muted">Бесплатная оцифровка вышивки. Превратите картинку в стежки, наберите монограмму или продолжите работу.</p>
           <button className="lockup" onClick={() => void getPlatform().openUrl(KADWOOD_URL)} title="kadwood.com">
-            <span>Lilo by</span>
+            <span>Lilo от</span>
             <KadwoodWordmark height={14} />
           </button>
         </div>
       </header>
 
       <section aria-labelledby="start-title">
-        <h2 id="start-title">Start</h2>
-        <ul className="quick-grid" aria-label="Ways to start">
-          <Quick icon="new" title="New design" hint="A blank hoop to draw in" primary tour="home-new" onClick={() => go(m.newProject())} />
+        <h2 id="start-title">Начало</h2>
+        <ul className="quick-grid" aria-label="Способы начать">
+          <Quick icon="new" title="Новый дизайн" hint="Пустые пяльцы для рисования" primary tour="home-new" onClick={() => go(m.newProject())} />
           <Quick
             icon="picture"
             tour="home-picture"
-            title="Digitize a picture…"
-            hint="Turn a logo or photo into stitches"
+            title="Оцифровать изображение…"
+            hint="Логотип или фото в стежки"
             onClick={() => {
               app.go("editor");
               void openImagePicker(actions);
@@ -143,8 +143,8 @@ export function HomeView() {
           <Quick
             icon="type"
             tour="home-monogram"
-            title="Type a monogram"
-            hint="Letters, ready to stitch"
+            title="Набрать монограмму"
+            hint="Буквы, готовые к вышивке"
             onClick={() =>
               void m.newProject().then((ok) => {
                 if (!ok) return;
@@ -153,9 +153,9 @@ export function HomeView() {
               })
             }
           />
-          <Quick icon="pixel" title="Pixel art" hint="Cross-stitch style, square by square" onClick={() => app.go("pixel")} />
-          <Quick icon="open" tour="home-open" title="Open…" hint="A Lilo project, or a PES, DST or other stitch file" onClick={() => go(m.openDialog())} />
-          <Quick icon="convert" title="Converter" hint="Change embroidery file formats" onClick={() => app.go("converter")} />
+          <Quick icon="pixel" title="Пиксель-арт" hint="В стиле крестика, клетка за клеткой" onClick={() => app.go("pixel")} />
+          <Quick icon="open" tour="home-open" title="Открыть…" hint="Проект Lilo или PES, DST и др." onClick={() => go(m.openDialog())} />
+          <Quick icon="convert" title="Конвертер" hint="Смена формата файлов вышивки" onClick={() => app.go("converter")} />
         </ul>
         {notice && (
           <p className={notice.kind === "error" ? "error" : "muted"} role={notice.kind === "error" ? "alert" : "status"}>
@@ -165,13 +165,13 @@ export function HomeView() {
       </section>
 
       <section aria-labelledby="recent-title">
-        <h2 id="recent-title">Recent</h2>
+        <h2 id="recent-title">Недавние</h2>
         {recent.length === 0 ? (
           <p className="muted" role="status">
-            {loading ? "Looking in your Lilo folder…" : desktop ? "Nothing here yet. Projects you save show up here, along with anything in Documents/Lilo." : "Recent projects show up here in the desktop app. Use Open… to pick a project or a stitch file."}
+            {loading ? "Поиск в папке Lilo…" : desktop ? "Пока пусто. Сохранённые проекты и файлы из Documents/Lilo появятся здесь." : "В десктопном приложении здесь будут недавние проекты. «Открыть…» — выбрать проект или файл стежков."}
           </p>
         ) : (
-          <ul className="recent-grid" aria-label="Recent projects">
+          <ul className="recent-grid" aria-label="Недавние проекты">
             {recent.map((c) => (
               <Card key={c.path} card={c} onOpen={() => go(m.openPath(c.path))} />
             ))}

@@ -15,7 +15,7 @@ import { Hint } from "../guide/Hint";
 type Drag = { kind: "object"; id: string } | { kind: "image"; id: string } | { kind: "layer"; id: string };
 type Mark = { kind: "object" | "image"; id: string; after: boolean } | { kind: "layer"; id: string; where: "above" | "below" | "into" } | null;
 
-const KIND_LABEL: Record<DesignObject["kind"], string> = { fill: "Fill", satin: "Satin", run: "Run" };
+const KIND_LABEL: Record<DesignObject["kind"], string> = { fill: "Заливка", satin: "Сатин", run: "Беговой" };
 
 /** Text that turns into a box on double-click or F2. Enter or blur saves, Esc cancels. */
 function EditableText({ value, label, editing, onStart, onDone }: { value: string; label: string; editing: boolean; onStart: () => void; onDone: (save: string | null) => void }) {
@@ -29,7 +29,7 @@ function EditableText({ value, label, editing, onStart, onDone }: { value: strin
   }, [editing, value]);
   if (!editing) {
     return (
-      <span className="seq-name" title="Double-click to rename" onDoubleClick={(e) => (e.stopPropagation(), onStart())}>
+      <span className="seq-name" title="Двойной щелчок — переименовать" onDoubleClick={(e) => (e.stopPropagation(), onStart())}>
         {value}
       </span>
     );
@@ -39,7 +39,7 @@ function EditableText({ value, label, editing, onStart, onDone }: { value: strin
     <input
       ref={ref}
       className="seq-rename"
-      aria-label={`Rename ${label}`}
+      aria-label={`Переименовать: ${label}`}
       value={text}
       autoFocus
       onChange={(e) => setText(e.target.value)}
@@ -68,10 +68,10 @@ export function clusterText(indices: number[], objects: readonly DesignObject[])
 
 /** "sews 4–7", "sews 4", or why it sews nothing. */
 export function sewRangeText(layer: Layer, range: { first: number; last: number } | null): string {
-  if (layer.kind === "picture") return "not stitched";
-  if (!layer.visible) return "hidden, not sewn";
-  if (!range) return "empty";
-  return range.first === range.last ? `sews ${range.first}` : `sews ${range.first}–${range.last}`;
+  if (layer.kind === "picture") return "не вышивается";
+  if (!layer.visible) return "скрыт, не вышивается";
+  if (!range) return "пусто";
+  return range.first === range.last ? `вышивает ${range.first}` : `вышивает ${range.first}–${range.last}`;
 }
 
 const rowKey = {
@@ -151,7 +151,7 @@ export function LayersPanel() {
     const j = i + dir;
     if (i < 0 || j < 0 || j >= layers.length) return;
     actions.moveLayer(id, j);
-    if (say) setAnnounce(`Moved layer ${layers[i].name} ${dir > 0 ? "up. It now sews later" : "down. It now sews earlier"}.`);
+    if (say) setAnnounce(`Слой ${layers[i].name} перемещён ${dir > 0 ? "вверх — вышивается позже" : "вниз — вышивается раньше"}.`);
   };
   /** Move one shape within its layer: up = sews later. Returns false at the edge. */
   const moveObjectBy = (id: string, dir: 1 | -1, say = false): boolean => {
@@ -161,7 +161,7 @@ export function LayersPanel() {
     const j = i + dir;
     if (j < 0 || j >= design.objects.length || design.objects[j].layerId !== mine) return false;
     actions.moveObjectBlock([i], dir > 0 ? i + 2 : i - 1);
-    if (say) setAnnounce(`Moved ${design.objects[i].name} ${dir > 0 ? "up. It now sews later" : "down. It now sews earlier"}.`);
+    if (say) setAnnounce(`${design.objects[i].name} перемещён ${dir > 0 ? "вверх — вышивается позже" : "вниз — вышивается раньше"}.`);
     return true;
   };
   const moveImageBy = (id: string, dir: 1 | -1, say = false): boolean => {
@@ -170,7 +170,7 @@ export function LayersPanel() {
     const j = i + dir;
     if (i < 0 || j < 0 || j >= list.length || list[j].layerId !== list[i].layerId) return false;
     actions.moveRefImage(id, dir);
-    if (say) setAnnounce(`Moved ${list[i].name} ${dir > 0 ? "up. It draws over the one below" : "down"}.`);
+    if (say) setAnnounce(`${list[i].name} перемещено ${dir > 0 ? "вверх — поверх нижнего" : "вниз"}.`);
     return true;
   };
 
@@ -377,21 +377,21 @@ export function LayersPanel() {
           else actions.select(o.id);
         }}
       >
-        <span className="seq-num" title="Sew order: this is the number it sews at">
+        <span className="seq-num" title="Порядок вышивания">
           {num ?? "–"}
         </span>
         <span className="swatch small" style={{ background: thread }} aria-hidden="true" />
         <EditableText value={o.name} label={o.name} editing={renaming === key} onStart={() => setRenaming(key)} onDone={(n) => (setRenaming(null), n && actions.rename(o.id, n))} />
         <span className="seq-kind">{KIND_LABEL[o.kind]}</span>
-        <span className="seq-count" title="stitches">
+        <span className="seq-count" title="стежки">
           {(counts.get(i) ?? 0).toLocaleString()}
         </span>
         <button
           tabIndex={-1}
           className={`icon${open.has(o.id) ? " on" : ""}`}
-          aria-label={`Details for ${o.name}`}
+          aria-label={`Детали: ${o.name}`}
           aria-expanded={open.has(o.id)}
-          title="Stitch and point counts"
+          title="Стежки и узлы"
           onClick={(e) => {
             e.stopPropagation();
             setOpen(toggle(open, o.id));
@@ -402,8 +402,8 @@ export function LayersPanel() {
         <button
           tabIndex={-1}
           className="icon row-move"
-          aria-label={`Move ${o.name} up`}
-          title="Sew later"
+          aria-label={`Поднять ${o.name}`}
+          title="Вышить позже"
           disabled={isLast}
           onClick={(e) => {
             e.stopPropagation();
@@ -415,8 +415,8 @@ export function LayersPanel() {
         <button
           tabIndex={-1}
           className="icon row-move"
-          aria-label={`Move ${o.name} down`}
-          title="Sew earlier"
+          aria-label={`Опустить ${o.name}`}
+          title="Вышить раньше"
           disabled={isFirst}
           onClick={(e) => {
             e.stopPropagation();
@@ -428,7 +428,7 @@ export function LayersPanel() {
         <button
           tabIndex={-1}
           className={`icon${hidden ? " off" : ""}`}
-          aria-label={`${hidden ? "Show" : "Hide"} ${o.name}`}
+          aria-label={`${hidden ? "Показать" : "Скрыть"} ${o.name}`}
           aria-pressed={!hidden}
           onClick={(e) => {
             e.stopPropagation();
@@ -446,7 +446,7 @@ export function LayersPanel() {
     const objs = indices.map((i) => design.objects[i]);
     const group = objs[0].sourceText!.group;
     const block = design.textBlocks?.find((b) => b.id === group);
-    const label = block ? `Text: ${block.text.replace(/\s+/g, " ").trim().slice(0, 24)}` : `Text: ${group}`;
+    const label = block ? `Текст: ${block.text.replace(/\s+/g, " ").trim().slice(0, 24)}` : `Текст: ${group}`;
     const total = indices.reduce((n, i) => n + (counts.get(i) ?? 0), 0);
     const selected = objs.every((o) => selectedIds.includes(o.id));
     const hidden = objs.every((o) => o.visible === false);
@@ -466,28 +466,28 @@ export function LayersPanel() {
         aria-selected={selected}
         onClick={() => actions.setSelection(selected ? [] : objs.map((o) => o.id))}
       >
-        <span className="seq-num" title="Sew order: this is the number it sews at">
+        <span className="seq-num" title="Порядок вышивания">
           {first ?? "–"}
         </span>
-        <button tabIndex={-1} className="icon" aria-expanded={isOpen} aria-label={`${isOpen ? "Collapse" : "Expand"} ${label}`} onClick={(e) => (e.stopPropagation(), setOpen(toggle(open, `text:${group}`)))}>
+        <button tabIndex={-1} className="icon" aria-expanded={isOpen} aria-label={`${isOpen ? "Свернуть" : "Развернуть"} ${label}`} onClick={(e) => (e.stopPropagation(), setOpen(toggle(open, `text:${group}`)))}>
           {isOpen ? "▾" : "▸"}
         </button>
         <span className="swatch small" style={{ background: thread }} aria-hidden="true" />
         <span className="seq-name" title={block?.text}>
           {label}
         </span>
-        <span className="seq-kind">Text</span>
-        <span className="seq-count" title="stitches">
+        <span className="seq-kind">Текст</span>
+        <span className="seq-count" title="стежки">
           {total.toLocaleString()}
         </span>
         <button
           tabIndex={-1}
           className={`icon${hidden ? " off" : ""}`}
-          aria-label={`${hidden ? "Show" : "Hide"} ${label}`}
+          aria-label={`${hidden ? "Показать" : "Скрыть"} ${label}`}
           aria-pressed={!hidden}
           onClick={(e) => {
             e.stopPropagation();
-            actions.updateObjects(objs.map((o) => o.id), hidden ? "Show text" : "Hide text", (o) => void (o.visible = hidden));
+            actions.updateObjects(objs.map((o) => o.id), hidden ? "Показать текст" : "Скрыть текст", (o) => void (o.visible = hidden));
           }}
         >
           {hidden ? "◌" : "●"}
@@ -519,7 +519,7 @@ export function LayersPanel() {
       const later = groups[gIdx + 1]; // the block that sews after this one
       const earlier = groups[gIdx - 1];
       out.push(
-        <li key={`g-${l.id}-${group.indices[0]}`} role="presentation" className="seq-group-head" aria-label={`${t?.name ?? "colour"} block`}>
+        <li key={`g-${l.id}-${group.indices[0]}`} role="presentation" className="seq-group-head" aria-label={`блок цвета ${t?.name ?? ""}`}>
           <span className="swatch" style={{ background: t?.hex }} aria-hidden="true" />
           <span className="seq-name">
             <strong>{t ? `${t.brand} ${t.code}` : "?"}</strong> {t?.name}
@@ -527,8 +527,8 @@ export function LayersPanel() {
           <button
             tabIndex={-1}
             className="icon row-move"
-            aria-label={`Move ${t?.name ?? "colour"} block up`}
-            title="Sew this colour block later"
+            aria-label={`Поднять блок ${t?.name ?? "цвета"}`}
+            title="Этот цветовой блок позже"
             disabled={!later}
             onClick={() => actions.moveObjectBlock(group.indices, later.indices[later.indices.length - 1] + 1)}
           >
@@ -537,8 +537,8 @@ export function LayersPanel() {
           <button
             tabIndex={-1}
             className="icon row-move"
-            aria-label={`Move ${t?.name ?? "colour"} block down`}
-            title="Sew this colour block earlier"
+            aria-label={`Опустить блок ${t?.name ?? "цвета"}`}
+            title="Этот цветовой блок раньше"
             disabled={!earlier}
             onClick={() => actions.moveObjectBlock(group.indices, earlier.indices[0])}
           >
@@ -547,9 +547,9 @@ export function LayersPanel() {
           <button
             tabIndex={-1}
             className={`icon${allHidden ? " off" : ""}`}
-            aria-label={`${allHidden ? "Show" : "Hide"} ${t?.name ?? "colour"} block`}
+            aria-label={`${allHidden ? "Показать" : "Скрыть"} блок ${t?.name ?? "цвета"}`}
             aria-pressed={!allHidden}
-            onClick={() => actions.updateObjects(objs.map((o) => o.id), allHidden ? "Show colour block" : "Hide colour block", (o) => void (o.visible = allHidden))}
+            onClick={() => actions.updateObjects(objs.map((o) => o.id), allHidden ? "Показать цветовой блок" : "Скрыть цветовой блок", (o) => void (o.visible = allHidden))}
           >
             {allHidden ? "◌" : "●"}
           </button>
@@ -599,23 +599,23 @@ export function LayersPanel() {
         <span className="seq-name" title={m.name}>
           {m.name}
         </span>
-        <span className="seq-kind">Picture</span>
-        <button tabIndex={-1} className="icon" aria-label={`Move picture ${m.name} up`} title="Draw over the one below" disabled={pos === list.length - 1} onClick={(e) => (e.stopPropagation(), moveImageBy(m.id, 1))}>
+        <span className="seq-kind">Изображение</span>
+        <button tabIndex={-1} className="icon" aria-label={`Поднять изображение ${m.name}`} title="Над нижним" disabled={pos === list.length - 1} onClick={(e) => (e.stopPropagation(), moveImageBy(m.id, 1))}>
           ▲
         </button>
-        <button tabIndex={-1} className="icon" aria-label={`Move picture ${m.name} down`} title="Draw under the one above" disabled={pos === 0} onClick={(e) => (e.stopPropagation(), moveImageBy(m.id, -1))}>
+        <button tabIndex={-1} className="icon" aria-label={`Опустить изображение ${m.name}`} title="Под верхним" disabled={pos === 0} onClick={(e) => (e.stopPropagation(), moveImageBy(m.id, -1))}>
           ▼
         </button>
         <button
           tabIndex={-1}
           className={`icon${m.visible ? "" : " off"}`}
-          aria-label={`${m.visible ? "Hide" : "Show"} picture ${m.name}`}
+          aria-label={`${m.visible ? "Скрыть" : "Показать"} изображение ${m.name}`}
           aria-pressed={m.visible}
           onClick={(e) => (e.stopPropagation(), actions.updateRefImage(m.id, { visible: !m.visible }))}
         >
           {m.visible ? "●" : "◌"}
         </button>
-        {ref ? null : <span className="muted small"> (missing)</span>}
+        {ref ? null : <span className="muted small"> (нет файла)</span>}
       </li>
     );
   };
@@ -632,73 +632,72 @@ export function LayersPanel() {
   return (
     <div className="layers">
       <p className="layers-banner" role="note">
-        Bottom sews first. Top sews last and sits on top.
+        Снизу вышивается первым. Сверху — последним и лежит поверх.
       </p>
       <p className="muted small">
-        {stitches} objects · {blocks} colour block{blocks === 1 ? "" : "s"}. Drag to reorder, or press Alt and an arrow key.
+        {stitches} объектов · {blocks} цветовых блок{blocks === 1 ? "" : "ов"}. Перетащите для порядка или Alt со стрелкой.
       </p>
-      <div className="hint-strip" aria-label="Layers help">
+      <div className="hint-strip" aria-label="Справка по слоям">
         <span>
-          Views <Hint id="seq.tabs" />
+          Виды <Hint id="seq.tabs" />
         </span>
         <span>
-          Order <Hint id="seq.move" />
+          Порядок <Hint id="seq.move" />
         </span>
         <span>
-          Hide <Hint id="seq.hide" />
+          Скрыть <Hint id="seq.hide" />
         </span>
         <span>
-          Lock <Hint id="layers.lock" />
+          Блокировка <Hint id="layers.lock" />
         </span>
         <span>
-          Rename <Hint id="seq.rename" />
+          Имя <Hint id="seq.rename" />
         </span>
         <span>
-          Details <Hint id="seq.details" />
+          Детали <Hint id="seq.details" />
         </span>
       </div>
-      <div className="layer-tools" role="toolbar" aria-label="Layer actions">
-        <button onClick={() => actions.addLayer("stitch")} title="Add an empty layer for stitches above the selected one">
-          New stitch layer
+      <div className="layer-tools" role="toolbar" aria-label="Действия со слоями">
+        <button onClick={() => actions.addLayer("stitch")} title="Пустой слой стежков над выбранным">
+          Новый слой стежков
         </button>
-        <button onClick={() => actions.addLayer("picture")} title="Add an empty layer for pictures above the selected one">
-          New picture layer
+        <button onClick={() => actions.addLayer("picture")} title="Пустой слой изображений над выбранным">
+          Новый слой изображений
         </button>
-        <button onClick={() => void addImage()} title="Add a picture to the selected picture layer. Pictures are not stitched.">
-          Add image…
+        <button onClick={() => void addImage()} title="Добавить изображение на слой (не вышивается)">
+          Добавить изображение…
         </button>
         <button
           disabled={!canDelete}
-          title="Delete the selected layer"
+          title="Удалить выбранный слой"
           onClick={() => {
             if (!active) return;
             if (sizeOf(active) === 0) actions.deleteLayer(active.id);
             else setConfirmDelete(active.id);
           }}
         >
-          Delete layer
+          Удалить слой
         </button>
-        <button disabled={!canMerge} title="Fold the selected layer into the one below it. The sew order stays the same." onClick={() => active && actions.mergeLayerDown(active.id)}>
-          Merge down
+        <button disabled={!canMerge} title="Объединить с нижним слоем без смены порядка" onClick={() => active && actions.mergeLayerDown(active.id)}>
+          Объединить вниз
         </button>
         <Hint id="layers.merge" />
       </div>
       {delTarget && (
-        <div className="layer-confirm" role="alertdialog" aria-label="Delete layer?">
+        <div className="layer-confirm" role="alertdialog" aria-label="Удалить слой?">
           <p className="small">
-            Delete <strong>{delTarget.name}</strong> and the {sizeOf(delTarget)} {delTarget.kind === "stitch" ? "shape" : "picture"}
-            {sizeOf(delTarget) === 1 ? "" : "s"} in it? You can undo this.
+            Удалить <strong>{delTarget.name}</strong> и {sizeOf(delTarget)} {delTarget.kind === "stitch" ? (sizeOf(delTarget) === 1 ? "форму" : "форм") : sizeOf(delTarget) === 1 ? "изображение" : "изображений"} в нём? Можно отменить.
           </p>
           <button className="primary" autoFocus onClick={() => (actions.deleteLayer(delTarget.id), setConfirmDelete(null))}>
-            Delete
+            Удалить
           </button>
-          <button onClick={() => setConfirmDelete(null)}>Keep it</button>
+          <button onClick={() => setConfirmDelete(null)}>Оставить</button>
         </div>
       )}
       <p className="sr-only" role="status" aria-live="polite">
         {announce}
       </p>
-      <ul ref={treeRef} className="seq layer-tree" role="tree" aria-label="Layers, top sews last" onKeyDown={onKeyDown} onDragLeave={() => setMark(null)}>
+      <ul ref={treeRef} className="seq layer-tree" role="tree" aria-label="Слои, верхний вышивается последним" onKeyDown={onKeyDown} onDragLeave={() => setMark(null)}>
         {top.map((l) => {
           const isCollapsed = collapsed.has(l.id);
           const key = rowKey.layer(l.id);
@@ -714,7 +713,7 @@ export function LayersPanel() {
               aria-level={1}
               aria-expanded={!isCollapsed}
               aria-selected={isActive}
-              aria-label={`${l.kind === "stitch" ? "Stitch" : "Picture"} layer ${l.name}`}
+              aria-label={`Слой ${l.kind === "stitch" ? "стежков" : "изображений"} ${l.name}`}
               tabIndex={tabIndexFor(key, l.id === first)}
               onFocus={(e) => e.target === e.currentTarget && setFocusKey(key)}
               className={`seq-group layer${l.visible ? "" : " layer-hidden"}${l.locked ? " layer-locked" : ""}`}
@@ -735,7 +734,7 @@ export function LayersPanel() {
                 <button
                   tabIndex={-1}
                   className="icon caret"
-                  aria-label={`${isCollapsed ? "Expand" : "Collapse"} layer ${l.name}`}
+                  aria-label={`${isCollapsed ? "Развернуть" : "Свернуть"} слой ${l.name}`}
                   aria-expanded={!isCollapsed}
                   onClick={(e) => (e.stopPropagation(), setCollapsed(toggle(collapsed, l.id)))}
                 >
@@ -744,9 +743,9 @@ export function LayersPanel() {
                 <button
                   tabIndex={-1}
                   className={`icon${l.visible ? "" : " off"}`}
-                  aria-label={`${l.visible ? "Hide" : "Show"} layer ${l.name}`}
+                  aria-label={`${l.visible ? "Скрыть" : "Показать"} слой ${l.name}`}
                   aria-pressed={l.visible}
-                  title={l.visible ? "Hide this layer. A hidden stitch layer is not sewn." : "Show this layer"}
+                  title={l.visible ? "Скрыть слой. Скрытый слой стежков не вышивается." : "Показать слой"}
                   onClick={(e) => (e.stopPropagation(), actions.setLayerVisible(l.id, !l.visible))}
                 >
                   {l.visible ? "●" : "◌"}
@@ -754,31 +753,31 @@ export function LayersPanel() {
                 <button
                   tabIndex={-1}
                   className={`icon${l.locked ? " on" : ""}`}
-                  aria-label={`${l.locked ? "Unlock" : "Lock"} layer ${l.name}`}
+                  aria-label={`${l.locked ? "Разблокировать" : "Заблокировать"} слой ${l.name}`}
                   aria-pressed={l.locked}
-                  title={l.locked ? "Locked: nothing in it can be picked or changed" : "Lock this layer"}
+                  title={l.locked ? "Заблокирован: нельзя выбрать и изменить содержимое" : "Заблокировать слой"}
                   onClick={(e) => (e.stopPropagation(), actions.setLayerLocked(l.id, !l.locked))}
                 >
                   {l.locked ? "\u{1F512}" : "\u{1F513}"}
                 </button>
-                <span className="layer-kind" aria-hidden="true" title={l.kind === "stitch" ? "Stitch layer" : "Picture layer"}>
+                <span className="layer-kind" aria-hidden="true" title={l.kind === "stitch" ? "Слой стежков" : "Слой изображений"}>
                   {l.kind === "stitch" ? "≋" : "▣"}
                 </span>
-                <EditableText value={l.name} label={`layer ${l.name}`} editing={renaming === key} onStart={() => setRenaming(key)} onDone={(n) => (setRenaming(null), n && actions.renameLayer(l.id, n))} />
-                <button tabIndex={-1} className="icon" aria-label={`Move layer ${l.name} up`} title="Sew later (on top)" disabled={i === layers.length - 1} onClick={(e) => (e.stopPropagation(), moveLayerBy(l.id, 1))}>
+                <EditableText value={l.name} label={`слой ${l.name}`} editing={renaming === key} onStart={() => setRenaming(key)} onDone={(n) => (setRenaming(null), n && actions.renameLayer(l.id, n))} />
+                <button tabIndex={-1} className="icon" aria-label={`Поднять слой ${l.name}`} title="Позже (сверху)" disabled={i === layers.length - 1} onClick={(e) => (e.stopPropagation(), moveLayerBy(l.id, 1))}>
                   ▲
                 </button>
-                <button tabIndex={-1} className="icon" aria-label={`Move layer ${l.name} down`} title="Sew earlier (underneath)" disabled={i === 0} onClick={(e) => (e.stopPropagation(), moveLayerBy(l.id, -1))}>
+                <button tabIndex={-1} className="icon" aria-label={`Опустить слой ${l.name}`} title="Раньше (снизу)" disabled={i === 0} onClick={(e) => (e.stopPropagation(), moveLayerBy(l.id, -1))}>
                   ▼
                 </button>
                 <div className="layer-sub">
-                <span className="layer-range" title="Where this layer sits in the sew order">
+                <span className="layer-range" title="Место слоя в порядке вышивания">
                   {sewRangeText(l, range)}
                 </span>
 
                 {l.kind === "picture" && (
                   <label className="layer-opacity" onClick={(e) => e.stopPropagation()}>
-                    <span className="sr-only">{l.name} opacity</span>
+                    <span className="sr-only">прозрачность {l.name}</span>
                     <input
                       type="range"
                       min={0.05}
@@ -786,7 +785,7 @@ export function LayersPanel() {
                       step={0.05}
                       tabIndex={-1}
                       value={l.opacity ?? 1}
-                      aria-label={`${l.name} opacity`}
+                      aria-label={`прозрачность ${l.name}`}
                       onChange={(e) => actions.setLayerOpacity(l.id, Number(e.target.value))}
                       onPointerUp={actions.endGroup}
                       onKeyUp={actions.endGroup}
@@ -802,7 +801,7 @@ export function LayersPanel() {
                   {l.kind === "stitch" ? renderStitchChildren(l) : [...imagesIn(l.id)].reverse().map((m) => renderImageRow(m, l))}
                   {sizeOf(l) === 0 && (
                     <li role="none" className="muted small layer-empty">
-                      {l.kind === "stitch" ? "Empty. Draw a shape or drag one here." : "Empty. Add an image or drag one here."}
+                      {l.kind === "stitch" ? "Пусто. Нарисуйте форму или перетащите сюда." : "Пусто. Добавьте изображение или перетащите сюда."}
                     </li>
                   )}
                 </ul>
@@ -821,15 +820,15 @@ function RowDetails({ o, index, stitches, sew }: { o: DesignObject; index: numbe
   const b = objectBox(o);
   return (
     <dl className="row-details" onClick={(e) => e.stopPropagation()} data-testid={`details-${index}`}>
-      <dt>Sews at</dt>
-      <dd>{sew ?? "not sewn"}</dd>
-      <dt>Stitches</dt>
+      <dt>Вышивается на</dt>
+      <dd>{sew ?? "не вышивается"}</dd>
+      <dt>Стежки</dt>
       <dd>{stitches.toLocaleString()}</dd>
-      <dt>Nodes</dt>
+      <dt>Узлы</dt>
       <dd>{nodes}</dd>
       {b && (
         <>
-          <dt>Size</dt>
+          <dt>Размер</dt>
           <dd>
             {(b.maxX - b.minX).toFixed(1)} × {(b.maxY - b.minY).toFixed(1)} mm
           </dd>
@@ -837,8 +836,8 @@ function RowDetails({ o, index, stitches, sew }: { o: DesignObject; index: numbe
       )}
       {o.locked && (
         <>
-          <dt>State</dt>
-          <dd>Locked</dd>
+          <dt>Состояние</dt>
+          <dd>Заблокировано</dd>
         </>
       )}
     </dl>

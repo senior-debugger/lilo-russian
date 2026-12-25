@@ -16,7 +16,7 @@ function safeStorage(): Pick<Storage, "getItem" | "setItem"> {
 }
 
 /**
- * Owns the update controller: checks on launch (when due), and routes "Install and restart"
+ * Owns the update controller: checks on launch (when due), and routes "Установить и перезапустить"
  * through the project's unsaved-changes question. Mount inside <ProjectProvider>.
  * No launch check in development (`pnpm dev`), and none where the platform can't update.
  */

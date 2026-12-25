@@ -1,7 +1,7 @@
 ---
 id: "welcome"
-title: "Welcome to Lilo"
-summary: "What Lilo does, who it is for, and how to use this guide."
+title: "Добро пожаловать в Lilo"
+summary: "Что делает Lilo, для кого он и как пользоваться этим руководством."
 section: "getting-started"
 order: 1
 keywords: ["start", "welcome", "about", "what is lilo", "overview", "guide", "help"]
@@ -9,36 +9,36 @@ appContext: ["view.home", "panel.help"]
 status: "ready"
 ---
 
-# Welcome to Lilo
+# Добро пожаловать в Lilo
 
-Lilo turns a picture, a word or your own drawing into **stitches**, the tiny thread moves an embroidery machine sews. Then it sends the design to your machine.
+Lilo превращает картинку, слово или ваш рисунок в **стежки** — маленькие движения нити, которые выполняет вышивальная машина. Затем отправляет дизайн на машину.
 
-Say you want your logo on the inside of a suit jacket. You open Lilo, drop in the logo, press one button and watch it sew itself on screen. Then you send it to the machine over Wi-Fi.
+Допустим, логотип на внутренней стороне пиджака. Открываете Lilo, перетаскиваете логотип, одна кнопка — и на экране видите, как он прошивается. Потом отправка на машину по Wi‑Fi.
 
-You do not need an account. Lilo does not upload your designs anywhere.
+Аккаунт не нужен. Lilo никуда не выгружает ваши дизайны.
 
-## What you can make
+## Что можно сделать
 
-- A **picture** stitched from a logo or sketch. Read [Turn a picture into stitches](auto-digitize.md).
-- A **monogram**, like "JK" on a suit lining. Read [Lettering](lettering-fonts.md).
-- A **crest** or patch drawn from scratch. Read [Drawing tools](drawing-tools.md).
-- **Pixel art** in a cross-stitch style. Read [Pixel art](pixel-art.md).
-- A **converted file**. Read [The converter](converter.md).
+- **Картинка** из логотипа или наброска. Читайте [Превратить картинку в стежки](auto-digitize.md).
+- **Монограмма**, например «JK» на подкладке пиджака. Читайте [Надписи](lettering-fonts.md).
+- **Герб** или нашивка с нуля. Читайте [Инструменты рисования](drawing-tools.md).
+- **Пиксель-арт** в духе крестика. Читайте [Пиксель-арт](pixel-art.md).
+- **Конвертированный файл**. Читайте [Конвертер](converter.md).
 
-## How this guide works
+## Как устроено руководство
 
-- **New here?** Start with [Your first design in five minutes](first-design.md).
-- **Stuck on a button?** Look for the small round **?** next to it. It tells you what the control does, when to change it and a typical value. It also links to the full page.
-- **Looking for something?** Open Help with the **Help** button at the top, or press **⌘?** (**Ctrl+?** on Windows and Linux). Type a word and the pages filter as you type.
-- **Something sewed badly?** Go to [Fixing sew-out problems](sewout-troubleshooting.md).
+- **Впервые здесь?** Начните с [Первый дизайн за пять минут](first-design.md).
+- **Неясна кнопка?** Ищите круглый **?** рядом. Там назначение, когда менять и типичное значение, плюс ссылка на полную страницу.
+- **Ищете тему?** **Help** вверху или **⌘?** (**Ctrl+?** в Windows и Linux). Вводите слово — список страниц сужается.
+- **Плохо прошилось?** [Исправление проблем прошивки](sewout-troubleshooting.md).
 
-## Four helpers inside the app
+## Четыре помощника в приложении
 
-- The **workflow strip** at the top of the editor shows five steps and ticks them off for you. Read [Helpers inside Lilo](learning-aids.md).
-- The **tour** walks you through your first design. You can replay it from Help.
-- **Hints** are the **?** buttons.
-- The **warnings tray** tells you, calmly, when something might sew badly, and offers a fix.
+- **Полоса этапов** вверху редактора — пять шагов с отметками. Читайте [Помощники в Lilo](learning-aids.md).
+- **Тур** ведёт через первый дизайн. Повтор из справки.
+- **Подсказки** — кнопки **?**.
+- **Панель предупреждений** спокойно сообщает о рисках при прошивке и предлагает исправление.
 
-## Words you do not know
+## Незнакомые слова
 
-Embroidery has its own words. Each one is explained the first time it appears. You can also look any word up in the [Glossary](glossary.md).
+У вышивки свой язык. Термины объясняются при первом появлении. Любое слово — в [Глоссарии](glossary.md).

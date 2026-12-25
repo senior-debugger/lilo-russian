@@ -68,7 +68,7 @@ export function HelpPanel() {
     <aside
       className="help-panel"
       role="dialog"
-      aria-label="Help"
+      aria-label="Справка"
       onKeyDown={(e) => {
         if (e.key === "Escape") {
           e.stopPropagation();
@@ -77,19 +77,19 @@ export function HelpPanel() {
       }}
     >
       <header className="help-head">
-        <h2>Help</h2>
+        <h2>Справка</h2>
         <button type="button" onClick={() => (closeHelp(), startTour())}>
-          Replay the tour
+          Повторить тур
         </button>
-        <button type="button" className="icon" aria-label="Close help" onClick={closeHelp}>
+        <button type="button" className="icon" aria-label="Закрыть справку" onClick={closeHelp}>
           ✕
         </button>
       </header>
-      <input ref={search} type="search" className="help-search" aria-label="Search the guide" placeholder="Search: satin, hoop, send, pucker…" value={query} onChange={(e) => setHelpQuery(e.target.value)} />
+      <input ref={search} type="search" className="help-search" aria-label="Поиск в справочнике" placeholder="Поиск: атлас, пяльцы, отправка…" value={query} onChange={(e) => setHelpQuery(e.target.value)} />
 
       <div className="help-body" ref={body}>
-        {failed && <p className="error">The guide could not be loaded. Restart Lilo and try again.</p>}
-        {!index && !failed && <p className="muted">Loading the guide…</p>}
+        {failed && <p className="error">Не удалось загрузить справочник. Перезапустите Lilo.</p>}
+        {!index && !failed && <p className="muted">Загрузка справочника…</p>}
         {index && query.trim() && <Results pages={results} query={query} onPick={go} />}
         {index && !query.trim() && page && <PageView page={page} index={index} onNavigate={go} onBack={() => setHelpPage(null)} />}
         {index && !query.trim() && !page && <Contents index={index} onPick={go} missing={pageId} />}
@@ -100,8 +100,8 @@ export function HelpPanel() {
 
 function Contents({ index, onPick, missing }: { index: GuideIndex; onPick: (id: string) => void; missing: string | null }) {
   return (
-    <nav aria-label="Guide contents">
-      {missing && <p className="muted small">That page was not found. Here is everything in the guide.</p>}
+    <nav aria-label="Содержание справочника">
+      {missing && <p className="muted small">Страница не найдена. Ниже всё содержание.</p>}
       {index.sections.map((s) => {
         const pages = index.pages.filter((p) => p.section === s.id);
         if (pages.length === 0) return null;
@@ -133,7 +133,7 @@ function Results({ pages, query, onPick }: { pages: GuidePage[]; query: string; 
       <p className="muted small" role="status">
         {pages.length} page{pages.length === 1 ? "" : "s"} match.
       </p>
-      <ul aria-label="Search results">
+      <ul aria-label="Результаты поиска">
         {pages.map((p) => (
           <li key={p.id}>
             <button type="button" className="help-link" onClick={() => onPick(p.id)}>
@@ -154,7 +154,7 @@ function PageView({ page, index, onNavigate, onBack }: { page: GuidePage; index:
   return (
     <article className="help-page" aria-labelledby="help-page-title">
       <button type="button" className="link-button" onClick={onBack}>
-        ← All topics
+        ← Все темы
       </button>
       <p className="muted small">{section?.title}</p>
       <h3 id="help-page-title" className="help-page-title">

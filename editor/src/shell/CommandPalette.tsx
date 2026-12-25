@@ -52,7 +52,7 @@ export function CommandPalette({ openImage, fit = fitEvent }: Partial<Pick<Comma
 
   return (
     <div className="palette-backdrop" onMouseDown={close}>
-      <div className="palette" role="dialog" aria-label="Command palette" onMouseDown={(e) => e.stopPropagation()}>
+      <div className="palette" role="dialog" aria-label="Палитра команд" onMouseDown={(e) => e.stopPropagation()}>
         <input
           ref={input}
           type="text"
@@ -60,7 +60,7 @@ export function CommandPalette({ openImage, fit = fitEvent }: Partial<Pick<Comma
           aria-expanded="true"
           aria-controls="palette-list"
           aria-activedescendant={shown[index] ? `cmd-${shown[index].id}` : undefined}
-          placeholder="Type a command or tool…"
+          placeholder="Команда или инструмент…"
           autoFocus
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -80,7 +80,7 @@ export function CommandPalette({ openImage, fit = fitEvent }: Partial<Pick<Comma
             }
           }}
         />
-        <ul id="palette-list" role="listbox" aria-label="Commands">
+        <ul id="palette-list" role="listbox" aria-label="Команды">
           {shown.map((c, i) => (
             <li
               key={c.id}

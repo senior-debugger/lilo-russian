@@ -1,7 +1,7 @@
 ---
 id: "basics-stitch-terms"
-title: "Stitch terms: density, pull compensation and underlay"
-summary: "Three ideas that decide whether a design looks crisp or messy, with a picture of each."
+title: "Термины стежков: плотность, компенсация усадки и подложка"
+summary: "Три понятия, от которых зависит, будет дизайн чётким или грязным, с иллюстрацией каждого."
 section: "getting-started"
 order: 6
 keywords: ["density", "pull compensation", "underlay", "spacing", "stitch", "satin", "fill", "terms", "basics"]
@@ -9,39 +9,39 @@ appContext: ["panel.satin", "panel.underlay", "panel.stitching"]
 status: "ready"
 ---
 
-# Stitch terms: density, pull compensation and underlay
+# Термины стежков: плотность, компенсация усадки и подложка
 
-Three ideas explain most of the settings in Lilo.
+Три понятия объясняют большинство настроек в Lilo.
 
-## Density
+## Плотность
 
-**Density** is how close the stitches sit to each other. Closer stitches cover the cloth better. Too close, and the needle punches so many holes that the cloth tears or the thread snaps.
+**Плотность** — насколько близко стежки стоят друг к другу. Более плотные лучше закрывают ткань. Слишком плотно — игла проделывает столько отверстий, что ткань рвётся или рвётся нить.
 
-Lilo measures density as a gap in millimetres. **Smaller gap means denser.** For satin columns with 40 wt thread, 0.40 mm is the usual starting point. Read [Satin tips](satin-tips.md).
+Lilo измеряет плотность зазором в миллиметрах. **Меньший зазор — выше плотность.** Для атласных колонок с нитью 40 wt обычно начинают с 0,40 мм. См. [Satin tips](satin-tips.md).
 
-## Pull compensation
+## Компенсация усадки
 
-Thread pulls cloth inward as it tightens. A stitched circle ends up a little smaller and narrower than you drew it. **Pull compensation** makes each shape a little bigger on purpose, so it ends up the right size after the pull.
+Нить стягивает ткань внутрь при натяжении. Вышитый круг получается чуть меньше и уже, чем нарисован. **Pull compensation** заранее слегка увеличивает фигуру, чтобы после усадки размер был верным.
 
-![A satin column drawn at 4 mm, pulled in by the thread, then widened by pull compensation](diagrams/pull-compensation.svg)
+![Атласная колонка, нарисованная 4 мм, стянутая нитью, затем расширенная компенсацией усадки](diagrams/pull-compensation.svg)
 
-Stretchy cloth pulls more, so it needs more compensation. Lilo's **Sewing setup** adds extra for knits. Read [Underlay and pull compensation](underlay-and-pull.md).
+Эластичная ткань тянет сильнее, ей нужна большая компенсация. **Sewing setup** в Lilo добавляет запас для трикотажа. См. [Underlay and pull compensation](underlay-and-pull.md).
 
-## Underlay
+## Подложка
 
-**Underlay** is a layer of light stitches sewn first, under the pretty stitches. It does two jobs. It holds the cloth to the stabiliser. And it gives the top stitches something to sit on, so they look raised and even.
+**Подложка** — слой лёгких стежков, которые прошиваются первыми, под декоративными. Две задачи: прижать ткань к стабилизатору и дать верхним стежкам опору, чтобы они выглядели объёмными и ровными.
 
-![Cross-section showing cloth, stabiliser, underlay and top stitches](diagrams/underlay-layers.svg)
+![Разрез: ткань, стабилизатор, подложка и верхние стежки](diagrams/underlay-layers.svg)
 
-You will not see underlay in a good sew-out. You will notice when it is missing: the design looks flat and thin and the cloth shows through.
+На хорошей пробной вышивке подложку не видно. Заметите, когда её нет: дизайн плоский, тонкий, просвечивает ткань.
 
-## Satin and fill
+## Атлас и заливка
 
-Lilo uses two main stitch types for areas.
+Lilo использует два основных типа стежков для площадей.
 
-- **Satin** is a column of side-to-side stitches. It looks shiny and smooth. It suits letters and borders from about 1.5 to 8 mm wide.
-- **Fill** is rows of stitches that cover a large area. It suits big shapes.
+- **Satin** — колонка стежков туда-обратно. Блестящая, гладкая. Подходит для букв и контуров шириной примерно от 1,5 до 8 мм.
+- **Fill** — ряды стежков, закрывающие большую область. Подходит для крупных форм.
 
-![Satin column next to a fill area](diagrams/satin-vs-fill.svg)
+![Атласная колонка рядом с заливкой](diagrams/satin-vs-fill.svg)
 
-Read [Run stitches versus fills](run-vs-fill.md).
+См. [Run stitches versus fills](run-vs-fill.md).

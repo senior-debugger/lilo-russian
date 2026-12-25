@@ -52,7 +52,7 @@ export function StitchSafetyCard() {
   return (
     <section className="stitch-safety" aria-labelledby={`${uid}-title`}>
       <div className="before-sew-head">
-        <h4 id={`${uid}-title`}>Stitch safety</h4>
+        <h4 id={`${uid}-title`}>Безопасность стежков</h4>
         <Hint id="sewing.stitch-safety" />
         <span className="spacer" />
         <span className="muted small" aria-live="polite">
@@ -60,11 +60,11 @@ export function StitchSafetyCard() {
         </span>
       </div>
       {rows.length === 0 ? (
-        <p className="muted small">Nothing to check yet. Add some shapes.</p>
+        <p className="muted small">Пока нечего проверять. Добавьте фигуры.</p>
       ) : (
         <>
-          <p className="muted small">Green is the range that sews well. Amber is a heads up, and Lilo still makes the file. Moving a slider here changes every shape of that kind.</p>
-          <ul className="safe-list" aria-label="Stitch safety settings">
+          <p className="muted small">Зелёный — безопасный диапазон. Жёлтый — предупреждение, файл всё равно создаётся. Ползунок меняет все фигуры этого типа.</p>
+          <ul className="safe-list" aria-label="Настройки безопасности стежков">
             {rows.map((r) => (
               <Row key={r.param} row={r} />
             ))}

@@ -1,7 +1,7 @@
 ---
 id: "thread-brands-matching"
-title: "Thread brands and matching"
-summary: "How Lilo picks real thread colours, how to change brands, and how colours reach your machine."
+title: "Бренды нитей и подбор цвета"
+summary: "Как Lilo выбирает реальные цвета нитей, как сменить бренд и как цвета попадают на машину."
 section: "threads"
 order: 1
 keywords: ["thread", "brand", "catalogue", "match", "colour", "color", "brother", "madeira", "isacord", "code", "swap", "merge", "picker"]
@@ -9,45 +9,45 @@ appContext: ["panel.threads", "panel.colour", "panel.sequencer-colours"]
 status: "ready"
 ---
 
-# Thread brands and matching
+# Бренды нитей и подбор цвета
 
-Embroidery thread comes in **brands** and **lines**. Each has its own colour names and codes. Lilo has a catalogue of tens of thousands of real thread colours across many brands.
+Вышивальная нить бывает разных **брендов** и **линеек**. У каждой свои названия и коды цветов. В Lilo каталог десятков тысяч реальных цветов многих брендов.
 
-## How matching works
+## Как работает подбор
 
-Pictures have millions of colours. Thread has a few hundred per brand. When Lilo digitizes a picture, it finds the **nearest real thread** for each colour in the picture. It compares them the way the eye does, using a colour difference measure called CIEDE2000.
+У картинки миллионы оттенков. У нити — сотни на бренд. При оцифровке Lilo для каждого цвета картинки находит **ближайшую реальную нить**. Сравнение как для глаза — мера CIEDE2000.
 
-## Choose a brand
+## Выбор бренда
 
-Before you digitize, use **Thread brand** in the **Auto digitize** panel. Pick the range you own or can buy. The number in brackets is how many colours it holds.
+Перед оцифровкой — **Thread brand** в панели **Auto digitize**. Диапазон, который у вас есть или можете купить. Число в скобках — сколько цветов в каталоге.
 
-## Change a colour afterwards
+## Смена цвета потом
 
-1. Select a shape.
-2. In the left panel, open **Colour**.
-3. Search or browse the picker, then click a thread.
+1. Выделите фигуру.
+2. На левой панели откройте **Colour**.
+3. Найдите в палитре и щёлкните нить.
 
-The picker lists the Brother, Country and Brothread ranges first. Every change is one undo step.
+Сначала списки Brother, Country и Brothread. Каждое изменение — один шаг отмены.
 
-## Swap or merge colours
+## Поменять или объединить цвета
 
-Open the **Colours** tab in the Sew order panel on the right.
+Вкладка **Colours** панели порядка прошивки справа.
 
-- **Swap** replaces a thread with another everywhere it is used.
-- **Merge into** folds one colour into another. Use it to cut down colour changes.
-- **Select** selects every object in that colour.
-- **Group by colour** reorders objects so each colour is sewn in one go.
+- **Swap** — заменить нить везде, где она используется.
+- **Merge into** — слить один цвет с другим. Меньше смен нити.
+- **Select** — все объекты этого цвета.
+- **Group by colour** — переставить объекты, чтобы каждый цвет шился за один проход.
 
-Read [Fewer colour changes](fewer-colour-changes.md).
+Читайте [Меньше смен цвета](fewer-colour-changes.md).
 
-## Your own spools
+## Свои катушки
 
-**My Threads** keeps the spools you own. Tick **Use my threads** in Auto digitize to match to them first. Read [My Threads](my-threads.md).
+**My Threads** — катушки, которые у вас есть. **Use my threads** в Auto digitize — сначала подбор к ним. Читайте [My Threads](my-threads.md).
 
-## Colours in the machine file
+## Цвета в файле для машины
 
-Some file formats keep thread colours (PES, JEF, VP3, XXX). Others do not (DST, EXP, U01). Without colours, your machine shows "colour 1, colour 2". Read [File formats](formats-reference.md).
+Часть форматов хранит цвета (PES, JEF, VP3, XXX). Другие — нет (DST, EXP, U01). Без цветов машина показывает «colour 1, colour 2». Читайте [Форматы файлов](formats-reference.md).
 
-## Colours on screen are close, not exact
+## Цвет на экране — приближение
 
-Screens cannot show thread exactly. A thread chart or the real spool is the final judge. Many brands have printed or online charts.
+Экран не передаёт нить точно. Окончательно — карта нитей или катушка. У многих брендов есть печатные и онлайн-карты.

@@ -1,7 +1,7 @@
 ---
 id: "first-design"
-title: "Your first design in five minutes"
-summary: "Turn a logo into stitches, check it, and export a file. No embroidery knowledge needed."
+title: "Первый дизайн за пять минут"
+summary: "Превратите логотип в стежки, проверьте и экспортируйте файл. Знания вышивки не нужны."
 section: "getting-started"
 order: 3
 keywords: ["first", "tutorial", "quick start", "logo", "picture", "five minutes", "begin", "stepper", "tour"]
@@ -9,44 +9,44 @@ appContext: ["view.home", "panel.stepper", "panel.digitize"]
 status: "ready"
 ---
 
-# Your first design in five minutes
+# Первый дизайн за пять минут
 
-You will turn a logo into stitches. Use any simple picture with flat colours, like the Kadwood hibiscus.
+Вы превратите логотип в стежки. Подойдёт любая простая картинка с плоскими цветами, например гибискус Kadwood.
 
-![The Home screen with the six starting cards](screenshots/home-start.png)
+![Главный экран с шестью стартовыми карточками](screenshots/home-start.png)
 
-## 1. Get a design
+## 1. Получить дизайн
 
-1. On **Home**, click **Digitize a picture…**.
-2. Choose a PNG, JPG, WEBP or SVG file.
-3. Watch Lilo trace the picture and lay stitches on screen. This takes a few seconds.
+1. На **Home** нажмите **Digitize a picture…**.
+2. Выберите файл PNG, JPG, WEBP или SVG.
+3. Смотрите, как Lilo обводит картинку и раскладывает стежки на экране. Это займёт несколько секунд.
 
-**Digitize** means "turn a picture into stitches". Lilo does it for you.
+**Digitize** — «превратить картинку в стежки». Lilo делает это за вас.
 
-## 2. Size it and pick a hoop
+## 2. Размер и пяльцы
 
-The **hoop** is the frame that holds the cloth tight. Your design must fit inside it.
+**Пяльцы** — рамка, которая натягивает ткань. Дизайн должен помещаться внутри.
 
-1. In the left panel, set **Width** in millimetres. A logo on a suit lining often works at 40 to 80 mm.
-2. Check the **hoop** chip. If your design sticks out of the frame, press **Smallest hoop that fits**, or choose your machine's hoop. Read [Sizing and hoops](sizing-and-hoops.md).
+1. На левой панели задайте **Width** в миллиметрах. Логотип на подкладке костюма часто 40–80 мм.
+2. Проверьте метку **hoop**. Если дизайн выходит за рамку, **Smallest hoop that fits** или выберите пяльцы вашей машины. См. [Sizing and hoops](sizing-and-hoops.md).
 
-## 3. Tell Lilo what you are sewing on
+## 3. На чём шьёте
 
-Open the **Sewing setup** card on the right. Pick the **fabric**, the **thread weight** and the **quality**. Lilo adjusts spacing and underlay for you. Read [Sewing setup](sewing-setup.md).
+Откройте карточку **Sewing setup** справа. Выберите **fabric**, **thread weight** и **quality**. Lilo подстроит шаг и подложку. См. [Sewing setup](sewing-setup.md).
 
-## 4. Preview
+## 4. Просмотр
 
-Press **Play** in the stitch player under the canvas. The needle sews the design stitch by stitch. It stops at each colour change and tells you which thread to swap in.
+**Play** в проигрывателе стежков под холстом. Игла шьёт дизайн стежок за стежком. Останавливается на каждой смене цвета и подсказывает, какую нить поставить.
 
-## 5. Send or export
+## 5. Отправить или экспорт
 
-- Press **Send** to send it to a Brother or Baby Lock machine over Wi-Fi. Read [Send a design](send-a-design.md).
-- Press **Export** to save a file for a USB stick or another machine. Read [Choosing a format](export-formats.md).
+- **Send** — на Brother или Baby Lock по Wi-Fi. См. [Send a design](send-a-design.md).
+- **Export** — файл на USB или другую машину. См. [Choosing a format](export-formats.md).
 
-## Watch the workflow strip
+## Полоса рабочего процесса
 
-The strip at the top of the editor has five steps: **Get a design**, **Size and hoop**, **Stitches**, **Preview** and **Send**. Each ticks itself off when you finish it. Click a step to open the right panel and see a tip.
+Вверху редактора пять шагов: **Get a design**, **Size and hoop**, **Stitches**, **Preview** и **Send**. Каждый отмечается по завершении. Щелчок по шагу открывает нужную панель и подсказку.
 
-## Before you sew for real
+## Перед реальным шитьём
 
-Always sew a test on a scrap of the same cloth. Lilo's numbers are good starting points, not promises. If the test puckers or leaves gaps, go to [Fixing sew-out problems](sewout-troubleshooting.md).
+Всегда пробуйте на обрезке той же ткани. Числа Lilo — хорошая отправная точка, не гарантия. Если проба сборится или с просветами — [Fixing sew-out problems](sewout-troubleshooting.md).

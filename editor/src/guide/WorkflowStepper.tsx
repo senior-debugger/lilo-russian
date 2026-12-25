@@ -66,7 +66,7 @@ export function WorkflowStepper() {
   const step = tipId ? WORKFLOW.find((s) => s.id === tipId) : undefined;
 
   return (
-    <nav className="stepper" aria-label="Workflow" data-tour="stepper" ref={root}>
+    <nav className="stepper" aria-label="Этапы работы" data-tour="stepper" ref={root}>
       <ol>
         {WORKFLOW.map((s, i) => (
           <li key={s.id}>
@@ -77,7 +77,7 @@ export function WorkflowStepper() {
               data-done={ticks[s.id]}
               aria-current={now === s.id ? "step" : undefined}
               aria-expanded={tipId === s.id}
-              aria-label={`${s.label}: ${ticks[s.id] ? "done" : "not done yet"}`}
+              aria-label={`${s.label}: ${ticks[s.id] ? "готово" : "ещё не готово"}`}
               onClick={() => setStepperTip(tipId === s.id ? null : s.id)}
             >
               <span className="step-num" aria-hidden="true">
@@ -99,7 +99,7 @@ function TipCard({ step, done, onAction }: { step: WorkflowStep; done: boolean; 
     <div className="step-tip" role="region" aria-label={`${step.label}: tip`}>
       <strong>{tip.title}</strong>
       <p>{tip.body}</p>
-      <p className="muted small">{done ? "This step is done." : "This step is not done yet."}</p>
+      <p className="muted small">{done ? "Этап выполнен." : "Этап ещё не выполнен."}</p>
       <div className="button-row">
         {tip.action.kind !== "none" && (
           <button type="button" className="primary" onClick={onAction}>
@@ -107,7 +107,7 @@ function TipCard({ step, done, onAction }: { step: WorkflowStep; done: boolean; 
           </button>
         )}
         <button type="button" onClick={() => (setStepperTip(null), openHelp(tip.guideId))}>
-          Read the guide
+          Читать справочник
         </button>
         <button type="button" className="link-button" onClick={() => setStepperTip(null)}>
           Close

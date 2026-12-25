@@ -1,7 +1,7 @@
 ---
 id: "satin-tips"
-title: "Satin tips"
-summary: "Choose a width, density and split for clean satin columns, and avoid the usual traps."
+title: "Советы по атласу"
+summary: "Ширина, плотность и разделение для чистых атласных колонок и как избежать типичных ошибок."
 section: "stitches"
 order: 4
 keywords: ["satin", "column", "density", "width", "split", "stagger", "short stitches", "curves", "snag", "border", "letters"]
@@ -9,47 +9,47 @@ appContext: ["panel.satin", "tool.satin"]
 status: "ready"
 ---
 
-# Satin tips
+# Советы по атласу
 
-A **satin column** is stitches that cross from one edge to the other. It looks smooth and shiny. It is the stitch behind most borders and letters.
+**Атласная колонка** — стежки от края к краю. Гладкий блеск. Основа большинства каём и букв.
 
-![Satin column, with density and width marked](diagrams/satin-vs-fill.svg)
+![Атласная колонка с отмеченными плотностью и шириной](diagrams/satin-vs-fill.svg)
 
-## Pick a width
+## Ширина
 
-- **Under 1.5 mm:** too thin. The stitches get tiny and can pile up. Use a **Triple** run instead.
-- **2 to 6 mm:** the sweet spot.
-- **Over 6.8 mm:** stitches get long and can snag. Lilo splits the column in two stitched halves on its own, or you can use a fill.
+- **Меньше 1,5 мм:** слишком тонко. Стежки мельчают и скапливаются. Лучше **Triple**.
+- **2–6 мм:** оптимально.
+- **Больше 6,8 мм:** стежки длинные, цепляются. Lilo сам делит колонку на две половины или используйте заливку.
 
-## Density
+## Плотность {#density}
 
-**Density (spacing)** is the gap in millimetres between needle drops on the same side of the column. Smaller is denser.
+**Density (spacing)** — зазор в миллиметрах между проколами на одной стороне колонки. Меньше — плотнее.
 
-- **0.40 mm** is the standard starting point for 40 wt thread.
-- **0.35 mm** is about the tightest for 40 wt. Below that you risk thread breaks and holes.
-- 60 wt thread needs a tighter gap, about 0.35 mm, because the thread is thinner.
+- **0,40 мм** — старт для нити 40 wt.
+- **0,35 мм** — почти предел для 40 wt. Ниже — риск обрыва и дыр.
+- Для 60 wt зазор плотнее, около 0,35 мм — нить тоньше.
 
-The hint under the slider shows stitches per centimetre.
+Под ползунком подсказка: стежков на сантиметр.
 
 ## Split above
 
-**Split above** divides columns wider than this many millimetres into two halves, so no stitch is too long. Zero turns it off. Two controls appear when it is on:
+**Split above** делит колонки шире этого значения (мм) на две половины, чтобы стежок не был слишком длинным. Ноль — выкл. Когда вкл., появляются:
 
-- **Stagger cycles** repeats the pattern of the split line.
-- **Stagger amount** shifts the split line sideways, so the join does not form a visible seam.
+- **Stagger cycles** — повтор узора линии разделения.
+- **Stagger amount** — сдвиг линии разделения вбок, чтобы шов не был виден.
 
-## Short stitches on curves
+## Короткие стежки на кривых {#short-stitches-on-curves}
 
-On the inside of a tight curve stitches bunch up. **Short stitches on curves** shortens some of them so the column stays even. Turn it on for curved borders and round letters.
+Внутри крутой кривой стежки сжимаются. **Short stitches on curves** укорачивает часть из них — колонка ровнее. Включайте на изогнутых каймах и круглых буквах.
 
-## Underlay and pull compensation
+## Подложка и компенсация стягивания
 
-Always use some underlay under a satin column wider than 1.5 mm. Read [Underlay and pull compensation](underlay-and-pull.md).
+Под атласом шире 1,5 мм всегда нужна подложка. Читайте [Подложка и компенсация стягивания](underlay-and-pull.md).
 
-## Pick the stitch order
+## Порядок прошивки
 
-Sew a long satin column in one go, not as several short columns joined end to end. Lots of joins create thread jumps.
+Длинную атласную колонку шейте за один проход, а не из нескольких коротких стык в стык. Много стыков — лишние переходы нити.
 
-## Test first
+## Сначала проба
 
-Sew a 20 mm test strip at your chosen width and density on scrap cloth. Look for gaps (loosen less) and ridges or puckers (loosen more).
+Прошейте полоску 20 мм на обрезке той же ткани с выбранной шириной и плотностью. Щели — ослабьте плотность; гребни и сборки — увеличьте зазор.

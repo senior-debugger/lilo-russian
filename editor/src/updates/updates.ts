@@ -5,8 +5,8 @@ import { createStore, type StoreApi } from "zustand/vanilla";
  * In-app updates: the logic, with the Tauri plugin behind a small interface so it can be tested.
  *
  * Rules (the product spec):
- * - check on launch, at most once a day, only if "Automatically check for updates" is on (default on)
- * - a failed or offline check is silent; only "Check for updates now" shows errors
+ * - check on launch, at most once a day, only if "Автоматически проверять обновления" is on (default on)
+ * - a failed or offline check is silent; only "Проверить обновления сейчас" shows errors
  * - installing goes through the unsaved-changes question first (`guard`)
  * - Lilo only ever asks GitHub Releases for `latest.json` (endpoint in tauri.conf.json), nothing else
  */
@@ -58,7 +58,7 @@ export interface UpdatesDeps {
   guard?: (fn: () => Promise<void>) => Promise<boolean>;
 }
 
-const errorText = (e: unknown): string => (e instanceof Error ? e.message : typeof e === "string" ? e : "Unknown error");
+const errorText = (e: unknown): string => (e instanceof Error ? e.message : typeof e === "string" ? e : "Неизвестная ошибка");
 
 /** Pure: is a launch-time check due? */
 export function checkIsDue(autoCheck: boolean, lastCheck: number | null, now: number): boolean {
@@ -128,7 +128,7 @@ export function createUpdates(deps: UpdatesDeps) {
       if (checkIsDue(get().autoCheck, lastCheck(), now())) await run(false);
     },
 
-    /** "Check for updates now": always runs and reports failures. */
+    /** "Проверить обновления сейчас": always runs and reports failures. */
     checkNow: () => run(true),
 
     setAutoCheck(on: boolean): void {
@@ -142,7 +142,7 @@ export function createUpdates(deps: UpdatesDeps) {
     },
 
     /**
-     * "Install and restart". `guard` asks about unsaved changes first; if the user backs out nothing
+     * "Установить и перезапустить". `guard` asks about unsaved changes first; if the user backs out nothing
      * is downloaded.
      */
     async install(): Promise<void> {
@@ -154,7 +154,7 @@ export function createUpdates(deps: UpdatesDeps) {
           await u.downloadAndInstall((done, total) => set({ progress: total ? Math.min(1, done / total) : null }));
           await backend.relaunch();
         } catch (e) {
-          set({ installing: false, progress: null, error: `Could not install the update: ${errorText(e)}` });
+          set({ installing: false, progress: null, error: `Не удалось установить обновление: ${errorText(e)}` });
         }
       };
       if (deps.guard) await deps.guard(go);

@@ -129,42 +129,42 @@ export function applyLiveFix(f: LiveFinding, ctx: FixContext): string {
       if (r && r.kind === "fit") {
         actions.setHoop(r.hoop);
         rememberHoop(r.hoop);
-        return `Hoop changed to ${r.hoop.name}.`;
+        return `Пяльцы изменены: ${r.hoop.name}.`;
       }
       setHoopView({ pickerOpen: true });
-      return "No saved hoop is big enough. Choose or add a bigger one.";
+      return "Нет подходящих пяльцев. Выберите или добавьте больше.";
     }
     case "group-by-colour":
       actions.groupByColour();
-      return "Shapes grouped by colour.";
+      return "Фигуры сгруппированы по цвету.";
     case "set-60wt":
       actions.setSewing({ threadWeight: 60 });
-      return "Thread weight set to 60 wt.";
+      return "Толщина нити: 60 wt.";
     case "enable-split":
       actions.updateObjects(
         f.objectIds,
-        "Split satin",
+        "Деление атласа",
         (o) => {
           if (o.kind === "satin") o.params.splitMaxWidthMm = 6.8;
           else if (o.kind === "run") o.params.satin = { ...o.params.satin, splitMaxWidthMm: 6.8 };
         },
       );
-      return "Wide satin columns now split above 6.8 mm.";
+      return "Широкие атласные колонки делятся выше 6,8 мм.";
     case "loosen-spacing":
       actions.updateObjects(
         design.objects.map((o) => o.id),
-        "Loosen spacing",
+        "Ослабить интервал",
         (o) => {
           if (o.kind === "fill") o.params.rowSpacingMm = Math.min(2, Math.round(o.params.rowSpacingMm * LOOSEN * 100) / 100);
           else if (o.kind === "satin") o.params.densityMm = Math.min(1.5, Math.round(o.params.densityMm * LOOSEN * 100) / 100);
           else if (o.kind === "run" && o.params.type === "satin" && o.params.satin?.densityMm) o.params.satin = { ...o.params.satin, densityMm: Math.min(1.5, Math.round(o.params.satin.densityMm * LOOSEN * 100) / 100) };
         },
       );
-      return "Spacing loosened by 15 percent.";
+      return "Интервал увеличен на 15%.";
     case "delete-tiny":
       actions.setSelection(f.objectIds);
       actions.deleteSelection();
-      return "Tiny shapes removed.";
+      return "Мелкие фигуры удалены.";
     default:
       return "";
   }

@@ -79,8 +79,8 @@ async function decodeRaster(bytes: Uint8Array, mime: string): Promise<DecodedRas
   canvas.width = cw;
   canvas.height = ch;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  if (!ctx) throw new Error("Could not read image pixels (no 2D canvas).");
-  ctx.imageSmoothingQuality = "high";
+  if (!ctx) throw new Error("Не удалось прочитать пиксели (нет canvas 2D).");
+  ctx.imageSmoothingКачество = "high";
   ctx.drawImage(source, 0, 0, cw, ch);
   const px = ctx.getImageData(0, 0, cw, ch);
   return { kind: "raster", image: { width: cw, height: ch, data: px.data }, reference: canvas };
@@ -88,7 +88,7 @@ async function decodeRaster(bytes: Uint8Array, mime: string): Promise<DecodedRas
 
 export async function decodeFile(file: { name: string; bytes: Uint8Array; type?: string }): Promise<DecodedImport> {
   const kind = classifyFile(file.name, file.type);
-  if (!kind) throw new Error(`Can't open "${file.name}". Lilo imports PNG, JPG, WEBP and SVG.`);
+  if (!kind) throw new Error(`Не удалось открыть «${file.name}». Поддерживаются PNG, JPG, WEBP и SVG.`);
   if (kind === "svg") {
     const text = new TextDecoder().decode(file.bytes);
     let reference: HTMLImageElement | null = null;

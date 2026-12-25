@@ -42,7 +42,7 @@ export function targetsFor(kind: ConvKind, name = ""): ConvTarget[] {
 }
 
 export interface ConvOutput {
-  /** File name to save as. */
+  /** Имя файла to save as. */
   name: string;
   target: ConvTarget;
   bytes: Uint8Array;
@@ -79,18 +79,18 @@ export async function convertInput(engine: EngineClient, input: ConvInput, targe
     for (const t of targets) {
       if (t === "svg") {
         if (d.kind === "svg") continue; // it already is one
-        out.push({ name: `${stem}.svg`, target: t, bytes: new TextEncoder().encode(traced.svg), warnings: ["This is the trace of your picture, in its pixel units, in thread colours. It is not a stitch file."] });
+        out.push({ name: `${stem}.svg`, target: t, bytes: new TextEncoder().encode(traced.svg), warnings: ["Это трассировка изображения в пикселях и цветах нитей. Это не файл стежков."] });
         continue;
       }
       const r = await engine.call("exportFormat", traced.design, t, { label });
-      const warnings = [`Digitized with the Auto digitize settings in the editor (${options.colors ?? 6} colours).`, ...r.warnings.map((w) => w.message)];
-      if (!hasColours(t)) warnings.push(`${t.toUpperCase()} files don't store thread colours; only the colour changes are kept.`);
+      const warnings = [`Оцифровано с настройками авто-оцифровки в редакторе (${options.colors ?? 6} цветов).`, ...r.warnings.map((w) => w.message)];
+      if (!hasColours(t)) warnings.push(`${t.toUpperCase()} не хранят цвета нитей — сохраняются только смены цвета.`);
       out.push({ name: `${stem}.${t}`, target: t, bytes: r.bytes, warnings });
     }
     return out;
   }
 
-  throw new Error(`Lilo can't convert "${input.name}". It reads ${READABLE_EXTENSIONS.map((e) => e.toUpperCase()).join(", ")}, PNG, JPG, WEBP and SVG.`);
+  throw new Error(`Lilo не может преобразовать «${input.name}». Поддерживаются ${READABLE_EXTENSIONS.map((e) => e.toUpperCase()).join(", ")}, PNG, JPG, WEBP и SVG.`);
 }
 
 /** Give outputs with the same name distinct ones ("a.pes", "a (2).pes"). */

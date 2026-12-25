@@ -131,7 +131,7 @@ export interface RefImage {
   /** Natural size in px (aspect ratio). */
   w: number;
   h: number;
-  /** Top-left corner in mm. */
+  /** Top-left corner in мм. */
   x: number;
   y: number;
   widthMm: number;
@@ -225,7 +225,7 @@ export interface TraceState {
 }
 
 export const initialState: EditorState = {
-  projectName: "Untitled design",
+  projectName: "Дизайн без названия",
   source: null,
   options: DEFAULT_UI_OPTIONS,
   status: { kind: "idle" },
@@ -697,7 +697,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
     const d = decoded;
     if (!d) return;
     const id = ++runId;
-    set({ status: { kind: "working", stage: "Starting" } });
+    set({ status: { kind: "working", stage: "Запуск" } });
     try {
       const source =
         d.kind === "raster"
@@ -705,10 +705,10 @@ export function createEditorStore(engine: EngineClient): EditorStore {
           : { kind: "svg" as const, text: d.text };
       const result: DigitizeResponse = await engine.digitize(source, toEngineOptions(get().options), (event: StageEvent) => {
         if (id !== runId) return;
-        if (event.stage === "prep") set({ status: { kind: "working", stage: "Preparing image" } });
-        else if (event.stage === "quantize") set((s) => ({ status: { kind: "working", stage: "Matching threads" }, stages: { ...s.stages, quantized: event.image, palette: event.palette } }));
-        else if (event.stage === "trace") set((s) => ({ status: { kind: "working", stage: "Tracing" }, stages: { ...s.stages, imageToMm: event.imageToMm } }));
-        else if (event.stage === "cleanup") set({ status: { kind: "working", stage: "Planning stitches" } });
+        if (event.stage === "prep") set({ status: { kind: "working", stage: "Подготовка изображения" } });
+        else if (event.stage === "quantize") set((s) => ({ status: { kind: "working", stage: "Подбор нитей" }, stages: { ...s.stages, quantized: event.image, palette: event.palette } }));
+        else if (event.stage === "trace") set((s) => ({ status: { kind: "working", stage: "Трассировка" }, stages: { ...s.stages, imageToMm: event.imageToMm } }));
+        else if (event.stage === "cleanup") set({ status: { kind: "working", stage: "Планирование стежков" } });
       });
       if (id !== runId) return;
       resetHistory();
@@ -765,7 +765,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
 
     async importFile(file) {
       const id = ++runId;
-      set({ status: { kind: "working", stage: "Reading file" } });
+      set({ status: { kind: "working", stage: "Чтение файла" } });
       try {
         const d = await decodeFile(file);
         decoded = d;
@@ -787,7 +787,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       const d = get().design;
       if (!d) return;
       const next = normalizeLayers(moveObject(d, from, before)); // a move out of its layer is undone by the layer rule
-      if (next !== d && !sameIds(next.objects, d.objects)) commit("Reorder", (draft) => void (draft.objects = next.objects));
+      if (next !== d && !sameIds(next.objects, d.objects)) commit("Изменить порядок", (draft) => void (draft.objects = next.objects));
     },
     moveObjectBlock(indices, before) {
       const d = get().design;
@@ -797,21 +797,21 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       const rest = d.objects.filter((_, i) => !set.has(i));
       const at = Math.max(0, Math.min(rest.length, before - indices.filter((i) => i < before).length));
       const objects = normalizeLayers({ ...d, objects: [...rest.slice(0, at), ...moving, ...rest.slice(at)] }).objects;
-      if (!sameIds(objects, d.objects)) commit("Reorder", (draft) => void (draft.objects = objects));
+      if (!sameIds(objects, d.objects)) commit("Изменить порядок", (draft) => void (draft.objects = objects));
     },
     reorderGroup(group, before) {
       const d = get().design;
       if (!d) return;
       const next = normalizeLayers(moveGroup(d, group, before));
-      if (next !== d && !sameIds(next.objects, d.objects)) commit("Reorder colour block", (draft) => void (draft.objects = next.objects));
+      if (next !== d && !sameIds(next.objects, d.objects)) commit("Изменить порядок цветового блока", (draft) => void (draft.objects = next.objects));
     },
     toggleObject(id, visible) {
       const d = get().design;
-      if (d) commit(visible ? "Show" : "Hide", (draft) => void (draft.objects = setObjectVisible(d, id, visible).objects));
+      if (d) commit(visible ? "Показать" : "Скрыть", (draft) => void (draft.objects = setObjectVisible(d, id, visible).objects));
     },
     toggleGroup(group, visible) {
       const d = get().design;
-      if (d) commit(visible ? "Show colour block" : "Hide colour block", (draft) => void (draft.objects = setGroupVisible(d, group, visible).objects));
+      if (d) commit(visible ? "Показать цветовой блок" : "Скрыть цветовой блок", (draft) => void (draft.objects = setGroupVisible(d, group, visible).objects));
     },
     async loadDesign(raw, opts = {}) {
       const design = normalizeLayers(raw);
@@ -922,7 +922,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       const nextId = makeIdGen(d0);
       const placed = imp.objects.map((o) => ({ ...o, id: nextId(), layerId: layer.id }));
       commit(
-        `Import ${imp.name}`,
+        `Импорт ${imp.name}`,
         (d) => {
           d.layers = d.layers ?? layers.map((l) => ({ ...l }));
           d.layers.push(layer);
@@ -970,22 +970,22 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       actions.transformObjects(get().selectedIds, m, label, opts);
     },
     nudgeSelection(dx, dy) {
-      actions.transformSelection(translation(dx, dy), "Nudge", { merge: "nudge", mergeWithinMs: 700 });
+      actions.transformSelection(translation(dx, dy), "Сдвиг", { merge: "nudge", mergeWithinMs: 700 });
     },
     flipSelection(axis) {
       const b = selectionBox(get().design, get().selectedIds);
       if (!b) return;
-      actions.transformSelection(axis === "h" ? flipH((b.minX + b.maxX) / 2) : flipV((b.minY + b.maxY) / 2), axis === "h" ? "Flip horizontally" : "Flip vertically");
+      actions.transformSelection(axis === "h" ? flipH((b.minX + b.maxX) / 2) : flipV((b.minY + b.maxY) / 2), axis === "h" ? "Отразить по горизонтали" : "Отразить по вертикали");
     },
     rotateSelection(deg) {
       const b = selectionBox(get().design, get().selectedIds);
       if (!b) return;
-      actions.transformSelection(rotation((deg * Math.PI) / 180, (b.minX + b.maxX) / 2, (b.minY + b.maxY) / 2), "Rotate");
+      actions.transformSelection(rotation((deg * Math.PI) / 180, (b.minX + b.maxX) / 2, (b.minY + b.maxY) / 2), "Повернуть");
     },
     resizeSelection(w, h, opts) {
       const b = selectionBox(get().design, get().selectedIds);
       if (!b || w <= 0 || h <= 0) return;
-      actions.transformSelection(resizeAbout(b, w, h), "Resize", opts);
+      actions.transformSelection(resizeAbout(b, w, h), "Изменить размер", opts);
     },
     duplicateSelection() {
       const d = get().design;
@@ -993,7 +993,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       if (!d || objs.length === 0) return;
       const copies = duplicateObjects(objs, makeIdGen(d));
       commit(
-        "Duplicate",
+        "Дублировать",
         (draft) => {
           // a copied word is its own text block, not more letters of the original
           const remap = new Map<string, string>();
@@ -1016,7 +1016,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
     deleteSelection() {
       const ids = new Set(get().selectedIds);
       if (ids.size === 0) return;
-      commit("Delete", (d) => {
+      commit("Удалить", (d) => {
         const layerLocks = lockedLayerIds(d);
         d.objects = d.objects.filter((o) => !ids.has(o.id) || isObjectLocked(o, layerLocks));
         pruneTextBlocks(d);
@@ -1028,24 +1028,24 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       const lock = !objs.every((o) => o.locked);
       actions.updateObjects(
         objs.map((o) => o.id),
-        lock ? "Lock" : "Unlock",
+        lock ? "Заблокировать" : "Разблокировать",
         (o) => void (o.locked = lock),
       );
     },
     rename(id, name) {
       const n = name.trim();
-      if (n) actions.updateObjects([id], "Rename", (o) => void (o.name = n));
+      if (n) actions.updateObjects([id], "Переименовать", (o) => void (o.name = n));
     },
     setObjectThread(ids, thread) {
       const set = new Set(ids);
-      commit("Change colour", (d) => {
+      commit("Изменить цвет", (d) => {
         ensureThread(d, thread);
         for (const o of d.objects) if (set.has(o.id)) o.threadId = thread.id;
       });
       actions.setThread(thread.id);
     },
     setHoop(hoop) {
-      commit("Change hoop", (d) => void (d.hoop = hoop));
+      commit("Изменить пяльцы", (d) => void (d.hoop = hoop));
     },
     setSewing(patch) {
       const s = get();
@@ -1054,13 +1054,13 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       set((st) => ({ options: { ...st.options, quality: merged.quality, threadWeight: merged.threadWeight, fabric: merged.fabric } }));
       if (!get().design) return null;
       let result: ApplyResult = { updated: 0, kept: 0 };
-      commit("Change sewing setup", (d) => void (result = applySewingSetupTo(d, merged)));
+      commit("Изменить настройки вышивки", (d) => void (result = applySewingSetupTo(d, merged)));
       return result;
     },
     convertSelectionOutline() {
       const objs = selectedObjects();
       if (objs.length === 0) return;
-      commit("Convert outline / fill", (d) => {
+      commit("Преобразовать контур / заливку", (d) => {
         const layerLocks = lockedLayerIds(d);
         d.objects = d.objects.map((o) => {
           if (!objs.some((s) => s.id === o.id) || isObjectLocked(o, layerLocks)) return o;
@@ -1079,7 +1079,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       if (runs.length === 0) return;
       const last = Math.max(...objs.map((o) => d.objects.findIndex((x) => x.id === o.id)));
       commit(
-        "Auto redwork",
+        "Контурная вышивка",
         (draft) => {
           draft.objects.splice(last + 1, 0, ...runs);
         },
@@ -1102,7 +1102,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       }
       if (results.every((r) => r.pieces.length === 1)) return;
       commit(
-        "Knife",
+        "Разрез",
         (draft) => {
           for (const r of results) {
             const i = draft.objects.findIndex((o) => o.id === r.id);
@@ -1119,17 +1119,17 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       if (!d || !target || target.kind !== "fill") return;
       const first = Number(makeIdGen(d)().slice(1));
       const pieces = await engine.shapeOp({ op: "cutHole", object: target, hole, firstId: first });
-      actions.replaceObject(target.id, pieces, "Cut hole");
+      actions.replaceObject(target.id, pieces, "Вырез");
     },
     mergeColours(fromThreadId, to) {
-      commit("Merge colours", (d) => {
+      commit("Объединить цвета", (d) => {
         ensureThread(d, to);
         for (const o of d.objects) if (o.threadId === fromThreadId) o.threadId = to.id;
         if (!d.objects.some((o) => o.threadId === fromThreadId)) d.threads = d.threads.filter((t) => t.id !== fromThreadId);
       });
     },
     groupByColour() {
-      commit("Group by colour", (d) => {
+      commit("Сгруппировать по цвету", (d) => {
         const order: string[] = [];
         for (const o of d.objects) if (!order.includes(o.threadId)) order.push(o.threadId);
         d.objects = order.flatMap((t) => d.objects.filter((o) => o.threadId === t));
@@ -1181,21 +1181,21 @@ export function createEditorStore(engine: EngineClient): EditorStore {
           };
       if (group.sources.length === 0) return;
       let ids: string[] = [];
-      commit("Map to path", (draft2) => {
+      commit("Разместить по пути", (draft2) => {
         ids = applyMapGroup(draft2, groupId, group, idGen, draft.groupId ? [] : [...draft.sourceIds, ...(draft.pathId ? [draft.pathId] : [])]);
       });
       setSel(ids);
       set({ mapDraft: null, mode: "none" });
     },
     detachMap(groupId) {
-      commit("Detach from path", (d) => detachMapGroup(d, groupId));
+      commit("Отвязать от пути", (d) => detachMapGroup(d, groupId));
       set({ mapDraft: null });
     },
 
     async addRefImage(file) {
       const d = await decodeFile(file);
       const src = d.reference;
-      if (!src) throw new Error("Could not read that image.");
+      if (!src) throw new Error("Не удалось прочитать это изображение.");
       const w = "naturalWidth" in src ? src.naturalWidth || src.width : src.width;
       const h = "naturalHeight" in src ? src.naturalHeight || src.height : src.height;
       const widthMm = 60;
@@ -1207,26 +1207,26 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       assets.set(id, { bytes: file.bytes, mime, src });
       assetVersion++;
       const meta: DesignImage = { id, name: file.name, mime, w, h, x: -widthMm / 2, y: -heightMm / 2, widthMm, opacity: 0.6, locked: false, visible: true };
-      commit("Add reference image", (dd) => void (dd.images = [...(dd.images ?? []), meta]), { noPlan: true });
+      commit("Добавить эталонное изображение", (dd) => void (dd.images = [...(dd.images ?? []), meta]), { noPlan: true });
       set({ selectedImageId: id });
     },
     updateRefImage(id, patch) {
       const keys = Object.keys(patch);
       const label = keys.includes("opacity")
-        ? "Image opacity"
+        ? "Прозрачность изображения"
         : keys.includes("widthMm")
-          ? "Resize image"
+          ? "Размер изображения"
           : keys.includes("x") || keys.includes("y")
-            ? "Move image"
+            ? "Переместить изображение"
             : keys.includes("visible")
               ? patch.visible
-                ? "Show image"
-                : "Hide image"
+                ? "Показать изображение"
+                : "Скрыть изображение"
               : keys.includes("locked")
                 ? patch.locked
-                  ? "Lock image"
-                  : "Unlock image"
-                : "Edit image";
+                  ? "Заблокировать изображение"
+                  : "Разблокировать изображение"
+                : "Редактировать изображение";
       // `src` and `id` aren't placement; everything else is
       const { name, w, h, x, y, widthMm, opacity, locked, visible } = patch;
       const changes = { name, w, h, x, y, widthMm, opacity, locked, visible };
@@ -1242,7 +1242,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
     },
     moveRefImage(id, dir) {
       commit(
-        dir > 0 ? "Bring image forward" : "Send image back",
+        dir > 0 ? "Поднять изображение" : "Опустить изображение",
         (d) => {
           const list = d.images;
           if (!list) return;
@@ -1255,7 +1255,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       );
     },
     removeRefImage(id) {
-      commit("Remove reference image", (d) => void (d.images = (d.images ?? []).filter((r) => r.id !== id)), { noPlan: true });
+      commit("Удалить эталонное изображение", (d) => void (d.images = (d.images ?? []).filter((r) => r.id !== id)), { noPlan: true });
     },
     setStitchSettings: (patch) => set((s) => ({ stitchSettings: { ...s.stitchSettings, ...patch } })),
     stitchRegions(ids) {
@@ -1273,7 +1273,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       const olds = made.map((m) => (s.regionObjects[m.regionId] ?? []).filter((id) => have.has(id)));
       const redo = olds.some((o) => o.length > 0);
       commit(
-        redo ? (wanted.length === 1 ? "Restitch region" : `Restitch ${wanted.length} regions`) : wanted.length === 1 ? "Stitch region" : `Stitch ${wanted.length} regions`,
+        redo ? (wanted.length === 1 ? "Перевыстегать область" : `Перевыстегать ${wanted.length} областей`) : wanted.length === 1 ? "Вышить область" : `Вышить ${wanted.length} областей`,
         (d) => {
           made.forEach((m, i) => {
             ensureThread(d, m.thread);
@@ -1299,7 +1299,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
     clearStitches() {
       if ((get().design?.objects.length ?? 0) === 0) return;
       commit(
-        "Clear all stitches",
+        "Очистить все стежки",
         (d) => {
           d.objects = [];
           delete d.textBlocks;
@@ -1324,7 +1324,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       const activeAt = layers.findIndex((l) => l.id === get().activeLayerId);
       const at = activeAt >= 0 ? activeAt + 1 : layers.length; // above the active layer, else on top
       commit(
-        kind === "stitch" ? "New stitch layer" : "New picture layer",
+        kind === "stitch" ? "Новый слой стежков" : "Новый слой изображений",
         (dd) => {
           dd.layers = dd.layers ?? layers.map((l) => ({ ...l }));
           dd.layers.splice(at, 0, layer);
@@ -1336,7 +1336,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
     },
     deleteLayer(id) {
       commit(
-        "Delete layer",
+        "Удалить слой",
         (d) => {
           if (!d.layers?.some((l) => l.id === id)) return;
           d.layers = d.layers.filter((l) => l.id !== id);
@@ -1350,18 +1350,18 @@ export function createEditorStore(engine: EngineClient): EditorStore {
     renameLayer(id, name) {
       const n = name.trim();
       if (!n) return;
-      commit("Rename layer", (d) => void (d.layers?.find((l) => l.id === id) && (d.layers.find((l) => l.id === id)!.name = n)), { noPlan: true });
+      commit("Переименовать слой", (d) => void (d.layers?.find((l) => l.id === id) && (d.layers.find((l) => l.id === id)!.name = n)), { noPlan: true });
     },
     setLayerVisible(id, visible) {
       const kind = get().design?.layers?.find((l) => l.id === id)?.kind;
-      commit(visible ? "Show layer" : "Hide layer", (d) => void (d.layers?.find((l) => l.id === id) && (d.layers.find((l) => l.id === id)!.visible = visible)), {
+      commit(visible ? "Показать слой" : "Скрыть слой", (d) => void (d.layers?.find((l) => l.id === id) && (d.layers.find((l) => l.id === id)!.visible = visible)), {
         noPlan: kind === "picture",
         select: visible ? undefined : () => selectionOutside(id),
       });
       if (!visible) dropImageSelection(id);
     },
     setLayerLocked(id, locked) {
-      commit(locked ? "Lock layer" : "Unlock layer", (d) => void (d.layers?.find((l) => l.id === id) && (d.layers.find((l) => l.id === id)!.locked = locked)), {
+      commit(locked ? "Заблокировать слой" : "Разблокировать слой", (d) => void (d.layers?.find((l) => l.id === id) && (d.layers.find((l) => l.id === id)!.locked = locked)), {
         noPlan: true,
         select: locked ? () => selectionOutside(id) : undefined,
       });
@@ -1370,7 +1370,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
     setLayerOpacity(id, opacity) {
       const v = Math.min(1, Math.max(0, opacity));
       commit(
-        "Layer opacity",
+        "Прозрачность слоя",
         (d) => {
           const l = d.layers?.find((x) => x.id === id);
           if (l && l.kind === "picture") l.opacity = v;
@@ -1389,7 +1389,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       const [moved] = layers.splice(from, 1);
       layers.splice(target, 0, moved);
       const next = normalizeLayers({ ...d, layers });
-      commit("Move layer", (dd) => {
+      commit("Переместить слой", (dd) => {
         dd.layers = next.layers;
         dd.objects = next.objects;
         if (next.images) dd.images = next.images;
@@ -1403,7 +1403,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       const top = layers[i];
       const below = layers[i - 1];
       if (top.kind !== below.kind) return;
-      commit("Merge layer down", (dd) => {
+      commit("Объединить слой с нижним", (dd) => {
         for (const o of dd.objects) {
           if (o.layerId !== top.id) continue;
           o.layerId = below.id;
@@ -1427,7 +1427,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       const d = get().design;
       if (!d || d.layers?.find((l) => l.id === layerId)?.kind !== "stitch") return;
       const want = new Set(ids);
-      commit("Move to layer", (dd) => {
+      commit("Переместить на слой", (dd) => {
         const moving = dd.objects.filter((o) => want.has(o.id));
         if (moving.length === 0) return;
         const rest = dd.objects.filter((o) => !want.has(o.id));
@@ -1452,7 +1452,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       const d = get().design;
       if (!d || d.layers?.find((l) => l.id === layerId)?.kind !== "picture") return;
       commit(
-        "Move picture to layer",
+        "Переместить изображение на слой",
         (dd) => {
           const list = dd.images ?? [];
           const m = list.find((x) => x.id === imageId);

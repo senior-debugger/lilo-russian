@@ -1,7 +1,7 @@
 {
  "version": 1,
  "compiled": "2026-10-03",
- "note": "Sewing areas (what the needle can reach), in mm, width x height as the hoop sits in the machine. 'verified' means the manufacturer page named in 'sources' stated the size on the compile date; everything else is UNVERIFIED. The clamp side is a drawing hint for every hoop (UNVERIFIED). Brother, Janome, Bernina and the other names belong to their owners; Lilo is not affiliated.",
+ "note": "Зоны вышивки (куда дотягивается игла), в мм, ширина × высота, как пяльцы стоят в машине. «verified» — на странице производителя из «sources» на дату сборки указан этот размер; остальное — НЕ ПРОВЕРЕНО. Сторона зажима — подсказка для рисунка (НЕ ПРОВЕРЕНО). Brother, Janome, Bernina и другие названия принадлежат правообладателям; Lilo с ними не связан.",
  "sources": {
   "brother-usa": {
    "title": "Brother USA product pages (Maximum Embroidery Area / Hoops spec rows): PE550D, PE800, PE900, SE600, SE625, SE1900, SE2000, NQ1700E, NQ3600D, NQ3700D, VM5100, VM6200D, PR670E, PR680W, PR1050X, PR1055X, PRS100",

@@ -6,7 +6,7 @@ import { Hint, HintScope, hintIdFor, sectionHintId, useHintScope } from "../guid
 
 export function HelpTip({ text }: { text: string }) {
   return (
-    <span className="help-tip" title={text} role="img" aria-label={`Help: ${text}`} tabIndex={0}>
+    <span className="help-tip" title={text} role="img" aria-label={`Справка: ${text}`} tabIndex={0}>
       ?
     </span>
   );
@@ -38,7 +38,7 @@ export function Tip({ hid, help, what }: { hid: string | null; help?: string; wh
 /** Hint for a satin density (same-side spacing): a leg every density / 2 mm, so 20 / density legs per cm. */
 export function satinHint(densityMm: number): string {
   if (!(densityMm > 0)) return "";
-  return `≈ ${Math.round(20 / densityMm)} stitches/cm along the column`;
+  return `≈ ${Math.round(20 / densityMm)} стежков/см вдоль колонки`;
 }
 
 /** Hint for a fill row spacing: 10 / spacing rows per cm. */
@@ -86,7 +86,7 @@ export function Field({ label, value, min, max, step, onChange, onDone, help, hi
     <div className="field-line" data-safe={safeStatus}>
       <label htmlFor={id} className="field-label">
         {label}
-        {safeStatus && <span className="safe-dot" data-status={safeStatus === "ok" ? "ok" : "warn"} role="img" aria-label={safeStatus === "ok" ? "In the safe range" : "Outside the safe range"} />}
+        {safeStatus && <span className="safe-dot" data-status={safeStatus === "ok" ? "ok" : "warn"} role="img" aria-label={safeStatus === "ok" ? "В безопасном диапазоне" : "Вне безопасного диапазона"} />}
         <Tip hid={hintId} help={help} what={hid === "pattern.setting" ? help : undefined} />
       </label>
       {(() => {

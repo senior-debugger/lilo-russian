@@ -45,7 +45,7 @@ export function ShelfPanel() {
   const exportJson = () =>
     guard(async () => {
       const saved = await getPlatform().saveFile("my-threads.json", new TextEncoder().encode(exportShelf(shelf)));
-      if (saved) setNote({ kind: "ok", text: `Saved ${saved}` });
+      if (saved) setNote({ kind: "ok", text: `Сохранено: ${saved}` });
     });
   const importJson = () =>
     guard(async () => {
@@ -53,12 +53,12 @@ export function ShelfPanel() {
       if (!f) return;
       const incoming = importShelf(new TextDecoder().decode(f.bytes));
       await updateShelf((s) => mergeShelves(s, incoming));
-      setNote({ kind: "ok", text: `Added ${incoming.entries.length} spool${incoming.entries.length === 1 ? "" : "s"} from ${f.name}.` });
+      setNote({ kind: "ok", text: `Добавлено катушек: ${incoming.entries.length} из ${f.name}.` });
     });
 
   return (
-    <div className="shelf" aria-label="My Threads">
-      <p className="muted small">The spools you own. Auto digitize can match colours to these first.</p>
+    <div className="shelf" aria-label="Мои нити">
+      <p className="muted small">Ваши катушки. Авто-оцифровка может подбирать цвета по ним.</p>
       {error && (
         <p className="error small" role="alert">
           {error}
@@ -67,27 +67,27 @@ export function ShelfPanel() {
       {recovery && (
         <div className="button-row">
           <button className="primary" onClick={() => void restoreShelfBackup().catch((e) => setNote({ kind: "error", text: msg(e) }))}>
-            Restore the previous copy
+            Восстановить предыдущую копию
           </button>
-          <button onClick={startShelfEmpty}>Start with an empty shelf</button>
+          <button onClick={startShelfEmpty}>Начать с пустой полки</button>
         </div>
       )}
 
-      <Section title="Add from the catalogue" help="Search every brand by code or name, for example “madeira 1000” or “navy”." id="shelf-catalogue">
+      <Section title="Добавить из каталога" help="Поиск по бренду, коду или названию, напр. «madeira 1000» или «navy»." id="shelf-catalogue">
         <CatalogueAdd onNote={setNote} />
       </Section>
-      <Section title="Add a spool by photo" help="Photograph the label on the spool. Lilo reads the text and suggests which thread it is; you confirm." open={false} id="shelf-photo">
+      <Section title="Добавить катушку по фото" help="Сфотографируйте этикетку. Lilo распознает текст и предложит нить — подтвердите." open={false} id="shelf-photo">
         <PhotoAdd onNote={setNote} />
       </Section>
-      <Section title="Add by hand" help="For a thread that is not in the catalogue: pick its colour yourself." open={false} id="shelf-manual">
+      <Section title="Добавить вручную" help="Если нити нет в каталоге — укажите цвет сами." open={false} id="shelf-manual">
         <ManualAdd onNote={setNote} />
       </Section>
 
       <h2 className="spaced">
-        On my shelf <span className="muted">({shelf.entries.length})</span>
+        На полке <span className="muted">({shelf.entries.length})</span>
       </h2>
-      {shelf.entries.length === 0 && <p className="muted small">Nothing yet. Add a spool above.</p>}
-      <ul className="shelf-list" aria-label="Spools on my shelf">
+      {shelf.entries.length === 0 && <p className="muted small">Пока пусто. Добавьте катушку выше.</p>}
+      <ul className="shelf-list" aria-label="Катушки на полке">
         {shelf.entries.map((e) => {
           const key = shelfKey(e);
           return (
@@ -97,8 +97,8 @@ export function ShelfPanel() {
                 <strong>{label(e)}</strong> <span className="muted">{e.name === `${e.brand} ${e.code}` ? "" : e.name}</span>
                 <input
                   className="shelf-notes"
-                  aria-label={`Notes for ${label(e)}`}
-                  placeholder="Notes"
+                  aria-label={`Заметки: ${label(e)}`}
+                  placeholder="Заметки"
                   defaultValue={e.notes ?? ""}
                   onBlur={(ev) => {
                     if (ev.target.value !== (e.notes ?? "")) void updateShelf((s) => updateEntry(s, key, { notes: ev.target.value }));
@@ -107,12 +107,12 @@ export function ShelfPanel() {
                 />
               </div>
               <label className="shelf-qty">
-                <span className="sr-only">Quantity of {label(e)}</span>
+                <span className="sr-only">Количество: {label(e)}</span>
                 <input
                   type="number"
                   min={0}
                   step={1}
-                  aria-label={`Quantity of ${label(e)}`}
+                  aria-label={`Количество: ${label(e)}`}
                   value={e.qty ?? 1}
                   onChange={(ev) => {
                     const q = Number(ev.target.value);
@@ -120,7 +120,7 @@ export function ShelfPanel() {
                   }}
                 />
               </label>
-              <button className="icon" aria-label={`Remove ${label(e)}`} title="Remove from my shelf" onClick={() => void updateShelf((s) => removeEntry(s, key))}>
+              <button className="icon" aria-label={`Удалить ${label(e)}`} title="Убрать с полки" onClick={() => void updateShelf((s) => removeEntry(s, key))}>
                 ✕
               </button>
             </li>
@@ -129,9 +129,9 @@ export function ShelfPanel() {
       </ul>
 
       <div className="button-row">
-        <button onClick={() => void importJson()}>Import JSON…</button>
+        <button onClick={() => void importJson()}>Импорт JSON…</button>
         <button onClick={() => void exportJson()} disabled={shelf.entries.length === 0}>
-          Export JSON…
+          Экспорт JSON…
         </button>
         <Hint id="threads.backup" />
         <Hint id="threads.quantity" />
@@ -169,19 +169,19 @@ function CatalogueAdd({ onNote }: { onNote: (n: Note) => void }) {
   return (
     <div className="shelf-add">
       <div className="with-hint">
-        <input type="search" aria-label="Search the catalogue to add a spool" placeholder="Brand, code or name" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input type="search" aria-label="Поиск в каталоге" placeholder="Бренд, код или название" value={query} onChange={(e) => setQuery(e.target.value)} />
         <Hint id="threads.search" />
       </div>
       {hits?.length === 0 && (
         <p className="muted small">
-          Not in the catalogue.{" "}
+          Нет в каталоге.{" "}
           <button className="link-button" onClick={() => void getPlatform().openUrl(brandChartUrl(query.trim().split(/\s+/)[0], undefined, undefined))}>
-            Search online
+            Искать в интернете
           </button>{" "}
-          or add it by hand.
+          или добавьте вручную.
         </p>
       )}
-      <ul className="shelf-hits" aria-label="Catalogue results">
+      <ul className="shelf-hits" aria-label="Результаты каталога">
         {(hits ?? []).map((t) => {
           const owned = have.has(shelfKey(t));
           return (
@@ -191,12 +191,12 @@ function CatalogueAdd({ onNote }: { onNote: (n: Note) => void }) {
                 <strong>{label(t)}</strong> <span className="muted">{t.name}</span>
               </div>
               <button
-                aria-label={`Add ${label(t)}`}
+                aria-label={`Добавить ${label(t)}`}
                 onClick={() =>
-                  void updateShelf((s) => addFromCatalogue(s, t, { qty: 1 })).then(() => onNote({ kind: "ok", text: `${label(t)} ${owned ? "quantity raised" : "added to My Threads"}.` }))
+                  void updateShelf((s) => addFromCatalogue(s, t, { qty: 1 })).then(() => onNote({ kind: "ok", text: `${label(t)} ${owned ? "— количество увеличено" : "добавлено на полку"}.` }))
                 }
               >
-                {owned ? "+1" : "Add"}
+                {owned ? "+1" : "Добавить"}
               </button>
             </li>
           );
@@ -221,7 +221,7 @@ function ManualAdd({ onNote, initial }: { onNote: (n: Note) => void; initial?: {
     setError(null);
     try {
       await updateShelf((s) => addEntry(s, { brand, line, code, name, hex, qty, notes, source: "manual" }));
-      onNote({ kind: "ok", text: `${label({ brand, code })} added to My Threads.` });
+      onNote({ kind: "ok", text: `${label({ brand, code })} добавлено на полку.` });
       setCode("");
       setName("");
       setNotes("");
@@ -239,8 +239,8 @@ function ManualAdd({ onNote, initial }: { onNote: (n: Note) => void; initial?: {
       }}
     >
       <label className="field-line">
-        <span className="field-label">Brand</span>
-        <input list="shelf-brands" aria-label="Brand" value={brand} onChange={(e) => setBrand(e.target.value)} />
+        <span className="field-label">Бренд</span>
+        <input list="shelf-brands" aria-label="Бренд" value={brand} onChange={(e) => setBrand(e.target.value)} />
       </label>
       <datalist id="shelf-brands">
         {brands.map((b) => (
@@ -248,29 +248,29 @@ function ManualAdd({ onNote, initial }: { onNote: (n: Note) => void; initial?: {
         ))}
       </datalist>
       <label className="field-line">
-        <span className="field-label">Line</span>
-        <input aria-label="Line" placeholder="optional" value={line} onChange={(e) => setLine(e.target.value)} />
+        <span className="field-label">Линия</span>
+        <input aria-label="Линия" placeholder="необязательно" value={line} onChange={(e) => setLine(e.target.value)} />
       </label>
       <label className="field-line">
-        <span className="field-label">Code</span>
-        <input aria-label="Code" value={code} onChange={(e) => setCode(e.target.value)} />
+        <span className="field-label">Код</span>
+        <input aria-label="Код" value={code} onChange={(e) => setCode(e.target.value)} />
       </label>
       <label className="field-line">
-        <span className="field-label">Name</span>
-        <input aria-label="Name" placeholder="optional" value={name} onChange={(e) => setName(e.target.value)} />
+        <span className="field-label">Имя</span>
+        <input aria-label="Имя" placeholder="необязательно" value={name} onChange={(e) => setName(e.target.value)} />
       </label>
       <label className="field-line">
-        <span className="field-label">Colour</span>
-        <input type="color" aria-label="Colour" value={hex} onChange={(e) => setHex(e.target.value)} />
+        <span className="field-label">Цвет</span>
+        <input type="color" aria-label="Цвет" value={hex} onChange={(e) => setHex(e.target.value)} />
         <code className="muted small">{hex}</code>
       </label>
       <label className="field-line">
-        <span className="field-label">How many</span>
-        <input type="number" min={0} step={1} aria-label="How many" value={qty} onChange={(e) => setQty(Math.max(0, Math.round(Number(e.target.value) || 0)))} />
+        <span className="field-label">Сколько</span>
+        <input type="number" min={0} step={1} aria-label="Сколько" value={qty} onChange={(e) => setQty(Math.max(0, Math.round(Number(e.target.value) || 0)))} />
       </label>
       <label className="field-line">
-        <span className="field-label">Notes</span>
-        <input aria-label="Notes" value={notes} onChange={(e) => setNotes(e.target.value)} />
+        <span className="field-label">Заметки</span>
+        <input aria-label="Заметки" value={notes} onChange={(e) => setNotes(e.target.value)} />
       </label>
       {error && (
         <p className="error small" role="alert">
@@ -278,7 +278,7 @@ function ManualAdd({ onNote, initial }: { onNote: (n: Note) => void; initial?: {
         </p>
       )}
       <button type="submit" className="primary">
-        Add to My Threads
+        Добавить на полку
       </button>
     </form>
   );
@@ -317,7 +317,7 @@ export function PhotoAdd({ onNote }: { onNote: (n: Note) => void }) {
       setState({ kind: "done", name, preview: preview.current, text: lines.map((l) => l.text), candidates });
     } catch (e) {
       const m = msg(e);
-      setState({ kind: "error", text: m.startsWith("unsupported") ? "Reading a label from a photo needs the Lilo desktop app on a Mac. You can still add the spool by code or by hand." : `Could not read that photo: ${m}` });
+      setState({ kind: "error", text: m.startsWith("unsupported") ? "Чтение этикетки с фото доступно в настольном приложении Lilo на Mac. Катушку можно добавить по коду или вручную." : `Не удалось прочитать фото: ${m}` });
     }
   };
 
@@ -356,12 +356,12 @@ export function PhotoAdd({ onNote }: { onNote: (n: Note) => void }) {
         if (f) void f.arrayBuffer().then((b) => read(f.name, new Uint8Array(b)));
       }}
     >
-      <button onClick={() => void pickFile()}>Choose a photo…</button>
-      <span className="muted small"> or drop one here</span>
+      <button onClick={() => void pickFile()}>Выбрать фото…</button>
+      <span className="muted small"> или перетащите сюда</span>
 
       {state.kind === "reading" && (
         <p className="muted small" role="status">
-          Reading {state.name}…
+          Чтение {state.name}…
         </p>
       )}
       {state.kind === "error" && (
@@ -371,15 +371,15 @@ export function PhotoAdd({ onNote }: { onNote: (n: Note) => void }) {
       )}
       {state.kind === "done" && (
         <div className="photo-result">
-          <img src={state.preview} alt={`Photo of ${state.name}`} className="photo-thumb" />
+          <img src={state.preview} alt={`Фото ${state.name}`} className="photo-thumb" />
           {state.candidates.length === 0 ? (
             <p className="muted small" role="status">
-              Nothing that looks like a thread code was found. Add it by code or by hand.
+              Код нити не распознан. Добавьте по коду или вручную.
             </p>
           ) : (
             <>
               <p className="small" id="candidates-label">
-                Which one is it?
+                Какая это нить?
               </p>
               <ul className="candidates" role="radiogroup" aria-labelledby="candidates-label">
                 {state.candidates.map((c, i) => (
@@ -390,7 +390,7 @@ export function PhotoAdd({ onNote }: { onNote: (n: Note) => void }) {
                         {c.entry ? "" : "?"}
                       </span>
                       <span className="shelf-text">
-                        <strong>{c.brand ? label({ brand: c.brand, line: c.line, code: c.code }) : `Code ${c.code}`}</strong> <span className="muted">{c.entry?.name ?? "not in the catalogue"}</span>
+                        <strong>{c.brand ? label({ brand: c.brand, line: c.line, code: c.code }) : `Код ${c.code}`}</strong> <span className="muted">{c.entry?.name ?? "нет в каталоге"}</span>
                       </span>
                       <span className="muted small">{Math.round(c.confidence * 100)}%</span>
                     </label>
@@ -398,17 +398,17 @@ export function PhotoAdd({ onNote }: { onNote: (n: Note) => void }) {
                 ))}
               </ul>
               <label className="field-line">
-                <span className="field-label">How many</span>
-                <input type="number" min={0} step={1} aria-label="How many spools" value={qty} onChange={(e) => setQty(Math.max(0, Math.round(Number(e.target.value) || 0)))} />
+                <span className="field-label">Сколько</span>
+                <input type="number" min={0} step={1} aria-label="Сколько катушек" value={qty} onChange={(e) => setQty(Math.max(0, Math.round(Number(e.target.value) || 0)))} />
               </label>
               <button className="primary" onClick={() => void confirm(state.candidates[chosen])}>
-                {state.candidates[chosen]?.entry ? "Add this spool" : "Pick its colour…"}
+                {state.candidates[chosen]?.entry ? "Добавить катушку" : "Выбрать цвет…"}
               </button>
             </>
           )}
           <details className="small">
-            <summary>Text found on the label</summary>
-            <p className="muted">{state.text.join(" · ") || "(none)"}</p>
+            <summary>Текст на этикетке</summary>
+            <p className="muted">{state.text.join(" · ") || "(пусто)"}</p>
           </details>
         </div>
       )}

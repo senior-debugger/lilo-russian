@@ -63,23 +63,23 @@ export function SettingsPage() {
     <div className="page">
       {error && <ErrorNote>{error}</ErrorNote>}
 
-      <Section title="Local transfers">
+      <Section title="Локальные передачи">
         <p>
-          Use Machines to find a supported Brother Wi-Fi machine, then open
-          Send to send a design from this computer. No account is required.
+          На странице «Машины» найдите Brother по Wi‑Fi, затем на «Отправка» передайте
+          дизайн с этого компьютера. Аккаунт не нужен.
         </p>
         <dl className="kv">
-          <dt>Local service</dt>
+          <dt>Локальный сервис</dt>
           <dd>
             {health.serverRunning ? (
-              <Pill tone="ok">running</Pill>
+              <Pill tone="ok">работает</Pill>
             ) : (
               <Pill tone="err">
-                stopped{health.serverError ? ` — ${health.serverError}` : ""}
+                остановлен{health.serverError ? ` — ${health.serverError}` : ""}
               </Pill>
             )}
           </dd>
-          <dt>Version</dt>
+          <dt>Версия</dt>
           <dd>{health.version}</dd>
         </dl>
       </Section>
@@ -87,12 +87,12 @@ export function SettingsPage() {
       <UpdatesSection version={health.version} />
 
       <details>
-        <summary>Advanced connection settings</summary>
-        <p className="dim">Local API: http://127.0.0.1:{health.port}</p>
-        <Section title="Manual pairing token">
+        <summary>Расширенные настройки подключения</summary>
+        <p className="dim">Локальный API: http://127.0.0.1:{health.port}</p>
+        <Section title="Токен сопряжения вручную">
           <p className="dim">
-            For integrations that cannot use the approval flow, this token
-            grants access to your machines. Keep it private.
+            Для интеграций без диалога сопряжения этот токен даёт доступ к машинам.
+            Храните его в секрете.
           </p>
           <div className="token-row">
             <code className="token">
@@ -100,22 +100,22 @@ export function SettingsPage() {
                 ? tokenVisible
                   ? settings.apiToken
                   : "•".repeat(32)
-                : "loading…"}
+                : "загрузка…"}
             </code>
             <button onClick={() => setTokenVisible((v) => !v)}>
-              {tokenVisible ? "Hide" : "Show"}
+              {tokenVisible ? "Скрыть" : "Показать"}
             </button>
             <button onClick={copyToken} disabled={!settings}>
-              {copied ? "Copied!" : "Copy"}
+              {copied ? "Скопировано!" : "Копировать"}
             </button>
           </div>
         </Section>
 
-        <Section title="Allowed web origins">
+        <Section title="Разрешённые веб-источники">
           <p className="dim">
-            Browser pages may only call the bridge from these origins (one per
-            line, e.g. <code>https://example.com</code>). This app and the Vite dev
-            server are always allowed.
+            Страницы браузера могут обращаться к мосту только с этих источников (по одному
+            в строке, напр. <code>https://example.com</code>). Это приложение и dev‑сервер Vite
+            всегда разрешены.
           </p>
           <textarea
             rows={4}
@@ -126,7 +126,7 @@ export function SettingsPage() {
           />
           <div>
             <button className="primary" onClick={saveOrigins}>
-              {saveState === "saved" ? "Saved ✓" : "Save origins"}
+              {saveState === "saved" ? "Сохранено ✓" : "Сохранить источники"}
             </button>
           </div>
         </Section>

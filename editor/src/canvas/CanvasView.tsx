@@ -549,7 +549,7 @@ export function CanvasView({ onOpen }: { onOpen: () => void }) {
             <input type="checkbox" checked={jumps} onChange={(e) => actions.setView({ jumps: e.target.checked })} /> Jumps <Hint id="view.jumps" />
           </label>
         </div>
-        <div className="hud-group" role="group" aria-label="Zoom">
+        <div className="hud-group" role="group" aria-label="Масштаб">
           <button onClick={() => zoomBy(1 / 1.25)} aria-label="Zoom out">
             −
           </button>
@@ -558,7 +558,7 @@ export function CanvasView({ onOpen }: { onOpen: () => void }) {
             +
           </button>
           <button onClick={fit}>Fit</button>
-          <button onClick={() => void actualSize()} title="Show the design at its real size on this screen (⌘0)" aria-label="Actual size">
+          <button onClick={() => void actualSize()} title="Показать дизайн в натуральную величину на этом экране (⌘0)" aria-label="Натуральный размер">
             1:1
           </button>
         </div>

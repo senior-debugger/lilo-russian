@@ -18,11 +18,11 @@ const fmt = (n: number) => String(Math.round(n * 10) / 10);
 export function heightWarning(font: { kind: "builtin"; entry: FontIndexEntry } | { kind: "custom"; name: string }, heightMm: number, threadWeight: 40 | 60 = 40): string | null {
   if (font.kind === "custom") {
     const min = minLetterHeightFor(threadWeight);
-    return heightMm < min ? `Custom fonts sew best above ${min} mm. Try a built-in font.` : null;
+    return heightMm < min ? `Свои шрифты лучше от ${min} мм. Попробуйте встроенный.` : null;
   }
   const { minHeightMm, maxHeightMm, name } = font.entry;
-  if (heightMm < minHeightMm) return `${name} is designed for ${fmt(minHeightMm)}-${fmt(maxHeightMm)} mm letters. At ${fmt(heightMm)} mm it will sew poorly. Try a smaller font.`;
-  if (heightMm > maxHeightMm) return `${name} is designed for ${fmt(minHeightMm)}-${fmt(maxHeightMm)} mm letters. At ${fmt(heightMm)} mm it will look sparse.`;
+  if (heightMm < minHeightMm) return `${name} рассчитан на ${fmt(minHeightMm)}–${fmt(maxHeightMm)} мм. При ${fmt(heightMm)} мм шить будет плохо. Попробуйте меньший шрифт.`;
+  if (heightMm > maxHeightMm) return `${name} рассчитан на ${fmt(minHeightMm)}–${fmt(maxHeightMm)} мм. При ${fmt(heightMm)} мм будет слишком редко.`;
   return null;
 }
 
@@ -104,7 +104,7 @@ export function TextPanel({ services = defaultServices }: { services?: Lettering
       const added = await services.addCustom({ name: f.name, bytes });
       setCustom(await services.listCustom());
       setFont({ kind: "custom", key: added.key });
-      if (added.faces > 1) setMessage({ kind: "info", text: `${f.name} holds ${added.faces} fonts; using the first (${added.name}).` });
+      if (added.faces > 1) setMessage({ kind: "info", text: `В ${f.name} ${added.faces} шрифт(ов); используется первый (${added.name}).` });
     } catch (e) {
       setMessage({ kind: "error", text: e instanceof Error ? e.message : String(e) });
     }
@@ -121,7 +121,7 @@ export function TextPanel({ services = defaultServices }: { services?: Lettering
       const onPath = curveGuide({ mode: curveMode, radiusMm: curveRadius });
       const r = await services.layout({ text, font, heightMm: height, letterSpacingMm: spacing, lineSpacing, align: onPath ? "center" : align, onPath, threadId: thread.id, idPrefix: group, sewing: { quality: sewing.quality, threadWeight: sewing.threadWeight } });
       if (r.objects.length === 0) {
-        setMessage({ kind: "error", text: r.warnings[0]?.message ?? "Nothing to stitch." });
+        setMessage({ kind: "error", text: r.warnings[0]?.message ?? "Нечего вышивать." });
         return;
       }
       const block = { id: group, text, fontId, heightMm: height, letterSpacingMm: spacing, lineSpacing, align, ...(onPath ? { path: onPath } : {}) };
@@ -137,16 +137,16 @@ export function TextPanel({ services = defaultServices }: { services?: Lettering
   };
 
   return (
-    <aside className="panel panel-left panel-text" aria-label="Text" data-tour="settings-panel">
-      <h2>{editing ? "Edit text" : "Text"}</h2>
-      {!editing && <p className="muted small">{anchor ? "New text goes where you clicked." : "Click the canvas to place text, or just add it."}</p>}
+    <aside className="panel panel-left panel-text" aria-label="Текст" data-tour="settings-panel">
+      <h2>{editing ? "Редактировать текст" : "Текст"}</h2>
+      {!editing && <p className="muted small">{anchor ? "Новый текст появится там, где вы щёлкнули." : "Щёлкните по холсту, чтобы разместить текст, или просто добавьте его."}</p>}
       {editing && (
         <>
           <DimensionsSection />
           <div className="field">
             <button className="colour-current" onClick={() => setPickColour((v) => !v)} aria-expanded={pickColour}>
               <span className="swatch" style={{ background: design?.threads.find((t) => t.id === design.objects.find((o) => o.sourceText?.group === editing.id)?.threadId)?.hex }} aria-hidden="true" />
-              <span>Text colour</span>
+              <span>Цвет текста</span>
             </button>
             {pickColour && (
               <ThreadPicker
@@ -162,23 +162,23 @@ export function TextPanel({ services = defaultServices }: { services?: Lettering
 
       <label className="field" data-tour="text-input">
         <span className="field-row">
-          Text <Hint id="text.text" />
+          Текст <Hint id="text.text" />
         </span>
-        <textarea aria-label="Text to stitch" rows={3} value={text} onChange={(e) => setText(e.target.value)} />
+        <textarea aria-label="Текст для вышивки" rows={3} value={text} onChange={(e) => setText(e.target.value)} />
       </label>
 
       <div className="field" data-tour="text-height">
         <span className="field-row">
-          Height (mm) <Hint id="text.height" /> <Hint id="text.height-presets" />
+          Высота (мм) <Hint id="text.height" /> <Hint id="text.height-presets" />
         </span>
-        <div className="segmented" role="group" aria-label="Height presets">
+        <div className="segmented" role="group" aria-label="Предустановки высоты">
           {PRESETS.map((p) => (
             <button key={p} className={height === p ? "active" : ""} onClick={() => setHeight(p)} aria-pressed={height === p}>
               {p}
             </button>
           ))}
         </div>
-        <input type="number" min={2} max={200} step={0.5} value={height} aria-label="Letter height in millimetres" onChange={(e) => Number(e.target.value) > 0 && setHeight(Number(e.target.value))} />
+        <input type="number" min={2} max={200} step={0.5} value={height} aria-label="Высота букв в миллиметрах" onChange={(e) => Number(e.target.value) > 0 && setHeight(Number(e.target.value))} />
         {warning && (
           <span className="badge warn" role="status">
             {warning}
@@ -193,26 +193,32 @@ export function TextPanel({ services = defaultServices }: { services?: Lettering
 
       <label className="field">
         <span className="field-row">
-          Letter spacing <output>{fmt(spacing)} mm</output> <Hint id="text.letter-spacing" />
+          Межбуквенный интервал <output>{fmt(spacing)} мм</output> <Hint id="text.letter-spacing" />
         </span>
-        <input type="range" min={-1} max={5} step={0.1} value={spacing} aria-label="Letter spacing" onChange={(e) => setSpacing(Number(e.target.value))} />
+        <input type="range" min={-1} max={5} step={0.1} value={spacing} aria-label="Межбуквенный интервал" onChange={(e) => setSpacing(Number(e.target.value))} />
       </label>
 
       <label className="field">
         <span className="field-row">
-          Line spacing <output>{fmt(lineSpacing)}x</output> <Hint id="text.line-spacing" />
+          Межстрочный интервал <output>{fmt(lineSpacing)}×</output> <Hint id="text.line-spacing" />
         </span>
-        <input type="range" min={0.6} max={2} step={0.05} value={lineSpacing} aria-label="Line spacing" onChange={(e) => setLineSpacing(Number(e.target.value))} />
+        <input type="range" min={0.6} max={2} step={0.05} value={lineSpacing} aria-label="Межстрочный интервал" onChange={(e) => setLineSpacing(Number(e.target.value))} />
       </label>
 
       <div className="field">
         <span className="field-row">
-          Align <Hint id="text.align" />
+          Выравнивание <Hint id="text.align" />
         </span>
-        <div className="segmented" role="group" aria-label="Alignment">
-          {(["left", "center", "right"] as const).map((a) => (
+        <div className="segmented" role="group" aria-label="Выравнивание">
+          {(
+            [
+              ["left", "Слева"],
+              ["center", "Центр"],
+              ["right", "Справа"],
+            ] as const
+          ).map(([a, label]) => (
             <button key={a} className={align === a ? "active" : ""} onClick={() => setAlign(a)} aria-pressed={align === a}>
-              {a}
+              {label}
             </button>
           ))}
         </div>
@@ -220,34 +226,34 @@ export function TextPanel({ services = defaultServices }: { services?: Lettering
 
       <div className="field" data-curve>
         <span className="field-row">
-          Curve <Hint id="text.curve" />
+          Кривая <Hint id="text.curve" />
         </span>
         <Segmented<CurveMode>
-          label="Curve"
+          label="Кривая"
           value={curveMode}
           options={[
-            { id: "straight", label: "Straight" },
-            { id: "up", label: "Arc up" },
-            { id: "down", label: "Arc down" },
+            { id: "straight", label: "Прямая" },
+            { id: "up", label: "Дуга вверх" },
+            { id: "down", label: "Дуга вниз" },
           ]}
           onChange={setCurveMode}
         />
         {curveMode !== "straight" && (
           <label className="field">
             <span className="field-row">
-              Curve radius <output>{curveRadius} mm</output> <Hint id="text.curve-radius" />
+              Радиус дуги <output>{curveRadius} мм</output> <Hint id="text.curve-radius" />
             </span>
-            <input type="range" min={CURVE_RADIUS_RANGE.min} max={CURVE_RADIUS_RANGE.max} step={1} value={curveRadius} aria-label="Curve radius" onChange={(e) => setCurveRadius(Number(e.target.value))} />
+            <input type="range" min={CURVE_RADIUS_RANGE.min} max={CURVE_RADIUS_RANGE.max} step={1} value={curveRadius} aria-label="Радиус дуги" onChange={(e) => setCurveRadius(Number(e.target.value))} />
           </label>
         )}
       </div>
 
       <div className="field">
         <button className="primary" onClick={() => void add()} disabled={busy || !text.trim() || !selected} data-tour="text-add">
-          {busy ? "Working..." : editing ? "Update text" : "Add text"}
+          {busy ? "Выполняется…" : editing ? "Обновить текст" : "Добавить текст"}
         </button>
         <Hint id="text.add" />
-        {editing && <button onClick={startNew}>New text</button>}
+        {editing && <button onClick={startNew}>Новый текст</button>}
         {message && (
           <span className={message.kind === "error" ? "error small" : "muted small"} role={message.kind === "error" ? "alert" : "status"}>
             {message.text}
@@ -256,14 +262,14 @@ export function TextPanel({ services = defaultServices }: { services?: Lettering
       </div>
 
       <div className="with-hint">
-        <h2 className="spaced">Fonts</h2>
+        <h2 className="spaced">Шрифты</h2>
         <Hint id="text.fonts" />
       </div>
       <label className="field-row small">
-        <input type="checkbox" checked={fitOnly} onChange={(e) => setFitOnly(e.target.checked)} aria-label="Only fonts that suit this height" /> Only fonts for {fmt(height)} mm <Hint id="text.fit-only" />
+        <input type="checkbox" checked={fitOnly} onChange={(e) => setFitOnly(e.target.checked)} aria-label="Только шрифты для этой высоты" /> Только для {fmt(height)} мм <Hint id="text.fit-only" />
       </label>
 
-      <ul className="font-list" aria-label="Built-in fonts" data-tour="text-fonts">
+      <ul className="font-list" aria-label="Встроенные шрифты" data-tour="text-fonts">
         {shown.map((f) => {
           const url = services.previewUrl(f.id);
           const active = font.kind === "builtin" && font.id === f.id;
@@ -278,25 +284,25 @@ export function TextPanel({ services = defaultServices }: { services?: Lettering
             </li>
           );
         })}
-        {index.length > 0 && shown.length === 0 && <li className="muted small">No built-in font suits {fmt(height)} mm.</li>}
+        {index.length > 0 && shown.length === 0 && <li className="muted small">Нет встроенного шрифта для {fmt(height)} мм.</li>}
       </ul>
 
       <div className="with-hint">
-        <h2 className="spaced">Your fonts</h2>
+        <h2 className="spaced">Ваши шрифты</h2>
         <Hint id="text.your-fonts" />
       </div>
-      <ul className="font-list" aria-label="Your fonts">
+      <ul className="font-list" aria-label="Ваши шрифты">
         {custom.map((c) => {
           const active = font.kind === "custom" && font.key === c.key;
           return (
             <li key={c.key}>
               <button className={`font-item${active ? " active" : ""}`} aria-pressed={active} onClick={() => setFont({ kind: "custom", key: c.key })}>
                 <span>{c.name}</span>
-                <span className="small muted">uploaded</span>
+                <span className="small muted">загружен</span>
               </button>
               <button
                 className="icon"
-                aria-label={`Remove ${c.name}`}
+                aria-label={`Удалить ${c.name}`}
                 onClick={() => {
                   void services.removeCustom(c.key).then(async () => {
                     setCustom(await services.listCustom());
@@ -310,12 +316,12 @@ export function TextPanel({ services = defaultServices }: { services?: Lettering
           );
         })}
       </ul>
-      <input ref={file} type="file" accept=".ttf,.otf,.ttc,font/ttf,font/otf,font/collection" hidden aria-label="Upload a font file" onChange={(e) => void upload(e.target.files?.[0])} />
+      <input ref={file} type="file" accept=".ttf,.otf,.ttc,font/ttf,font/otf,font/collection" hidden aria-label="Загрузить файл шрифта" onChange={(e) => void upload(e.target.files?.[0])} />
       <div className="with-hint">
-        <button onClick={() => file.current?.click()}>Upload font (TTF, OTF, TTC)...</button>
+        <button onClick={() => file.current?.click()}>Загрузить шрифт (TTF, OTF, TTC)…</button>
         <Hint id="text.upload-font" />
       </div>
-      <span className="muted small">Custom fonts are auto-converted to satin columns and sew best above {minLetterHeightFor(sewing.threadWeight)} mm.</span>
+      <span className="muted small">Свои шрифты превращаются в атлас и лучше от {minLetterHeightFor(sewing.threadWeight)} мм.</span>
     </aside>
   );
 }

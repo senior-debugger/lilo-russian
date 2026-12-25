@@ -1,7 +1,7 @@
 ---
 id: "editing-shapes"
-title: "Editing shapes"
-summary: "Reshape, cut holes, slice, set start points, duplicate, lock and map shapes along a path."
+title: "Редактирование фигур"
+summary: "Изменение формы, вырезы, разрез, точки начала, дублирование, блокировка и размещение вдоль пути."
 section: "digitizing"
 order: 4
 keywords: ["edit", "reshape", "hole", "knife", "start", "end", "angle", "map to path", "outline", "redwork", "lock", "duplicate", "delete", "shape bar", "points"]
@@ -9,43 +9,43 @@ appContext: ["panel.shape-bar", "panel.map", "panel.settings", "dialog.map-to-pa
 status: "ready"
 ---
 
-# Editing shapes
+# Редактирование фигур
 
-Click a shape and a small **shape bar** floats above it. It has one button per action. Disabled buttons are greyed out because they do not apply to what you selected.
+Щелчок по фигуре — над ней появляется **shape bar**. На каждое действие — кнопка. Неактивные кнопки серые: они не подходят к выделенному.
 
-## The shape bar
+## Панель фигуры
 
-- **Reshape.** Move, add and delete points. Double-click a point to switch it between a corner and a curve. You can also double-click a shape to start.
-- **Cut hole.** Draw a closed shape inside a fill to cut it out. Use it for the hole in the letter "O" or a ring.
-- **Knife.** Drag a line across a shape to slice it in two.
-- **Start** and **End.** Click on the canvas to choose where sewing starts and ends. A green marker shows the start and a red one the end. A start near other shapes means fewer jumps.
-- **Angle.** Turn the stitch direction with a dial on the canvas. Only for fills.
-- **Map to path** (**P**). Repeat the selection along an open line. Read below.
-- **Outline** or **Fill.** Converts between an outlined shape and a filled one.
-- **Redwork.** Adds a running outline along every edge of the selection, routed to keep jumps short.
-- **Lock** or **Unlock.** Locks the selection so you cannot move or edit it by accident.
-- **Duplicate** (**⌘D**) and **Delete** (**Backspace**).
+- **Reshape.** Перемещать, добавлять и удалять точки. Двойной щелчок по точке переключает угол и кривую. Можно двойным щелчком по фигуре начать.
+- **Cut hole.** Закрытая фигура внутри заливки вырезает отверстие. Для дыры в букве «O» или кольца.
+- **Knife.** Линия через фигуру делит её на две.
+- **Start** и **End.** Щелчок на холсте задаёт начало и конец шитья. Зелёный маркер — начало, красный — конец. Начало рядом с другими фигурами — меньше прыжков.
+- **Angle.** Поворот направления стежков круговым регулятором на холсте. Только для заливок.
+- **Map to path** (**P**). Повтор выделения вдоль открытой линии. См. ниже.
+- **Outline** или **Fill.** Перевод между контурной и залитой фигурой.
+- **Redwork.** Беговой контур по всем рёбрам выделения с короткими прыжками.
+- **Lock** или **Unlock.** Блокировка от случайного сдвига и правки.
+- **Duplicate** (**⌘D**) и **Delete** (**Backspace**).
 
-## The left panel for a shape
+## Левая панель для фигуры
 
-With a shape selected, the left panel shows its settings: **Dimensions**, **Colour**, **Style**, then the stitch settings for its type. Read [Run types](run-types.md), [Underlay and pull compensation](underlay-and-pull.md) and [Satin tips](satin-tips.md).
+При выделенной фигуре слева: **Dimensions**, **Colour**, **Style**, затем параметры стежка для типа. См. [Run types](run-types.md), [Underlay and pull compensation](underlay-and-pull.md) и [Satin tips](satin-tips.md).
 
-Every change shows on the canvas straight away. Sliders merge into one undo step.
+Любое изменение сразу видно на холсте. Ползунки — один шаг отмены.
 
-## Several shapes at once
+## Несколько фигур
 
-Select more than one shape and the panel edits all of them. The panel shows the settings of the first shape. Change one control and it applies to everyone selected.
+Выделите несколько — панель правит все. Показываются настройки первой фигуры. Изменение одного параметра применяется ко всем выделенным.
 
 ## Map to path
 
-**Map to path** places copies of a shape along an open line. Use it for a row of stars along a garment-bag strap crest, or small leaves along a vine.
+**Map to path** размещает копии фигуры вдоль открытой линии. Ряд звёзд вдоль ремня сумки или листочков вдоль ветки.
 
-1. Select the shape and the open line together, then press **P**. Or select the shape, press **P** and choose a path afterwards.
-2. Set the **count** and **spacing** in the dialog.
-3. Apply it.
+1. Выделите фигуру и открытую линию вместе, затем **P**. Или фигуру, **P**, затем выберите путь.
+2. В диалоге задайте **count** и **spacing**.
+3. Примените.
 
-The copies stay linked. Use **Edit…** in the **Map to path** section of the left panel to change the count, or **Detach** to turn them into ordinary shapes.
+Копии остаются связанными. **Edit…** в разделе **Map to path** на левой панели меняет число копий; **Detach** превращает их в обычные фигуры.
 
-## Reorder and hide
+## Порядок и скрытие
 
-Open the **Layers** tab in the Sew order panel on the right to change sewing order, hide or lock shapes and layers, or group by colour. Read [Layers and sew order](layers.md).
+Вкладка **Layers** на панели порядка вышивки справа — порядок шитья, скрытие и блокировка фигур и слоёв, группировка по цвету. См. [Layers and sew order](layers.md).

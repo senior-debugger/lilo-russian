@@ -92,7 +92,7 @@ export function SendPage() {
       )
     ) {
       setConfirmAction({
-        label: `Replace ${file.name} on this device?`,
+        label: `Заменить ${file.name} на устройстве?`,
         run: () => send(true),
       });
       return;
@@ -126,11 +126,11 @@ export function SendPage() {
         <div
           className="confirmation"
           role="alertdialog"
-          aria-label="Confirm device action"
+          aria-label="Подтвердить действие с устройством"
         >
           <p>{confirmAction.label}</p>
           <button disabled={actionBusy} onClick={() => setConfirmAction(null)}>
-            Cancel
+            Отмена
           </button>{" "}
           <button
             className="danger"
@@ -147,14 +147,14 @@ export function SendPage() {
               }
             }}
           >
-            {actionBusy ? "Working…" : "Confirm"}
+            {actionBusy ? "Выполняется…" : "Подтвердить"}
           </button>
         </div>
       )}
-      <Section title="Target machine">
+      <Section title="Целевая машина">
         {targets.length === 0 && !selectedIp ? (
           <EmptyState>
-            No machines known yet — scan on the Machines page.
+            Машины не найдены — выполните сканирование на странице «Машины».
           </EmptyState>
         ) : (
           <select
@@ -166,7 +166,7 @@ export function SendPage() {
                 silently retargeting the send. */}
             {selectedIp && !targets.some((t) => t.ip === selectedIp) && (
               <option value={selectedIp}>
-                {selectedIp} (not seen right now)
+                {selectedIp} (сейчас не видна)
               </option>
             )}
             {targets.map((t) => (
@@ -181,24 +181,24 @@ export function SendPage() {
             {selectedIp}: {machineStatus.error}
           </ErrorNote>
         ) : !machineStatus.data ? (
-          <EmptyState>Contacting {selectedIp}…</EmptyState>
+          <EmptyState>Подключение к {selectedIp}…</EmptyState>
         ) : (
           <>
             <div className="target-header">
               <strong>
                 {info?.identity.name ?? info?.identity.model} · {selectedIp}
               </strong>
-              <Pill tone="ok">online</Pill>
+              <Pill tone="ok">в сети</Pill>
             </div>
             {storage && (
               <>
                 <div className="storage-line">
                   <span>
-                    Memory: {formatBytes(storage.usedBytes)} used of{" "}
+                    Память: занято {formatBytes(storage.usedBytes)} из{" "}
                     {formatBytes(storage.totalBytes)}
                   </span>
                   <span className="dim">
-                    {formatBytes(storage.freeBytes)} free
+                    свободно {formatBytes(storage.freeBytes)}
                   </span>
                 </div>
                 <ProgressBar
@@ -211,7 +211,7 @@ export function SendPage() {
         )}
       </Section>
 
-      <Section title="Send a design">
+      <Section title="Отправить дизайн">
         {sendError && <ErrorNote>{sendError}</ErrorNote>}
         <div className="send-controls">
           <input
@@ -228,7 +228,7 @@ export function SendPage() {
             onClick={() => void send()}
             disabled={!file || !selectedIp || !machineStatus.data || sending}
           >
-            {sending ? "Queuing…" : "Send to machine"}
+            {sending ? "В очереди…" : "Отправить на машину"}
           </button>
         </div>
         {file && (
@@ -238,9 +238,9 @@ export function SendPage() {
         )}
       </Section>
 
-      <Section title="Upload queue">
+      <Section title="Очередь загрузки">
         {!jobs.data || jobs.data.length === 0 ? (
-          <EmptyState>Nothing sent yet.</EmptyState>
+          <EmptyState>Ещё ничего не отправляли.</EmptyState>
         ) : (
           <ul className="job-list">
             {jobs.data.map((job) => (
@@ -257,7 +257,7 @@ export function SendPage() {
                   <ProgressBar value={job.sentBytes} max={job.totalBytes} />
                 )}
                 {job.state === "done" && job.storedAs && (
-                  <p className="dim">Stored on machine as {job.storedAs}</p>
+                  <p className="dim">На машине сохранено как {job.storedAs}</p>
                 )}
                 {(job.state === "failed" ||
                   job.state === "needs_reconciliation") &&
@@ -271,20 +271,20 @@ export function SendPage() {
                         .catch((e) => setSendError(String(e)));
                     }}
                   >
-                    Cancel transfer
+                    Отменить передачу
                   </button>
                 )}
                 {job.state === "needs_reconciliation" && (
                   <div>
                     <p>
-                      Check the file on the device before continuing. This
-                      transfer will not be sent again automatically.
+                      Проверьте файл на устройстве перед продолжением. Повторно
+                      эта передача не отправится автоматически.
                     </p>
                     <button
                       onClick={() =>
                         setConfirmAction({
                           label:
-                            "Confirm you checked the device and the file arrived?",
+                            "Подтвердить: вы проверили устройство и файл дошёл?",
                           run: async () => {
                             await client.resolveJob(job.id, true);
                             await jobs.refresh();
@@ -292,13 +292,13 @@ export function SendPage() {
                         })
                       }
                     >
-                      The file arrived
+                      Файл дошёл
                     </button>{" "}
                     <button
                       onClick={() =>
                         setConfirmAction({
                           label:
-                            "Confirm you checked the device and the file did not arrive?",
+                            "Подтвердить: вы проверили устройство и файл не дошёл?",
                           run: async () => {
                             await client.resolveJob(job.id, false);
                             await jobs.refresh();
@@ -306,7 +306,7 @@ export function SendPage() {
                         })
                       }
                     >
-                      The file did not arrive
+                      Файл не дошёл
                     </button>
                   </div>
                 )}
@@ -322,23 +322,23 @@ export function SendPage() {
 function JobStatePill({ job }: { job: JobRecord }) {
   switch (job.state) {
     case "waiting":
-      return <Pill tone="warn">waiting for device</Pill>;
+      return <Pill tone="warn">ожидание устройства</Pill>;
     case "cancelled":
-      return <Pill tone="muted">cancelled</Pill>;
+      return <Pill tone="muted">отменено</Pill>;
     case "needs_reconciliation":
-      return <Pill tone="warn">check device</Pill>;
+      return <Pill tone="warn">проверьте устройство</Pill>;
     case "queued":
-      return <Pill tone="muted">queued</Pill>;
+      return <Pill tone="muted">в очереди</Pill>;
     case "uploading":
       return (
         <Pill tone="warn">
-          uploading · {formatBytes(job.sentBytes)} /{" "}
+          загрузка · {formatBytes(job.sentBytes)} /{" "}
           {formatBytes(job.totalBytes)}
         </Pill>
       );
     case "done":
-      return <Pill tone="ok">done</Pill>;
+      return <Pill tone="ok">готово</Pill>;
     case "failed":
-      return <Pill tone="err">failed</Pill>;
+      return <Pill tone="err">ошибка</Pill>;
   }
 }
