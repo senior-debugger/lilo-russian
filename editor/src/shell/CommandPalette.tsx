@@ -5,7 +5,20 @@ import { pixelCommands } from "../app/pixelCommands";
 import { useEngine } from "../engine/context";
 import { projectCommands } from "../project/commands";
 import { useOptionalProject } from "../project/ProjectProvider";
-import { buildCommands, searchCommands, type CommandHost } from "../tools/commands";
+import { buildCommands, searchCommands, type Command, type CommandHost } from "../tools/commands";
+
+const GROUP_LABEL: Record<Command["group"], string> = {
+  Tools: "Инструменты",
+  Edit: "Правка",
+  Shape: "Контур",
+  Stitch: "Стежки",
+  "Fill pattern": "Узор заливки",
+  View: "Вид",
+  File: "Файл",
+  Go: "Переход",
+  Threads: "Нити",
+  "Pixel art": "Пиксель-арт",
+};
 import { guideCommands } from "../guide/commands";
 import { useEditor } from "../state/store";
 
@@ -95,12 +108,12 @@ export function CommandPalette({ openImage, fit = fitEvent }: Partial<Pick<Comma
                 if (el && i === index) el.scrollIntoView?.({ block: "nearest" });
               }}
             >
-              <span className="cmd-group">{c.group}</span>
+              <span className="cmd-group">{GROUP_LABEL[c.group]}</span>
               <span className="cmd-label">{c.label}</span>
               {c.shortcut && <kbd>{c.shortcut}</kbd>}
             </li>
           ))}
-          {shown.length === 0 && <li className="empty">Nothing matches “{query}”.</li>}
+          {shown.length === 0 && <li className="empty">Ничего не найдено по запросу «{query}».</li>}
         </ul>
       </div>
     </div>

@@ -5,7 +5,7 @@ export type CurveMode = "straight" | "up" | "down";
 
 export interface Curve {
   mode: CurveMode;
-  /** Radius of the circle the baseline follows, мм. */
+  /** Radius of the circle the baseline follows, mm. */
   radiusMm: number;
 }
 

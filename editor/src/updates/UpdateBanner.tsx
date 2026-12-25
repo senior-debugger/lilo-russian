@@ -6,7 +6,7 @@ export const RELEASES_URL = "https://github.com/Kadwood/lilo/releases";
 export const releaseUrl = (version: string): string => `${RELEASES_URL}/tag/v${version}`;
 
 /**
- * "Lilo 1.0.1 доступна — What's new · Установить и перезапустить". A thin bar under the nav, never a
+ * Thin bar under the nav when an update is available (version line, what's new, install and restart). Never a
  * modal: the user keeps working until they choose to install.
  */
 export function UpdateBanner() {

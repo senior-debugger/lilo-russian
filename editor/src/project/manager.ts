@@ -39,7 +39,7 @@ export interface ConfirmRequest {
 /** One card of the Home gallery. */
 export interface RecentCard {
   path: string;
-  /** Имя файла without `.lilo`. */
+  /** Base filename without `.lilo`. */
   name: string;
   modifiedMs: number;
   /** The title stored in the file, once read. */

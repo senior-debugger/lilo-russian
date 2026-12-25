@@ -29,7 +29,7 @@ export function SewingCard() {
   const [result, setResult] = useState<ApplyResult | null>(null);
   const auto = state.design ? autoObjectCount(state.design) : 0;
 
-  const change = (patch: { fabric?: FabricId; threadWeight?: ThreadWeight; quality?: Качество }) => setResult(actions.setSewing(patch));
+  const change = (patch: { fabric?: FabricId; threadWeight?: ThreadWeight; quality?: Quality }) => setResult(actions.setSewing(patch));
   const chip = sewingChip(resolved.fabric.label, sewing.threadWeight, resolved.quality.label, hoop);
 
   return (
@@ -75,7 +75,7 @@ export function SewingCard() {
             <span className="field-row">
               Качество <Hint id="sewing.quality" />
             </span>
-            <select aria-label="Качество" value={sewing.quality} onChange={(e) => change({ quality: e.target.value as Качество })}>
+            <select aria-label="Качество" value={sewing.quality} onChange={(e) => change({ quality: e.target.value as Quality })}>
               {QUALITY_IDS.map((q) => (
                 <option key={q} value={q} title={QUALITIES[q].summary}>
                   {QUALITIES[q].label}

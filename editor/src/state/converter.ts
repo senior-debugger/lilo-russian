@@ -42,7 +42,7 @@ export function targetsFor(kind: ConvKind, name = ""): ConvTarget[] {
 }
 
 export interface ConvOutput {
-  /** Имя файла to save as. */
+  /** Filename to save as. */
   name: string;
   target: ConvTarget;
   bytes: Uint8Array;

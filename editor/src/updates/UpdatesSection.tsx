@@ -2,7 +2,7 @@ import "./updates.css";
 import { Section } from "../link/components/ui";
 import { useOptionalUpdates, useUpdateState, type Updates } from "./updates";
 
-/** Settings > Updates: the automatic-check switch and "Проверить обновления сейчас". */
+/** Settings > Updates: the automatic-check switch and check-now button. */
 export function UpdatesSection({ version }: { version?: string }) {
   const updates = useOptionalUpdates();
   return updates ? <Inner updates={updates} version={version} /> : null;

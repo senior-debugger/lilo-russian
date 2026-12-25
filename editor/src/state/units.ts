@@ -4,7 +4,7 @@ const MM_PER_IN = 25.4;
 
 /** A length in mm as a number in the chosen unit. */
 export const fromMm = (mm: number, u: Units): number => (u === "in" ? mm / MM_PER_IN : mm);
-/** A number in the chosen unit as мм. */
+/** A number in the chosen unit as mm. */
 export const toMm = (v: number, u: Units): number => (u === "in" ? v * MM_PER_IN : v);
 
 /** Round for display: 0.1 mm or 0.01 in. */

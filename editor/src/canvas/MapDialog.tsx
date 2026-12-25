@@ -2,7 +2,7 @@ import { Field, Segmented, Toggle } from "../panels/controls";
 import { HintScope } from "../guide/Hint";
 import { useEditor } from "../state/store";
 
-/** Карточка «разместить по пути»: число копий, интервал, поворот по пути. */
+/** Map-to-path card: count, spacing, rotation along the path. */
 export function MapDialog() {
   const { state, actions } = useEditor();
   const draft = state.mapDraft;

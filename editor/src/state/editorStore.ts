@@ -131,7 +131,7 @@ export interface RefImage {
   /** Natural size in px (aspect ratio). */
   w: number;
   h: number;
-  /** Top-left corner in мм. */
+  /** Top-left corner in mm. */
   x: number;
   y: number;
   widthMm: number;

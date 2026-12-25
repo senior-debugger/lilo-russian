@@ -80,7 +80,7 @@ async function decodeRaster(bytes: Uint8Array, mime: string): Promise<DecodedRas
   canvas.height = ch;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) throw new Error("Не удалось прочитать пиксели (нет canvas 2D).");
-  ctx.imageSmoothingКачество = "high";
+  ctx.imageSmoothingQuality = "high";
   ctx.drawImage(source, 0, 0, cw, ch);
   const px = ctx.getImageData(0, 0, cw, ch);
   return { kind: "raster", image: { width: cw, height: ch, data: px.data }, reference: canvas };

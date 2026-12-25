@@ -83,7 +83,10 @@ export function SendDialog({ onClose }: { onClose: () => void }) {
     <div className="dialog-backdrop" role="presentation">
       <div className="dialog" role="dialog" aria-modal="true" aria-labelledby="send-title">
         <h2 id="send-title">Отправить на машину</h2>
-        <p className="muted">Sends {label}.pes{prepared ? ` (${prepared.stats.stitchCount.toLocaleString()} стежков, ${prepared.stats.colorChanges} смен цвета)` : ""}. Сохраните машины в Lilo Link.</p>
+        <p className="muted">
+          Отправляет файл {label}.pes
+          {prepared ? ` (${prepared.stats.stitchCount.toLocaleString()} стежков, ${prepared.stats.colorChanges} смен цвета)` : ""}. Сохраните машины в Lilo Link.
+        </p>
         {prepError && <p className="error">{prepError}</p>}
         {prepared && <WarningList warnings={prepared.warnings} extra={notes} />}
         <BeforeYouSew />
@@ -114,7 +117,7 @@ export function SendDialog({ onClose }: { onClose: () => void }) {
               : "Запуск…"}
           </p>
         )}
-        {phase.kind === "done" && <p role="status">Отправлено{phase.storedAs ? ` as ${phase.storedAs}` : ""}.</p>}
+        {phase.kind === "done" && <p role="status">Отправлено{phase.storedAs ? ` как «${phase.storedAs}»` : ""}.</p>}
         {phase.kind === "error" && <p className="error">{phase.message}</p>}
 
         <div className="dialog-actions">

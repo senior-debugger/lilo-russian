@@ -4,7 +4,7 @@ import type { Platform } from "./types";
 const unavailable = (what: string) => new Error(`${what} недоступно в браузере`);
 
 /**
- * Browser stub. Машина access needs the desktop app, so those methods throw. File save/open use
+ * Browser stub. Machine access needs the desktop app, so those methods throw. File save/open use
  * plain web APIs (download link / file input) so `pnpm dev` in a browser can still export.
  */
 export const browserPlatform: Platform = {

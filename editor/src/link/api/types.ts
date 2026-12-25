@@ -40,7 +40,7 @@ export interface MachineStatus {
   storage: StorageStatus;
 }
 
-export interface SavedМашина {
+export interface SavedMachine {
   ip: string;
   nickname?: string;
   manufacturer?: string;
@@ -48,7 +48,7 @@ export interface SavedМашина {
   previousIps?: string[];
 }
 
-export interface DiscoveredМашина {
+export interface DiscoveredMachine {
   info: MachineInfo;
 }
 

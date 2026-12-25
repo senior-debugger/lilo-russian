@@ -25,7 +25,7 @@ export function SequencerImages() {
         <Hint id="seq.image-opacity" />
         <Hint id="seq.image-width" />
       </div>
-      <p className="muted small">Эталонные изображения за фигурами. Drag one on the canvas to move it, unless it is locked.</p>
+      <p className="muted small">Эталонные изображения за фигурами. Перетащите на холсте, чтобы сдвинуть (кроме заблокированных).</p>
       {refImages.length === 0 && <p className="muted small">Изображений пока нет.</p>}
       <ul className="image-list">
         {[...refImages].reverse().map((img, ri) => {

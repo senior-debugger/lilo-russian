@@ -2,7 +2,7 @@ import { Container, Mesh, MeshGeometry, Texture } from "pixi.js";
 import type { PlanStitch, StitchPlan } from "@lilo/engine";
 import type { Rect } from "./viewport";
 
-/** Stitch (thread) thickness in мм. */
+/** Stitch (thread) thickness in mm. */
 export const THREAD_WIDTH_MM = 0.35;
 /** Plan entries per chunk: small enough that panning culls whole chunks, large enough to keep draw calls few. */
 const CHUNK = 2000;

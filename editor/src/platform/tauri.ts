@@ -6,8 +6,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { readFile, stat, writeFile } from "@tauri-apps/plugin-fs";
 import { MAX_STITCH_FILE_BYTES, OPEN_EXTENSIONS, STITCH_EXTENSIONS, TOO_BIG_MESSAGE, isProjectFile } from "../io/stitchFiles";
 import { BridgeClient } from "../link/api/client";
-import type { SavedМашина } from "../link/api/types";
-import type { JobRecord } from "../link/api/types";
+import type { JobRecord, SavedMachine } from "../link/api/types";
 import type { HoopsFile, MyThreadsFile, OcrLine, OpenedPath, Platform, PlatformMachine, RecentProject, ScreenInfo, SendResult, WindowMaterial } from "./types";
 
 const TERMINAL = new Set(["done", "failed", "cancelled", "needs_reconciliation"]);
@@ -35,7 +34,7 @@ const joinPath = (dir: string, name: string) => `${dir}${dir.includes("\\") && !
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-function fromSaved(m: SavedMachine): PlatformМашина {
+function fromSaved(m: SavedMachine): PlatformMachine {
   return {
     ip: m.ip,
     name: m.nickname || m.ip,

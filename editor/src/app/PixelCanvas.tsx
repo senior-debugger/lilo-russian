@@ -28,7 +28,7 @@ const css = (name: string, fb: string) => (typeof document === "undefined" ? fb 
  */
 export function PixelCanvas({ art, preview, previewHex, cursor, cellPx, onDown, onMove, onUp, onCursor, onActivate }: PixelCanvasProps) {
   const ref = useRef<HTMLCanvasElement>(null);
-  // the canvas paints with the theme's цветов, so repaint when light/dark changes
+  // the canvas paints with the theme's colours, so repaint when light/dark changes
   const [theme, setTheme] = useState(0);
   useEffect(() => {
     if (typeof window.matchMedia !== "function") return;

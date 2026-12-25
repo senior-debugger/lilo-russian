@@ -119,11 +119,11 @@ export function DigitizePanel({ onOpen, children }: { onOpen: () => void; childr
           Фон <Hint id="digitize.background" />
         </span>
         <div className="segmented">
-          <button className={options.removeФон ? "active" : ""} aria-pressed={options.removeBackground} onClick={() => actions.setOptions({ removeBackground: true })}>
-            Remove
+          <button className={options.removeBackground ? "active" : ""} aria-pressed={options.removeBackground} onClick={() => actions.setOptions({ removeBackground: true })}>
+            Убрать
           </button>
-          <button className={!options.removeФон ? "active" : ""} aria-pressed={!options.removeBackground} onClick={() => actions.setOptions({ removeBackground: false })}>
-            Keep
+          <button className={!options.removeBackground ? "active" : ""} aria-pressed={!options.removeBackground} onClick={() => actions.setOptions({ removeBackground: false })}>
+            Оставить
           </button>
         </div>
       </div>
@@ -145,7 +145,7 @@ export function DigitizePanel({ onOpen, children }: { onOpen: () => void; childr
         <span className="field-row">
           Качество <Hint id="digitize.quality" />
         </span>
-        <select value={sewing.quality} aria-label="Качество" onChange={(e) => actions.setSewing({ quality: e.target.value as Качество })}>
+        <select value={sewing.quality} aria-label="Качество" onChange={(e) => actions.setSewing({ quality: e.target.value as Quality })}>
           {QUALITY_IDS.map((q) => (
             <option key={q} value={q}>
               {QUALITIES[q].label}

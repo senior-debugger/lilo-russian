@@ -5,8 +5,8 @@ import { createStore, type StoreApi } from "zustand/vanilla";
  * In-app updates: the logic, with the Tauri plugin behind a small interface so it can be tested.
  *
  * Rules (the product spec):
- * - check on launch, at most once a day, only if "Автоматически проверять обновления" is on (default on)
- * - a failed or offline check is silent; only "Проверить обновления сейчас" shows errors
+ * - check on launch, at most once a day, only if auto-check is on (default on)
+ * - a failed or offline check is silent; only an explicit check-now shows errors
  * - installing goes through the unsaved-changes question first (`guard`)
  * - Lilo only ever asks GitHub Releases for `latest.json` (endpoint in tauri.conf.json), nothing else
  */
@@ -128,7 +128,7 @@ export function createUpdates(deps: UpdatesDeps) {
       if (checkIsDue(get().autoCheck, lastCheck(), now())) await run(false);
     },
 
-    /** "Проверить обновления сейчас": always runs and reports failures. */
+    /** Manual check: always runs and reports failures. */
     checkNow: () => run(true),
 
     setAutoCheck(on: boolean): void {
@@ -142,7 +142,7 @@ export function createUpdates(deps: UpdatesDeps) {
     },
 
     /**
-     * "Установить и перезапустить". `guard` asks about unsaved changes first; if the user backs out nothing
+     * Install and restart. `guard` asks about unsaved changes first; if the user backs out nothing
      * is downloaded.
      */
     async install(): Promise<void> {
