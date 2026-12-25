@@ -134,7 +134,7 @@ export function HomeView() {
             icon="picture"
             tour="home-picture"
             title="Оцифровать изображение…"
-            hint="Логотип или фото в стежки"
+            hint="Лучше всего — плоский логотип; иллюстрации упрощаются"
             onClick={() => {
               app.go("editor");
               void openImagePicker(actions);

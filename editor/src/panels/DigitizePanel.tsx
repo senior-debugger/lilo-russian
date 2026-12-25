@@ -12,7 +12,7 @@ const round1 = (n: number) => Math.round(n * 10) / 10;
 /** Left panel: import settings and the live palette. Changing any control re-runs the digitizer. */
 export function DigitizePanel({ onOpen, children }: { onOpen: () => void; children?: ReactNode }) {
   const { state, actions } = useEditor();
-  const { options, source, design, palette, status } = state;
+  const { options, source, design, palette, status, sourceAnalysis } = state;
   const sewing = useSewing();
   const working = status.kind === "working";
   const { shelf } = useShelf();
@@ -43,6 +43,18 @@ export function DigitizePanel({ onOpen, children }: { onOpen: () => void; childr
     <aside className="panel panel-left" aria-label="Настройки" data-tour="settings-panel">
       <HintScope scope="digitize">
       <h2>Авто-оцифровка</h2>
+
+      {sourceAnalysis?.complex && (
+        <div className="digitize-banner" role="status">
+          <p className="small">
+            Похоже на рисунок с тенями и текстурой: авто-оцифровка сильно упростит детали. Лучше подходят плоский логотип, SVG или «Щелчок для стежка».
+          </p>
+          <p className="muted small">Попробуйте больше цветов (10–12), Premium, фон «Оставить», увеличить размер.</p>
+          <button type="button" className="wide" disabled={working} onClick={() => actions.applyDigitizeRecommendations()}>
+            Применить рекомендуемые настройки
+          </button>
+        </div>
+      )}
 
       <div className="field">
         <button onClick={onOpen} disabled={working}>

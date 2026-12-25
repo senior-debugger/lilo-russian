@@ -794,6 +794,17 @@ button.primary:hover:not(:disabled) {
   font-size: 12px;
   font-weight: 600;
 }
+
+.digitize-banner {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--amber, #c9a227) 14%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--amber, #c9a227) 35%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
 .layer-tools {
   display: flex;
   flex-wrap: wrap;

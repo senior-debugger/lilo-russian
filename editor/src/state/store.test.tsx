@@ -42,6 +42,10 @@ describe("import -> digitize flow", () => {
     expect(st.placement?.imageToMm.scale).toBeGreaterThan(0);
     expect(st.animationKey).toBe(1);
     expect(st.stages.quantized).not.toBeNull();
+    expect(st.stages.quantized!.width).toBe(st.placement!.width);
+    expect(st.stages.quantized!.height).toBe(st.placement!.height);
+    expect(st.sourceAnalysis?.complex).toBe(false);
+    expect(st.planResult!.warnings.some((w) => /обрезаны|тенями и текстурой/.test(w.message))).toBe(false);
   });
 
   it("re-digitizes when an option changes (live result) and bumps the animation key", async () => {

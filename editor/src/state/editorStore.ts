@@ -52,6 +52,8 @@ import {
   type Shelf,
   type Thread,
   type TraceRegion,
+  analyzeRasterImage,
+  type SourceAnalysis,
 } from "@lilo/engine/light";
 import type { AutoDigitizeOptions, FabricId, ImageDataLike, PaletteChip, Quality, StageEvent, ThreadWeight, UnitsToMm } from "@lilo/engine";
 import type { EngineClient, DigitizeResponse, PlanResult } from "../engine/client";
@@ -214,6 +216,8 @@ export interface EditorState {
   regionObjects: Record<string, string[]>;
   /** Regions shift-clicked and waiting for Enter. */
   pendingRegions: string[];
+  /** Heuristic from the last raster import / digitize (undefined for SVG). */
+  sourceAnalysis: SourceAnalysis | null;
 }
 
 export interface TraceState {
@@ -260,6 +264,7 @@ export const initialState: EditorState = {
   stitchSettings: DEFAULT_REGION_SETTINGS,
   regionObjects: {},
   pendingRegions: [],
+  sourceAnalysis: null,
 };
 
 /** Turn UI options into engine options. `shelf` feeds "Use my threads" (an empty shelf means the brand is used). */
@@ -317,6 +322,8 @@ export interface EditorActions {
   /** Decode a dropped/picked file and digitize it. */
   importFile(file: { name: string; bytes: Uint8Array; type?: string }): Promise<void>;
   digitize(): Promise<void>;
+  /** Softer auto-digitize presets for illustrations (complex `sourceAnalysis`). */
+  applyDigitizeRecommendations(): void;
   reorderObject(from: number, before: number): void;
   reorderGroup(group: number, before: number): void;
   /** Move the shapes at these `design.objects` indices (kept in their order) to just before the one at `before` (`objects.length` = the end). Stays inside their layers. */
@@ -729,6 +736,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
         trace: { regions: result.traceRegions, svg: result.svg, source: s.source?.name ?? "" },
         regionObjects: {},
         pendingRegions: [],
+        sourceAnalysis: result.sourceAnalysis ?? s.sourceAnalysis,
       }));
       setSel([]);
       // the plan above was made without the layers: a hidden layer must leave it
@@ -745,7 +753,14 @@ export function createEditorStore(engine: EngineClient): EditorStore {
   const actions: EditorActions = {
     setName: (projectName) => set({ projectName }),
     setOptions(patch) {
-      set((s) => ({ options: { ...s.options, ...patch } }));
+      set((s) => {
+        const options = { ...s.options, ...patch };
+        let sourceAnalysis = s.sourceAnalysis;
+        if (decoded?.kind === "raster" && patch.removeBackground !== undefined) {
+          sourceAnalysis = analyzeRasterImage(decoded.image, options.removeBackground);
+        }
+        return { options, sourceAnalysis };
+      });
       // Live result: once something is digitized, option changes re-run it after a short pause.
       if (decoded) {
         if (digitizeTimer) clearTimeout(digitizeTimer);
@@ -769,10 +784,12 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       try {
         const d = await decodeFile(file);
         decoded = d;
+        const sourceAnalysis = d.kind === "raster" ? analyzeRasterImage(d.image, get().options.removeBackground) : null;
         set({
           source: { name: file.name, kind: d.kind, width: d.kind === "raster" ? d.image.width : 0, height: d.kind === "raster" ? d.image.height : 0, reference: d.reference },
           stages: { quantized: null, palette: [], imageToMm: null },
           projectName: file.name.replace(/\.[^.]+$/, ""),
+          sourceAnalysis,
         });
         setSel([]);
       } catch (e) {
@@ -782,6 +799,9 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       await runDigitize();
     },
     digitize: runDigitize,
+    applyDigitizeRecommendations() {
+      actions.setOptions({ colors: 10, removeBackground: false, minRegionMm2: 4, quality: "premium" });
+    },
 
     reorderObject(from, before) {
       const d = get().design;
@@ -847,6 +867,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
         regionObjects: {},
         pendingRegions: [],
         activeLayerId: null,
+        sourceAnalysis: null,
         ...(opts.name !== undefined ? { projectName: opts.name } : {}),
       });
       setSel([]);

@@ -38,3 +38,4 @@ export {
 export { migrateProjectDoc } from "./project/migrate";
 export { encodePngRgba, planThumbnailPng, type ThumbnailOptions } from "./project/png";
 export * from "./formats/types";
+export { analyzeRasterImage, type SourceAnalysis } from "./autodigitize/sourceAnalysis";

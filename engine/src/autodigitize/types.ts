@@ -4,6 +4,7 @@ import type { ThreadEntry } from "../threads";
 import { DEFAULTS } from "../presets/defaults";
 import type { FabricInput, Quality, SewingSetupInput, ThreadWeight } from "../presets";
 import type { UnitsToMm } from "./cleanup";
+import type { SourceAnalysis } from "./sourceAnalysis";
 
 /** The subset of the DOM `ImageData` the engine needs, so it runs in Node, Workers and the page. */
 export interface ImageDataLike {
@@ -88,6 +89,11 @@ export type StageEvent =
 
 export type ProgressCallback = (event: StageEvent) => void;
 
+export interface DigitizeNotice {
+  code: "complex-source" | "cropped-margins";
+  message: string;
+}
+
 export interface AutoDigitizeResult {
   design: Design;
   /** The raw vtracer SVG (pixel units) - the editable "trace" stage. Empty for SVG imports. */
@@ -105,4 +111,8 @@ export interface AutoDigitizeResult {
    * trace as `design`, so clicking a region never re-traces.
    */
   traceRegions: TraceRegion[];
+  /** Heuristic result for raster imports (undefined for SVG). */
+  sourceAnalysis?: SourceAnalysis;
+  /** Non-fatal notes about the import (shown in the editor before plan warnings). */
+  digitizeNotices?: DigitizeNotice[];
 }

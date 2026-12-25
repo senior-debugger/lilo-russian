@@ -4,6 +4,7 @@ import { DEFAULT_CATALOGUE_ID, getCatalogue } from "../threads";
 import { regionsToDesign, regionsTransform } from "./cleanup";
 import { buildTraceRegions } from "./traceRegions";
 import { prep, downscale } from "./prep";
+import { analyzePrepped, cropPreppedToForeground, DIGITIZE_WARN_COMPLEX_RU, DIGITIZE_WARN_CROP_RU } from "./sourceAnalysis";
 import { quantize } from "./quantize";
 import { svgToRegions, tracedSvgToRegions } from "./regions";
 import { parseSvgDocument } from "./svg";
@@ -12,6 +13,7 @@ import {
   DEFAULT_AUTODIGITIZE_OPTIONS,
   type AutoDigitizeOptions,
   type AutoDigitizeResult,
+  type DigitizeNotice,
   type ImageDataLike,
   type ProgressCallback,
 } from "./types";
@@ -22,6 +24,31 @@ export { regionsToDesign, regionsTransform, RUN_MAX_WIDTH_MM, SATIN_MAX_WIDTH_MM
 export { parseSvgDocument } from "./svg";
 export { satinParamsFor, satinDensityMm, satinPullCompMm, satinUnderlayFor } from "./profile";
 export { trimJunctions, trimStripEnds, resampleStrip } from "./junction";
+export {
+  analyzePrepped,
+  analyzeRasterImage,
+  cropPreppedToForeground,
+  type SourceAnalysis,
+  DIGITIZE_WARN_COMPLEX_RU,
+  DIGITIZE_WARN_CROP_RU,
+} from "./sourceAnalysis";
+
+/** Place a cropped preview back into the parent frame so the canvas overlay stays aligned. */
+function padImageToParent(img: ImageDataLike, offset: { x: number; y: number }, parentWidth: number, parentHeight: number): ImageDataLike {
+  if (img.width === parentWidth && img.height === parentHeight && offset.x === 0 && offset.y === 0) return img;
+  const data = new Uint8ClampedArray(parentWidth * parentHeight * 4);
+  for (let y = 0; y < img.height; y++) {
+    for (let x = 0; x < img.width; x++) {
+      const si = (y * img.width + x) * 4;
+      const di = ((offset.y + y) * parentWidth + (offset.x + x)) * 4;
+      data[di] = img.data[si];
+      data[di + 1] = img.data[si + 1];
+      data[di + 2] = img.data[si + 2];
+      data[di + 3] = img.data[si + 3];
+    }
+  }
+  return { width: parentWidth, height: parentHeight, data };
+}
 
 function resolve(options: Partial<AutoDigitizeOptions>) {
   const o: AutoDigitizeOptions = { ...DEFAULT_AUTODIGITIZE_OPTIONS, ...options };
@@ -57,6 +84,18 @@ export async function autoDigitize(
 
   const small = downscale(image, o.maxImageSide);
   const p = prep(small, o.removeBackground);
+  const sourceAnalysis = analyzePrepped(p);
+  const notices: DigitizeNotice[] = [];
+  if (sourceAnalysis.complex) {
+    notices.push({ code: "complex-source", message: DIGITIZE_WARN_COMPLEX_RU });
+  }
+
+  const cropped = cropPreppedToForeground(p);
+  const work = cropped.prepped;
+  if (cropped.offset.x !== 0 || cropped.offset.y !== 0 || work.width !== p.width || work.height !== p.height) {
+    notices.push({ code: "cropped-margins", message: DIGITIZE_WARN_CROP_RU });
+  }
+
   {
     const rgba = new Uint8ClampedArray(p.width * p.height * 4);
     for (let i = 0; i < p.width * p.height; i++) {
@@ -68,22 +107,38 @@ export async function autoDigitize(
     onProgress?.({ stage: "prep", image: { width: p.width, height: p.height, data: rgba }, background: p.background });
   }
 
-  const q = quantize(p, o.colors, threads);
-  onProgress?.({ stage: "quantize", image: q.image, palette: q.palette });
+  const q = quantize(work, o.colors, threads);
+  onProgress?.({ stage: "quantize", image: padImageToParent(q.image, cropped.offset, cropped.parentWidth, cropped.parentHeight), palette: q.palette });
 
   // Speckle filter in pixels: ~1/8 of the minimum region, using the size the image will be stitched at.
-  const mmPerPx = (o.widthMm ?? o.heightMm ?? 60) / Math.max(p.width, p.height);
+  const mmPerPx = (o.widthMm ?? o.heightMm ?? 60) / Math.max(work.width, work.height);
   const speckle = Math.max(DEFAULT_TRACE_CONFIG.filterSpeckle, Math.floor(o.minRegionMm2 / (mmPerPx * mmPerPx) / 8));
   const { svg } = traceQuantized(q, { ...DEFAULT_TRACE_CONFIG, filterSpeckle: speckle });
   const regions = tracedSvgToRegions(svg);
-  const imageToMm = regionsTransform(regions, o);
-  onProgress?.({ stage: "trace", svg, width: p.width, height: p.height, imageToMm });
+  const imageToMmCrop = regionsTransform(regions, o);
+  const imageToMm = {
+    scale: imageToMmCrop.scale,
+    cx: imageToMmCrop.cx + cropped.offset.x,
+    cy: imageToMmCrop.cy + cropped.offset.y,
+  };
+  onProgress?.({ stage: "trace", svg, width: cropped.parentWidth, height: cropped.parentHeight, imageToMm });
 
   const design = regionsToDesign(regions, threads, o);
   onProgress?.({ stage: "cleanup", design });
   onProgress?.({ stage: "done", design });
-  const traceRegions = buildTraceRegions(regions, threads, imageToMm);
-  return { design, svg, palette: q.palette, imageWidth: p.width, imageHeight: p.height, imageToMm, imageOrigin: [0, 0], traceRegions };
+  const traceRegions = buildTraceRegions(regions, threads, imageToMmCrop);
+  return {
+    design,
+    svg,
+    palette: q.palette,
+    imageWidth: cropped.parentWidth,
+    imageHeight: cropped.parentHeight,
+    imageToMm,
+    imageOrigin: [0, 0],
+    traceRegions,
+    sourceAnalysis,
+    digitizeNotices: notices.length ? notices : undefined,
+  };
 }
 
 /**
