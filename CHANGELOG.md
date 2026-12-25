@@ -8,6 +8,12 @@ dated section for the release (see [docs/RELEASING.md](docs/RELEASING.md)).
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-25
+
+- Русский интерфейс (форк senior-debugger/lilo-russian).
+- Сборка релиза только под Windows; встроенное автообновление отключено.
+- Упрощённый GitHub Actions workflow: установщик NSIS без подписи updater и smoke-тестов.
+
 ## [1.4.0] - 2026-10-05
 
 - The manual and website now show real screenshots, and the Help panel in the app shows them too (it used to show only grey placeholders).
