@@ -1,33 +1,33 @@
-name: Release
+name: Build Windows
 
-# Тег v*: Windows NSIS + черновик на GitHub. Вручную: только артефакт lilo-windows.
+# Один job: NSIS-сборка и артефакт `windows/` (папка с *-setup.exe). Без GitHub Release и без тестов.
 on:
-  push:
-    tags: ["v*"]
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "editor/**"
+      - "engine/**"
+      - "data/**"
+      - "scripts/import-fonts.mjs"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/release.yml"
 
 permissions:
   contents: read
 
-concurrency:
-  group: release-${{ github.ref }}
-  cancel-in-progress: false
-
-env:
-  IS_RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') }}
-
 jobs:
-  build-windows:
-    name: Build Windows x64
+  build:
     runs-on: windows-latest
     timeout-minutes: 90
-    outputs:
-      version: ${{ steps.v.outputs.version }}
     defaults:
       run:
         shell: bash
     steps:
       - uses: actions/checkout@v4
+
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -37,16 +37,6 @@ jobs:
       - uses: swatinem/rust-cache@v2
         with:
           workspaces: app/src-tauri
-
-      - name: Version (must match tag on release)
-        id: v
-        run: |
-          if [ "$IS_RELEASE" = "true" ]; then
-            node scripts/check-versions.mjs "$GITHUB_REF_NAME"
-          else
-            node scripts/check-versions.mjs
-          fi
-          echo "version=$(node -p 'require("./package.json").version')" >> "$GITHUB_OUTPUT"
 
       - run: pnpm install --frozen-lockfile
 
@@ -60,67 +50,21 @@ jobs:
         env:
           LILO_FONTS_CACHE: ${{ runner.temp }}/lilo-fonts-cache
 
-      - name: pnpm tauri build --bundles nsis
+      - run: pnpm tauri build --bundles nsis
         env:
           LILO_FONTS_CACHE: ${{ runner.temp }}/lilo-fonts-cache
-        run: pnpm tauri build --bundles nsis
 
-      - name: Collect installer
+      - name: windows/
         run: |
           set -euo pipefail
           B="app/src-tauri/target/release/bundle/nsis"
-          mkdir -p out
-          cp "$B"/*-setup.exe out/
-          ls -la out
+          mkdir -p windows
+          cp "$B"/*-setup.exe windows/
+          ls -la windows/
 
       - uses: actions/upload-artifact@v4
         with:
-          name: lilo-windows
-          path: out/*
+          name: windows
+          path: windows/
           if-no-files-found: error
-          retention-days: 14
-
-  release:
-    name: Draft release
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: build-windows
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    env:
-      VERSION: ${{ needs.build-windows.outputs.version }}
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Release notes from CHANGELOG.md
-        run: node scripts/changelog-section.mjs "$GITHUB_REF_NAME" > notes.md
-
-      - uses: actions/download-artifact@v4
-        with:
-          name: lilo-windows
-          path: assets
-
-      - name: Stable download name
-        working-directory: assets
-        run: |
-          set -euo pipefail
-          setup="$(find . -maxdepth 1 -type f -name '*-setup.exe' | head -n 1)"
-          [ -n "$setup" ] || { echo "::error::no *-setup.exe"; exit 1; }
-          cp "$setup" Lilo-windows-setup.exe
-
-      - name: Create draft release
-        run: |
-          set -euo pipefail
-          if state="$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft 2>/dev/null)"; then
-            [ "$state" = "true" ] || { echo "::error::Release $GITHUB_REF_NAME is already published."; exit 1; }
-            gh release delete "$GITHUB_REF_NAME" --yes
-          fi
-          pre=""
-          case "$VERSION" in *-*) pre="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" --draft --verify-tag $pre \
-            --title "Lilo $VERSION" --notes-file notes.md assets/*
-          gh release view "$GITHUB_REF_NAME" --json url,isDraft --jq '"Draft: \(.url)"'
+          retention-days: 30
