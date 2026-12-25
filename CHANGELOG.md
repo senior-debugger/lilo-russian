@@ -10,8 +10,9 @@ dated section for the release (see [docs/RELEASING.md](docs/RELEASING.md)).
 
 ## [1.4.3] - 2026-12-25
 
-- CI: только workflow **Build Windows**, артефакт `windows/` с установщиком NSIS.
-- Убраны GitHub Release (draft), Site deploy и автообновление.
+- Удалён workflow **CI** (тесты, guide:check, typecheck на GitHub).
+- Остался только **Build Windows** → артефакт `windows/` с установщиком NSIS.
+- Убраны Site deploy, GitHub Release и автообновление.
 
 ## [1.4.2] - 2026-12-25
 
