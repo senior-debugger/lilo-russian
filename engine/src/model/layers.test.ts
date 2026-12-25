@@ -8,6 +8,8 @@ import { sampleDesign } from "../stitch/sample-design";
 import {
   DESIGN_VERSION,
   hiddenLayerMessage,
+  DEFAULT_PICTURE_LAYER_NAME,
+  DEFAULT_STITCH_LAYER_NAME,
   hiddenStitchLayers,
   makeLayer,
   migrateDesignToLayers,
@@ -35,7 +37,7 @@ describe("normalizeLayers", () => {
   it("gives an old design one Stitches layer and changes nothing else", () => {
     const d = sampleDesign();
     const n = normalizeLayers(d);
-    expect(n.layers).toEqual([{ id: "layer-stitches", name: "Stitches", kind: "stitch", visible: true, locked: false }]);
+    expect(n.layers).toEqual([{ id: "layer-stitches", name: DEFAULT_STITCH_LAYER_NAME, kind: "stitch", visible: true, locked: false }]);
     expect(ids(n.objects)).toEqual(ids(d.objects));
     expect(n.objects.every((o) => o.layerId === "layer-stitches")).toBe(true);
     expect({ ...n, layers: undefined, objects: [] }).toEqual({ ...d, layers: undefined, objects: [] });
@@ -48,7 +50,10 @@ describe("normalizeLayers", () => {
 
   it("puts a Picture layer at the bottom when there are images", () => {
     const n = normalizeLayers({ ...sampleDesign(), images: [img("i1"), img("i2")] });
-    expect(n.layers!.map((l) => [l.name, l.kind])).toEqual([["Picture", "picture"], ["Stitches", "stitch"]]);
+    expect(n.layers!.map((l) => [l.name, l.kind])).toEqual([
+      [DEFAULT_PICTURE_LAYER_NAME, "picture"],
+      [DEFAULT_STITCH_LAYER_NAME, "stitch"],
+    ]);
     expect(n.images!.every((m) => m.layerId === "layer-picture")).toBe(true);
   });
 
@@ -92,7 +97,7 @@ describe("normalizeLayers", () => {
     const d = { ...twoLayers(), layers: [L("A", "stitch"), L("A", "stitch", { name: "dup" }), { id: "B", kind: "stitch" } as unknown as Layer] };
     const n = normalizeLayers(d);
     expect(ids(n.layers!)).toEqual(["A", "B"]);
-    expect(n.layers![1]).toEqual({ id: "B", name: "Stitches", kind: "stitch", visible: true, locked: false });
+    expect(n.layers![1]).toEqual({ id: "B", name: DEFAULT_STITCH_LAYER_NAME, kind: "stitch", visible: true, locked: false });
   });
 
   it("keeps empty layers", () => {
@@ -101,9 +106,9 @@ describe("normalizeLayers", () => {
   });
 
   it("makes ids and names that are not taken", () => {
-    const layers = [L("layer-stitches", "stitch", { name: "Stitches" })];
+    const layers = [L("layer-stitches", "stitch", { name: DEFAULT_STITCH_LAYER_NAME })];
     expect(newLayerId(layers, "layer-stitches")).toBe("layer-2");
-    expect(makeLayer(layers, "stitch").name).toBe("Stitches 2");
+    expect(makeLayer(layers, "stitch").name).toBe(`${DEFAULT_STITCH_LAYER_NAME} 2`);
   });
 });
 
@@ -116,7 +121,7 @@ describe("version 1 designs", () => {
     expect(migrated.version).toBe(DESIGN_VERSION);
     expect(designToStitchPlan(migrated)).toEqual(before);
     expect(ids(migrated.objects)).toEqual(ids(v1().objects));
-    expect(migrated.layers!.map((l) => l.name)).toEqual(["Picture", "Stitches"]);
+    expect(migrated.layers!.map((l) => l.name)).toEqual([DEFAULT_PICTURE_LAYER_NAME, DEFAULT_STITCH_LAYER_NAME]);
   });
 
   it("parseDesign reads them and writes version 2", () => {
@@ -188,7 +193,7 @@ describe("hidden layers", () => {
     const part = designToStitchPlan(hideB());
     expect(part.stitches.length).toBeLessThan(all.stitches.length);
     expect(part.stitches.every((s) => s.objectIndex < 1)).toBe(true);
-    expect(part.warnings.find((w) => w.code === "hidden-layer")?.message).toBe("1 layer is hidden — it won't be sewn: B");
+    expect(part.warnings.find((w) => w.code === "hidden-layer")?.message).toBe("1 слой скрыт — он не будет вышит: B");
     expect(all.warnings.some((w) => w.code === "hidden-layer")).toBe(false);
   });
 
@@ -217,7 +222,7 @@ describe("hidden layers", () => {
     d.layers = [{ ...d.layers![0], visible: false }, { ...d.layers![1], visible: false }, L("empty", "stitch", { visible: false })];
     const hidden = hiddenStitchLayers({ ...d, layers: d.layers });
     expect(hidden.map((l) => l.id)).toEqual(["A", "B"]);
-    expect(hiddenLayerMessage(hidden)).toBe("2 layers are hidden — they won't be sewn: A, B");
+    expect(hiddenLayerMessage(hidden)).toBe("2 слоёв скрыто — они не будут вышиты: A, B");
     expect(hiddenLayerMessage([])).toBeNull();
   });
 

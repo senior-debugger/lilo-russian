@@ -54,13 +54,13 @@ describe("custom-font lettering follows the sewing setup", () => {
 describe("letterHeightWarning", () => {
   it("is 6 mm at 40 wt and 4 mm at 60 wt", () => {
     expect([minLetterHeightFor(40), minLetterHeightFor(60)]).toEqual([6, 4]);
-    expect(letterHeightWarning(5.9, 40)).toMatch(/under 6 mm/);
+    expect(letterHeightWarning(5.9, 40)).toMatch(/ниже 6 мм/);
     expect(letterHeightWarning(6, 40)).toBeNull();
     expect(letterHeightWarning(5, 60)).toBeNull();
-    expect(letterHeightWarning(3.9, 60)).toMatch(/under 4 mm/);
+    expect(letterHeightWarning(3.9, 60)).toMatch(/ниже 4 мм/);
   });
   it("suggests 60 wt only while on 40 wt", () => {
-    expect(letterHeightWarning(5, 40)).toMatch(/60 wt/);
-    expect(letterHeightWarning(3, 60)).not.toMatch(/switch/);
+    expect(letterHeightWarning(5, 40)).toMatch(/60 нитей/);
+    expect(letterHeightWarning(3, 60)).not.toMatch(/выберите нить 60/);
   });
 });

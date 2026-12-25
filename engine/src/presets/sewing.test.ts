@@ -162,9 +162,9 @@ describe("sewing presets: the table", () => {
 
   it("the checklist names the needle, stabiliser and topping", () => {
     const text = resolveSewingSetup({ fabric: "towel", threadWeight: 60 }).checklist.join("\n");
-    expect(text).toMatch(/Needle: 75\/11/);
+    expect(text).toMatch(/Игла: 75\/11/);
     expect(text).toMatch(/65\/9/); // 60 wt advice
-    expect(text).toMatch(/Stabiliser: tear-away/);
-    expect(text).toMatch(/water-soluble topping/i);
+    expect(text).toMatch(/Подложка: tear-away/);
+    expect(text).toMatch(/водорастворим/i);
   });
 });
