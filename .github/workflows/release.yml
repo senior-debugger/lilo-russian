@@ -64,7 +64,14 @@ jobs:
           set -euo pipefail
           B="app/src-tauri/target/release/bundle/nsis"
           mkdir -p windows
-          cp "$B"/*-setup.exe windows/
+          shopt -s nullglob
+          exes=("$B"/*-setup.exe)
+          if [ ${#exes[@]} -eq 0 ]; then
+            echo "::error::no *-setup.exe under $B"
+            ls -la "$B" 2>/dev/null || ls -la "$(dirname "$B")" || true
+            exit 1
+          fi
+          cp "${exes[@]}" windows/
           ls -la windows/
 
       - uses: actions/upload-artifact@v4
@@ -96,20 +103,28 @@ jobs:
           set -euo pipefail
           TAG="$GITHUB_REF_NAME"
           VERSION="${TAG#v}"
-          EXE="$(find installer -name '*-setup.exe' -print -quit)"
-          [ -n "$EXE" ] || { echo "::error::no *-setup.exe in artifact"; exit 1; }
-          BASENAME="$(basename "$EXE")"
-          cp "$EXE" Lilo-windows-setup.exe
+          mapfile -t exes < <(find installer -name '*-setup.exe' -type f)
+          if [ "${#exes[@]}" -ne 1 ]; then
+            echo "::error::expected exactly one *-setup.exe in artifact, found ${#exes[@]}"
+            find installer -type f || true
+            exit 1
+          fi
+          EXE="${exes[0]}"
+          mkdir -p release-assets
+          cp "$EXE" "release-assets/$(basename "$EXE")"
+          cp "$EXE" release-assets/Lilo-windows-setup.exe
+          ls -la release-assets/
 
           NOTES="Установщик Windows для Lilo ${VERSION}."
           if node scripts/changelog-section.mjs "$TAG" > notes.md 2>/dev/null && ! grep -q TODO notes.md; then
             NOTES="$(cat notes.md)"
           fi
 
+          shopt -s nullglob
+          assets=(release-assets/*)
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" Lilo-windows-setup.exe "$BASENAME" --clobber
+            gh release upload "$TAG" "${assets[@]}" --clobber
           else
-            gh release create "$TAG" --title "Lilo ${VERSION}" --notes "$NOTES" \
-              Lilo-windows-setup.exe "$BASENAME"
+            gh release create "$TAG" --title "Lilo ${VERSION}" --notes "$NOTES" "${assets[@]}"
           fi
           gh release view "$TAG" --json url,assets --jq '"Release: \(.url)\n" + (.assets | map("  " + .name) | join("\n"))'
