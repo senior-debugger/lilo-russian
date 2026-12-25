@@ -1,6 +1,6 @@
 name: Release
 
-# Tag `v*`: build Windows installer, optional draft release. Manual run: same build, artifacts only.
+# Тег v*: Windows NSIS + черновик на GitHub. Вручную: только артефакт lilo-windows.
 on:
   push:
     tags: ["v*"]
@@ -26,11 +26,8 @@ jobs:
     defaults:
       run:
         shell: bash
-    env:
-      HAVE_UPDATER_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
-
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -41,7 +38,7 @@ jobs:
         with:
           workspaces: app/src-tauri
 
-      - name: Versions agree (and match the tag)
+      - name: Version (must match tag on release)
         id: v
         run: |
           if [ "$IS_RELEASE" = "true" ]; then
@@ -63,21 +60,10 @@ jobs:
         env:
           LILO_FONTS_CACHE: ${{ runner.temp }}/lilo-fonts-cache
 
-      - name: Updater signing (optional)
-        if: env.HAVE_UPDATER_KEY == 'true'
-        run: |
-          node -e '
-            const pub = require("fs").readFileSync("app/src-tauri/updater.pub", "utf8").trim();
-            const cfg = { bundle: { createUpdaterArtifacts: true }, plugins: { updater: { pubkey: pub } } };
-            console.log("LILO_TAURI_CONFIG=" + JSON.stringify(cfg));
-          ' >> "$GITHUB_ENV"
-
-      - name: Tauri build (NSIS)
+      - name: pnpm tauri build --bundles nsis
         env:
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           LILO_FONTS_CACHE: ${{ runner.temp }}/lilo-fonts-cache
-        run: pnpm tauri build --bundles nsis ${LILO_TAURI_CONFIG:+--config "$LILO_TAURI_CONFIG"}
+        run: pnpm tauri build --bundles nsis
 
       - name: Collect installer
         run: |
@@ -85,7 +71,6 @@ jobs:
           B="app/src-tauri/target/release/bundle/nsis"
           mkdir -p out
           cp "$B"/*-setup.exe out/
-          cp "$B"/*-setup.exe.sig out/ 2>/dev/null || true
           ls -la out
 
       - uses: actions/upload-artifact@v4
@@ -93,7 +78,7 @@ jobs:
           name: lilo-windows
           path: out/*
           if-no-files-found: error
-          retention-days: ${{ env.IS_RELEASE == 'true' && 7 || 14 }}
+          retention-days: 14
 
   release:
     name: Draft release
@@ -119,33 +104,13 @@ jobs:
           name: lilo-windows
           path: assets
 
-      - name: latest.json (when updater .sig is present)
-        run: |
-          set -euo pipefail
-          if compgen -G "assets/*-setup.exe.sig" > /dev/null; then
-            node scripts/make-latest-json.mjs --dir assets --version "$VERSION" --tag "$GITHUB_REF_NAME" \
-              --repo "$GITHUB_REPOSITORY" --notes-file notes.md --platforms windows > assets/latest.json
-          else
-            echo "::notice::No *-setup.exe.sig — skipping latest.json (set TAURI_SIGNING_PRIVATE_KEY for auto-update)."
-          fi
-
       - name: Stable download name
         working-directory: assets
         run: |
           set -euo pipefail
           setup="$(find . -maxdepth 1 -type f -name '*-setup.exe' | head -n 1)"
-          [ -n "$setup" ] || { echo "::error::no *-setup.exe in artifacts"; exit 1; }
+          [ -n "$setup" ] || { echo "::error::no *-setup.exe"; exit 1; }
           cp "$setup" Lilo-windows-setup.exe
-
-      - name: SHA256SUMS
-        working-directory: assets
-        run: |
-          files=()
-          for f in *; do
-            case "$f" in *.sig | latest.json | SHA256SUMS) ;; *) files+=("$f") ;; esac
-          done
-          sha256sum "${files[@]}" > SHA256SUMS
-          cat SHA256SUMS
 
       - name: Create draft release
         run: |
@@ -158,4 +123,4 @@ jobs:
           case "$VERSION" in *-*) pre="--prerelease" ;; esac
           gh release create "$GITHUB_REF_NAME" --draft --verify-tag $pre \
             --title "Lilo $VERSION" --notes-file notes.md assets/*
-          gh release view "$GITHUB_REF_NAME" --json url,isDraft,assets --jq '"Draft: \(.url)\n" + (.assets | map("  " + .name) | join("\n"))'
+          gh release view "$GITHUB_REF_NAME" --json url,isDraft --jq '"Draft: \(.url)"'

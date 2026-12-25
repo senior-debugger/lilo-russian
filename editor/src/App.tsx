@@ -15,8 +15,6 @@ import { EditorProvider, useEditor } from "./state/store";
 import { HelpPanel } from "./guide/HelpPanel";
 import { TourOverlay } from "./guide/Tour";
 import { guideStore, openHelpFor, closeHelp, startTour, useGuide } from "./guide/guideStore";
-import { UpdateBanner } from "./updates/UpdateBanner";
-import { UpdatesProvider } from "./updates/UpdatesProvider";
 
 // The Link view carries its own UI and stylesheet; load it on demand.
 const LinkApp = lazy(() => import("./link/LinkApp"));
@@ -122,7 +120,6 @@ function Shell() {
         )}
         <AppearanceMenu />
       </nav>
-      <UpdateBanner />
       <div className="app-view">
         {app.view === "home" && <HomeView />}
         {app.view === "editor" && <EditorShell />}
@@ -167,9 +164,7 @@ export default function App() {
       <EngineProvider>
         <EditorProvider>
           <ProjectProvider>
-            <UpdatesProvider>
-              <Shell />
-            </UpdatesProvider>
+            <Shell />
           </ProjectProvider>
         </EditorProvider>
       </EngineProvider>
