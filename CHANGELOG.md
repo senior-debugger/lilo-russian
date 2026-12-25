@@ -8,6 +8,11 @@ dated section for the release (see [docs/RELEASING.md](docs/RELEASING.md)).
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-25
+
+- Версии во всех файлах синхронизированы с тегом релиза (исправление сборки на Windows).
+- Полное отключение автообновления в приложении и упрощение release workflow.
+
 ## [1.4.1] - 2026-12-25
 
 - Русский интерфейс (форк senior-debugger/lilo-russian).
