@@ -7,6 +7,7 @@ import { createMockPlatform, type MockState } from "../platform/mock";
 import type { Platform } from "../platform";
 import { createEditorStore, defaultThread, type EditorStore } from "../state/editorStore";
 import { createPixelStore, type PixelStore } from "../state/pixelStore";
+import { UNREADABLE_MESSAGE } from "../io/stitchFiles";
 import { createProjectManager, type ProjectDeps, type ProjectManager } from "./manager";
 
 // no canvas in node: decoded reference pictures are stand-ins
@@ -233,7 +234,7 @@ describe("custom fonts travel inside the project", () => {
     await setup("tauri", fonts);
     withText("custom:Gone.ttf#0");
     await m.save();
-    expect(m.store.getState().notice?.text).toMatch(/no longer available/);
+    expect(m.store.getState().notice?.text).toMatch(/недоступен на этом устройстве/);
   });
 });
 
@@ -266,7 +267,7 @@ describe("a damaged project file", () => {
     expect(await r).toBe(true);
     expect(ids()).toEqual(["a", "b", "c"]);
     expect(m.store.getState().dirty).toBe(true);
-    expect(m.store.getState().notice?.text).toMatch(/previous save/);
+    expect(m.store.getState().notice?.text).toMatch(/предыдущего сохранения/);
     await m.save();
     expect(loadProject(mock.files.get(path)!).project.doc.design.objects.map((o) => o.id)).toEqual(["a", "b", "c"]);
   });
@@ -294,7 +295,7 @@ describe("the unsaved-changes guard (New, Open, close)", () => {
     expect(await m.newProject()).toBe(true);
     expect(m.store.getState().confirm).toBeNull();
     expect(st().design!.objects).toHaveLength(0);
-    expect(st().projectName).toBe("Untitled design");
+    expect(st().projectName).toBe("Дизайн без названия");
     expect(m.store.getState().path).toBeNull();
     expect(m.store.getState().history).toEqual([]);
     expect(st().source).toBeNull();
@@ -459,7 +460,7 @@ describe("autosave and the version history", () => {
     const undoDepth = st().undoLabel;
     expect(await m.restore(first)).toBe(true);
     expect(ids()).toEqual(["a", "b"]);
-    expect(st().undoLabel).toBe("Restore version");
+    expect(st().undoLabel).toBe("Восстановить версию");
     expect(m.store.getState().history.length).toBe(2); // the state before restoring was kept
     core.actions.undo();
     expect(ids()).toEqual(["a", "b", "c", "d"]);
@@ -609,7 +610,7 @@ describe("stitch files (PES, DST, ...)", () => {
     edit();
     const before = st().design;
     expect(await m.openFile({ path: "", name: "broken.pes", bytes: new Uint8Array([1, 2, 3, 4]) })).toBe(false);
-    expect(m.store.getState().notice).toEqual({ kind: "error", text: "Lilo couldn't read this file \u2014 it may be damaged or a format we don't support." });
+    expect(m.store.getState().notice).toEqual({ kind: "error", text: UNREADABLE_MESSAGE });
     expect(m.store.getState().confirm).toBeNull();
     expect(st().design).toBe(before);
   });
@@ -632,7 +633,7 @@ describe("stitch files (PES, DST, ...)", () => {
     expect(added.length).toBeGreaterThan(0);
     expect(added.every((o) => o.layerId === top.id)).toBe(true);
     expect(st().projectName).toBe("Crest");
-    expect(st().undoLabel).toBe("Import rooster");
+    expect(st().undoLabel).toBe("Импорт rooster");
     core.actions.undo();
     expect(st().design!.objects.map((o) => o.id)).toEqual(was.objects.map((o) => o.id));
     expect(st().design!.layers?.length ?? wasLayers.length).toBe(wasLayers.length);
@@ -648,7 +649,7 @@ describe("stitch files (PES, DST, ...)", () => {
 
   it("dropped on an empty canvas it opens as the design", async () => {
     await setup();
-    await core.actions.loadDesign(emptyDesign(), { name: "Untitled design" });
+    await core.actions.loadDesign(emptyDesign(), { name: "Дизайн без названия" });
     m.store.setState({ dirty: false });
     expect(await m.addStitchFile(stitchFile())).toBe(true);
     expect(st().projectName).toBe("rooster");
@@ -670,7 +671,7 @@ describe("stitch files (PES, DST, ...)", () => {
     await setup();
     const before = st().design;
     expect(await m.addStitchFile({ name: "broken.dst", bytes: new Uint8Array(10) })).toBe(false);
-    expect(m.store.getState().notice?.text).toMatch(/couldn't read this file/);
+    expect(m.store.getState().notice?.text).toBe(UNREADABLE_MESSAGE);
     expect(st().design).toBe(before);
   });
 });

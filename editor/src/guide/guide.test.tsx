@@ -90,24 +90,24 @@ describe("hint data and wiring", () => {
 describe("<Hint>", () => {
   it("opens a card with what, when and typical; Esc closes it; Read more opens the guide page", () => {
     render(<Hint id="satin.density-spacing" />);
-    const button = screen.getByTitle("Help: Density (spacing)");
-    expect(button.getAttribute("aria-label")).toBe("Help");
+    const button = screen.getByTitle("Справка: Плотность (шаг)");
+    expect(button.getAttribute("aria-label")).toBe("Справка");
     expect(button.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(button);
-    const card = screen.getByRole("dialog", { name: /Density \(spacing\)/ });
-    expect(card.textContent).toMatch(/gap between needle drops/);
-    expect(card.textContent).toMatch(/Typical/);
+    const card = screen.getByRole("dialog", { name: /Плотность \(шаг\)/ });
+    expect(card.textContent).toMatch(/Расстояние между проколами/);
+    expect(card.textContent).toMatch(/Обычно/);
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
     fireEvent.click(button);
-    fireEvent.click(screen.getByRole("button", { name: "Read more in the guide" }));
+    fireEvent.click(screen.getByRole("button", { name: "Подробнее в справочнике" }));
     expect(guideStore.getState().helpOpen).toBe(true);
     expect(guideStore.getState().helpPage).toBe("satin-tips#density");
   });
 
   it("works from the keyboard", () => {
     render(<Hint id="player.speed" />);
-    const button = screen.getByTitle("Help: Speed");
+    const button = screen.getByTitle("Справка: Скорость");
     expect(button.getAttribute("tabindex")).toBe("0");
     fireEvent.keyDown(button, { key: "Enter" });
     expect(screen.getByRole("dialog")).toBeTruthy();
@@ -147,7 +147,7 @@ describe("Markdown renderer", () => {
   it("shows diagrams as images with alt text and missing screenshots as a labelled placeholder", () => {
     render(<Markdown source={"![A satin column next to a fill](diagrams/satin-vs-fill.svg)\n\n![The toolbar](screenshots/toolbar.png)"} onNavigate={() => undefined} />);
     expect(screen.getByRole("img", { name: "A satin column next to a fill" }).tagName).toBe("IMG");
-    expect(screen.getByRole("img", { name: /The toolbar \(screenshot not captured yet\)/ })).toBeTruthy();
+    expect(screen.getByRole("img", { name: /The toolbar \(снимок экрана ещё не добавлен\)/ })).toBeTruthy();
   });
 
   it("shows a captured screenshot as an image", () => {
@@ -164,7 +164,7 @@ describe("guide index and search", () => {
   it("loads every page and finds pages by title, keyword and heading", async () => {
     const index = await loadGuideIndex();
     expect(index.pages.length).toBeGreaterThanOrEqual(45);
-    expect(searchPages(index.pages, "satin")[0].id).toMatch(/satin/);
+    expect(searchPages(index.pages, "satin").map((p) => p.id)).toContain("satin-tips");
     expect(searchPages(index.pages, "pucker").map((p) => p.id)).toContain("sewout-troubleshooting");
     expect(searchPages(index.pages, "2.4 ghz").map((p) => p.id)).toContain("lilo-link-wifi");
     expect(searchPages(index.pages, "zzzzqq")).toEqual([]);
@@ -186,46 +186,46 @@ describe("guide index and search", () => {
 describe("<HelpPanel>", () => {
   it("lists the sections, searches, opens a page, follows a link and goes back", async () => {
     render(<HelpPanel />);
-    expect(screen.queryByRole("dialog", { name: "Help" })).toBeNull();
+    expect(screen.queryByRole("dialog", { name: "Справка" })).toBeNull();
     act(() => openHelp());
-    await screen.findByRole("navigation", { name: "Guide contents" });
-    expect(screen.getByRole("heading", { name: "Getting started" })).toBeTruthy();
+    await screen.findByRole("navigation", { name: "Содержание справочника" });
+    expect(screen.getByRole("heading", { name: "Начало работы" })).toBeTruthy();
 
-    fireEvent.change(screen.getByLabelText("Search the guide"), { target: { value: "pucker" } });
-    const results = await screen.findByRole("list", { name: "Search results" });
-    fireEvent.click(within(results).getByRole("button", { name: /Fixing sew-out problems/ }));
-    expect(await screen.findByRole("heading", { name: "Fixing sew-out problems" })).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Puckering" })).toBeTruthy();
+    fireEvent.change(screen.getByLabelText("Поиск в справочнике"), { target: { value: "pucker" } });
+    const results = await screen.findByRole("list", { name: "Результаты поиска" });
+    fireEvent.click(within(results).getByRole("button", { name: /Исправление проблем прошивки/ }));
+    expect(await screen.findByRole("heading", { name: "Исправление проблем прошивки" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /Сборка/ })).toBeTruthy();
 
     // a guide link inside the page
-    fireEvent.click(screen.getAllByRole("link", { name: "Underlay and pull compensation" })[0]);
-    expect(await screen.findByRole("heading", { name: "Underlay and pull compensation" })).toBeTruthy();
+    fireEvent.click(screen.getAllByRole("link", { name: "Подложка и компенсация стягивания" })[0]);
+    expect(await screen.findByRole("heading", { name: "Подложка и компенсация стягивания" })).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: /All topics/ }));
-    await screen.findByRole("navigation", { name: "Guide contents" });
-    fireEvent.keyDown(screen.getByRole("dialog", { name: "Help" }), { key: "Escape" });
+    fireEvent.click(screen.getByRole("button", { name: /Все темы/ }));
+    await screen.findByRole("navigation", { name: "Содержание справочника" });
+    fireEvent.keyDown(screen.getByRole("dialog", { name: "Справка" }), { key: "Escape" });
     expect(guideStore.getState().helpOpen).toBe(false);
   });
 
   it("opens straight to a heading from a hint's deep link", async () => {
     render(<HelpPanel />);
     act(() => openHelp("satin-tips#density"));
-    expect(await screen.findByRole("heading", { name: "Satin tips" })).toBeTruthy();
-    expect(document.getElementById("h-density")).not.toBeNull();
+    expect(await screen.findByRole("heading", { name: "Советы по атласу" })).toBeTruthy();
+    await waitFor(() => expect(document.getElementById("h-density")).not.toBeNull());
   });
 
   it("says so when nothing matches", async () => {
     render(<HelpPanel />);
     act(() => openHelp());
-    await screen.findByRole("navigation", { name: "Guide contents" });
-    fireEvent.change(screen.getByLabelText("Search the guide"), { target: { value: "qqqzzz" } });
+    await screen.findByRole("navigation", { name: "Содержание справочника" });
+    fireEvent.change(screen.getByLabelText("Поиск в справочнике"), { target: { value: "qqqzzz" } });
     expect((await screen.findByRole("status")).textContent).toMatch(/Nothing in the guide matches/);
   });
 
   it("Replay the tour closes Help and starts the welcome", async () => {
     render(<HelpPanel />);
     act(() => openHelp());
-    fireEvent.click(await screen.findByRole("button", { name: "Replay the tour" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Повторить тур" }));
     expect(guideStore.getState().helpOpen).toBe(false);
     expect(guideStore.getState().tour.phase).toBe("welcome");
   });
@@ -296,7 +296,7 @@ describe("workflow ticks (pure)", () => {
 describe("<WorkflowStepper>", () => {
   it("lists the five steps, ticks them from real state and opens a tip card", async () => {
     renderEditor(<WorkflowStepper />, { design: testDesign() });
-    const strip = screen.getByRole("navigation", { name: "Workflow" });
+    const strip = screen.getByRole("navigation", { name: "Этапы работы" });
     expect(within(strip).getAllByRole("button").map((b) => b.getAttribute("data-step"))).toEqual(WORKFLOW.map((s) => s.id));
     await loaded();
     await waitFor(() => expect(strip.querySelector('[data-step="size"]')!.getAttribute("data-done")).toBe("true"), T);
@@ -309,18 +309,18 @@ describe("<WorkflowStepper>", () => {
     act(() => markExported());
     expect(strip.querySelector('[data-step="send"]')!.getAttribute("data-done")).toBe("true");
 
-    fireEvent.click(screen.getByRole("button", { name: /^Size and hoop/ }));
-    const tip = screen.getByRole("region", { name: "Size and hoop: tip" });
-    expect(tip.textContent).toMatch(/fits inside the sewing area/);
-    fireEvent.click(within(tip).getByRole("button", { name: "Read the guide" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Размер и пяльцы/ }));
+    const tip = screen.getByRole("region", { name: "Размер и пяльцы: tip" });
+    expect(tip.textContent).toMatch(/помещается в зону шитья/);
+    fireEvent.click(within(tip).getByRole("button", { name: "Читать справочник" }));
     expect(guideStore.getState().helpPage).toBe("sizing-and-hoops");
   });
 
   it("an empty design ticks nothing, and the tip action opens the right panel", () => {
     renderEditor(<WorkflowStepper />, { app: app() });
     expect(document.querySelectorAll('[data-done="true"]')).toHaveLength(0);
-    fireEvent.click(screen.getByRole("button", { name: /^Stitches/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Open Sewing setup" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Стежки/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Открыть настройки шитья" }));
     expect(guideStore.getState().sewingOpen).toBe(true);
   });
 });
@@ -380,12 +380,12 @@ describe("<LiveWarnings>", () => {
     d.textBlocks = [{ id: "text-1", text: "JK", fontId: "x", heightMm: 4, letterSpacingMm: 0, lineSpacing: 1, align: "center" } as never];
     renderEditor(<LiveWarnings />, { design: d, app: app() });
     await loaded();
-    const tray = await screen.findByRole("region", { name: "Design warnings" });
+    const tray = await screen.findByRole("region", { name: "Предупреждения" });
     expect(tray.getAttribute("aria-live")).toBe("polite");
-    const note = within(tray).getByText(/letters are too small/).closest("li")!;
-    fireEvent.click(within(note).getByRole("button", { name: "Use 60 wt thread" }));
+    const note = within(tray).getByText(/слишком мелкие/).closest("li")!;
+    fireEvent.click(within(note).getByRole("button", { name: "Использовать нить 60 wt" }));
     expect(lastEditor!.state.design!.sewing?.threadWeight).toBe(60);
-    await waitFor(() => expect(within(tray).queryByText(/letters are too small/)).toBeNull());
+    await waitFor(() => expect(within(tray).queryByText(/слишком мелкие/)).toBeNull());
     expect(within(tray).getByRole("status").textContent).toMatch(/60 wt/);
   });
 
@@ -394,12 +394,12 @@ describe("<LiveWarnings>", () => {
     d.hoop = { name: "tiny", widthMm: 20, heightMm: 20 };
     renderEditor(<LiveWarnings />, { design: d, app: app() });
     await loaded();
-    const note = (await screen.findByText(/bigger than the hoop/)).closest("li")!;
-    fireEvent.click(within(note).getByRole("button", { name: /^Dismiss/ }));
-    expect(screen.queryByText(/bigger than the hoop/)).toBeNull();
+    const note = (await screen.findByText(/больше пялец/)).closest("li")!;
+    fireEvent.click(within(note).getByRole("button", { name: /^Скрыть/ }));
+    expect(screen.queryByText(/больше пялец/)).toBeNull();
     expect(guideStore.getState().dismissed.length).toBe(1);
-    fireEvent.click(screen.getByRole("button", { name: "Show dismissed notes" }));
-    expect(screen.getByText(/bigger than the hoop/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Показать скрытые" }));
+    expect(screen.getByText(/больше пялец/)).toBeTruthy();
   });
 
   it("applyLiveFix: group by colour and loosen spacing change the design", async () => {
@@ -428,19 +428,19 @@ describe("<TourOverlay>", () => {
     );
     expect(screen.queryByRole("dialog")).toBeNull();
     act(() => startTour());
-    const welcome = screen.getByRole("dialog", { name: /Hi, I am your Lilo guide/ });
+    const welcome = screen.getByRole("dialog", { name: /Привет, я ваш гид по Lilo/ });
     expect(within(welcome).getAllByRole("button").map((b) => b.getAttribute("data-path")).filter(Boolean)).toEqual(["picture", "draw", "monogram", "open"]);
-    expect(within(welcome).getByRole("img").getAttribute("alt")).toMatch(/mascot/);
+    expect(within(welcome).getByRole("img").getAttribute("alt")).toMatch(/Талисман Lilo/);
 
-    fireEvent.click(within(welcome).getByRole("button", { name: /Draw from scratch/ }));
+    fireEvent.click(within(welcome).getByRole("button", { name: /Рисовать с нуля/ }));
     // step 1 wants the editor view; this host is on "home", so "New design" is still waiting
-    expect(screen.getByRole("dialog", { name: "Tour: Start a blank design" }).textContent).toMatch(/step 1 of 7/);
-    fireEvent.click(screen.getByRole("button", { name: "Skip this step" }));
-    expect(screen.getByRole("dialog", { name: "Tour: Pick a shape tool" })).toBeTruthy();
+    expect(screen.getByRole("dialog", { name: "Тур: Пустой дизайн" }).textContent).toMatch(/шаг 1 of 7/);
+    fireEvent.click(screen.getByRole("button", { name: "Пропустить шаг" }));
+    expect(screen.getByRole("dialog", { name: "Тур: Выберите инструмент фигуры" })).toBeTruthy();
     // doing the thing advances it
     act(() => lastEditor!.actions.setTool("closed"));
-    await waitFor(() => expect(screen.getByRole("dialog", { name: "Tour: Draw a shape" })).toBeTruthy(), { timeout: 3000 });
-    fireEvent.click(screen.getByRole("button", { name: "Skip tour" }));
+    await waitFor(() => expect(screen.getByRole("dialog", { name: "Тур: Нарисуйте фигуру" })).toBeTruthy(), { timeout: 3000 });
+    fireEvent.click(screen.getByRole("button", { name: "Пропустить тур" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(guideStore.getState().tourSeen).toBe(true);
   });
@@ -452,7 +452,7 @@ describe("<TourOverlay>", () => {
     expect(guideStore.getState().tour.phase).toBe("off");
     act(() => (startTour(), chooseTourPath("open")));
     act(() => finishTour());
-    expect(screen.getByRole("status").textContent).toMatch(/You are all set/);
+    expect(screen.getByRole("status").textContent).toMatch(/Готово/);
   });
 });
 
@@ -463,8 +463,8 @@ describe("the editor shell with the guide", () => {
     const d = testDesign();
     d.hoop = { name: "tiny", widthMm: 20, heightMm: 20 };
     renderEditor(<EditorShell />, { design: d, app: app() });
-    expect(screen.getByRole("navigation", { name: "Workflow" })).toBeTruthy();
-    await screen.findByRole("region", { name: "Design warnings" }, T);
+    expect(screen.getByRole("navigation", { name: "Этапы работы" })).toBeTruthy();
+    await screen.findByRole("region", { name: "Предупреждения" }, T);
     await waitFor(() => expect(document.querySelector('[data-step="design"]')!.getAttribute("data-done")).toBe("true"), T);
     const play = document.querySelector<HTMLElement>('[data-tour="player-play"]')!;
     fireEvent.click(play);

@@ -4,6 +4,8 @@ import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-libra
 import type { Design, DesignObject } from "@lilo/engine/light";
 import { lastEditor, renderEditor, testDesign } from "../test/helpers";
 import { BeforeYouSew } from "../sewing/BeforeYouSew";
+
+const DEFAULT_STITCH_LAYER_NAME = "Стежки";
 import { buildCommands } from "../tools/commands";
 import { Sequencer } from "./Sequencer";
 
@@ -48,18 +50,18 @@ describe("Layers panel", () => {
   it("shows the banner, the top layer first, and each layer's sew range", async () => {
     renderEditor(<Sequencer />, { design: twoLayerDesign() });
     await loaded();
-    expect(screen.getByText("Bottom sews first. Top sews last and sits on top.")).toBeTruthy();
+    expect(screen.getByText("Снизу вышивается первым. Сверху — последним и лежит поверх.")).toBeTruthy();
     expect(layerNames()).toEqual(["Front", "Back"]); // top of the list = the layer that sews last
-    expect(screen.getByText("sews 3")).toBeTruthy();
-    expect(screen.getByText("sews 1–2")).toBeTruthy();
+    expect(screen.getByText("вышивает 3")).toBeTruthy();
+    expect(screen.getByText("вышивает 1–2")).toBeTruthy();
     expect(screen.getAllByRole("tree")).toHaveLength(1);
-    expect(screen.getAllByRole("treeitem", { name: /layer/ }).length).toBe(2);
+    expect(screen.getAllByRole("treeitem", { name: /слой/i }).length).toBe(2);
   });
 
   it("an old design gets a Stitches layer when it loads", async () => {
     renderEditor(<Sequencer />, { design: testDesign() });
     await loaded();
-    expect(layerNames()).toEqual(["Stitches"]);
+    expect(layerNames()).toEqual([DEFAULT_STITCH_LAYER_NAME]);
     expect(lastEditor!.state.design!.objects.every((o) => o.layerId === "layer-stitches")).toBe(true);
   });
 
@@ -75,8 +77,8 @@ describe("Layers panel", () => {
     renderEditor(<Sequencer />, { design: twoLayerDesign() });
     await loaded();
     fireEvent.click(screen.getByText("Back"));
-    fireEvent.click(screen.getByRole("button", { name: "New stitch layer" }));
-    expect(layersOf().map((l) => l.name)).toEqual(["Back", "Stitches", "Front"]);
+    fireEvent.click(screen.getByRole("button", { name: "Новый слой стежков" }));
+    expect(layersOf().map((l) => l.name)).toEqual(["Back", DEFAULT_STITCH_LAYER_NAME, "Front"]);
     expect(lastEditor!.state.activeLayerId).toBe(layersOf()[1].id);
     act(() => lastEditor!.actions.undo());
     expect(layersOf().map((l) => l.name)).toEqual(["Back", "Front"]);
@@ -112,7 +114,7 @@ describe("Layers panel", () => {
     renderEditor(<Sequencer />, { design: twoLayerDesign() });
     await loaded();
     fireEvent.doubleClick(screen.getByText("Front"));
-    const input = screen.getByLabelText("Rename layer Front");
+    const input = screen.getByLabelText("Переименовать: слой Front");
     fireEvent.change(input, { target: { value: "Details" } });
     fireEvent.keyDown(input, { key: "Enter" });
     expect(layerNames()).toEqual(["Details", "Back"]);
@@ -123,7 +125,7 @@ describe("Layers panel", () => {
   it("moving a layer up sews it later: its shapes follow, and the sew order flips", async () => {
     renderEditor(<Sequencer />, { design: twoLayerDesign() });
     await loaded();
-    fireEvent.click(screen.getByLabelText("Move layer Back up"));
+    fireEvent.click(screen.getByLabelText("Поднять слой Back"));
     expect(layersOf().map((l) => l.id)).toEqual(["front", "back"]);
     expect(ids()).toEqual(["s1", "f1", "r1"]);
     await waitFor(() => {
@@ -154,12 +156,12 @@ describe("Layers panel", () => {
     renderEditor(<Sequencer />, { design: twoLayerDesign() });
     await loaded();
     const before = lastEditor!.state.planResult!.stats.stitchCount;
-    fireEvent.click(screen.getByLabelText("Hide layer Front"));
+    fireEvent.click(screen.getByLabelText("Скрыть слой Front"));
     await waitFor(() => expect(lastEditor!.state.planResult!.stats.stitchCount).toBeLessThan(before), T);
     const warning = lastEditor!.state.planResult!.warnings.find((w) => w.code === "hidden-layer");
-    expect(warning?.message).toBe("1 layer is hidden — it won't be sewn: Front");
-    expect(screen.getByText("hidden, not sewn")).toBeTruthy();
-    expect(screen.getByLabelText("Show layer Front")).toBeTruthy();
+    expect(warning?.message).toBe("1 слой скрыт — он не будет вышит: Front");
+    expect(screen.getByText("скрыт, не вышивается")).toBeTruthy();
+    expect(screen.getByLabelText("Показать слой Front")).toBeTruthy();
     // the hidden layer's objects are not drawn or sewn but keep their own switches
     expect(lastEditor!.state.design!.objects.find((o) => o.id === "s1")!.visible).toBeUndefined();
     act(() => lastEditor!.actions.undo());
@@ -169,15 +171,15 @@ describe("Layers panel", () => {
   it("Before you sew says a layer is hidden", async () => {
     renderEditor(<BeforeYouSew />, { design: twoLayerDesign() });
     await loaded();
-    expect(screen.queryByText(/is hidden/)).toBeNull();
+    expect(screen.queryByText(/скрыт/)).toBeNull();
     act(() => lastEditor!.actions.setLayerVisible("front", false));
-    await waitFor(() => expect(screen.getByText("1 layer is hidden — it won't be sewn: Front")).toBeTruthy(), T);
+    await waitFor(() => expect(screen.getByText("1 слой скрыт — он не будет вышит: Front")).toBeTruthy(), T);
   });
 
   it("locks a layer: select-all skips it, and moves and deletes leave it alone", async () => {
     renderEditor(<Sequencer />, { design: twoLayerDesign() });
     await loaded();
-    fireEvent.click(screen.getByLabelText("Lock layer Front"));
+    fireEvent.click(screen.getByLabelText("Заблокировать слой Front"));
     expect(layersOf()[1].locked).toBe(true);
     act(() => lastEditor!.actions.selectAll());
     expect(lastEditor!.state.selectedIds).toEqual(["f1", "r1"]);
@@ -196,7 +198,7 @@ describe("Layers panel", () => {
     renderEditor(<Sequencer />, { design: twoLayerDesign() });
     await loaded();
     fireEvent.click(screen.getByText("Front"));
-    fireEvent.click(screen.getByRole("button", { name: "Merge down" }));
+    fireEvent.click(screen.getByRole("button", { name: "Объединить вниз" }));
     expect(layersOf().map((l) => l.id)).toEqual(["back"]);
     expect(ids()).toEqual(["f1", "r1", "s1"]);
     expect(lastEditor!.state.design!.objects.every((o) => o.layerId === "back")).toBe(true);
@@ -217,21 +219,21 @@ describe("Layers panel", () => {
     renderEditor(<Sequencer />, { design: twoLayerDesign() });
     await loaded();
     fireEvent.click(screen.getByText("Front"));
-    fireEvent.click(screen.getByRole("button", { name: "Delete layer" }));
+    fireEvent.click(screen.getByRole("button", { name: "Удалить слой" }));
     const ask = screen.getByRole("alertdialog");
-    expect(ask.textContent).toMatch(/Delete Front and the 1 shape/);
-    fireEvent.click(within(ask).getByRole("button", { name: "Keep it" }));
+    expect(ask.textContent).toMatch(/Удалить.*Front.*форм/);
+    fireEvent.click(within(ask).getByRole("button", { name: "Оставить" }));
     expect(layersOf()).toHaveLength(2);
-    fireEvent.click(screen.getByRole("button", { name: "Delete layer" }));
-    fireEvent.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "Delete" }));
+    fireEvent.click(screen.getByRole("button", { name: "Удалить слой" }));
+    fireEvent.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "Удалить" }));
     expect(layersOf().map((l) => l.id)).toEqual(["back"]);
     expect(ids()).toEqual(["f1", "r1"]);
     act(() => lastEditor!.actions.undo());
     expect(ids()).toEqual(["f1", "r1", "s1"]);
     // an empty layer goes without a question
-    fireEvent.click(screen.getByRole("button", { name: "New stitch layer" }));
+    fireEvent.click(screen.getByRole("button", { name: "Новый слой стежков" }));
     const n = layersOf().length;
-    fireEvent.click(screen.getByRole("button", { name: "Delete layer" }));
+    fireEvent.click(screen.getByRole("button", { name: "Удалить слой" }));
     expect(screen.queryByRole("alertdialog")).toBeNull();
     expect(layersOf().length).toBe(n - 1);
   });
@@ -239,14 +241,14 @@ describe("Layers panel", () => {
   it("a picture goes into the selected picture layer, and the layer's opacity multiplies the picture's", async () => {
     renderEditor(<Sequencer />, { design: twoLayerDesign() });
     await loaded();
-    fireEvent.click(screen.getByRole("button", { name: "New picture layer" }));
+    fireEvent.click(screen.getByRole("button", { name: "Новый слой изображений" }));
     const pic = layersOf().find((l) => l.kind === "picture")!;
     expect(lastEditor!.state.activeLayerId).toBe(pic.id);
     await act(() => lastEditor!.actions.addRefImage({ name: "ref.png", bytes: new Uint8Array(4) }));
     expect(lastEditor!.state.design!.images![0].layerId).toBe(pic.id);
     // the picture layer sits above Front, so the order is back, front, picture
     expect(layersOf().map((l) => l.kind)).toEqual(["stitch", "stitch", "picture"]);
-    const slider = screen.getByLabelText(`${pic.name} opacity`);
+    const slider = screen.getByLabelText(`прозрачность ${pic.name}`);
     fireEvent.change(slider, { target: { value: "0.5" } });
     expect(layersOf().find((l) => l.id === pic.id)!.opacity).toBe(0.5);
     expect(lastEditor!.state.refImages[0].layerOpacity).toBe(0.5);
@@ -263,7 +265,7 @@ describe("Layers panel", () => {
     await act(() => lastEditor!.actions.addRefImage({ name: "ref.png", bytes: new Uint8Array(4) }));
     const pic = layersOf().find((l) => l.kind === "picture")!;
     const stitches = lastEditor!.state.planResult!.stats.stitchCount;
-    fireEvent.click(screen.getByLabelText(`Hide layer ${pic.name}`));
+    fireEvent.click(screen.getByLabelText(`Скрыть слой ${pic.name}`));
     expect(lastEditor!.state.refImages[0].layerVisible).toBe(false);
     await new Promise((r) => setTimeout(r, 300));
     expect(lastEditor!.state.planResult!.stats.stitchCount).toBe(stitches);
@@ -324,7 +326,7 @@ describe("Layers panel: keyboard", () => {
   it("arrow keys move between rows, Right and Left open and close a layer", async () => {
     renderEditor(<Sequencer />, { design: twoLayerDesign() });
     await loaded();
-    const front = item("Stitch layer Front");
+    const front = item("Слой стежков Front");
     front.focus();
     fireEvent.keyDown(front, { key: "ArrowDown" });
     expect(document.activeElement!.getAttribute("data-key")).toBe("obj:s1");
@@ -340,11 +342,11 @@ describe("Layers panel: keyboard", () => {
   it("Alt+arrow moves a layer, one undo step", async () => {
     renderEditor(<Sequencer />, { design: twoLayerDesign() });
     await loaded();
-    const back = item("Stitch layer Back");
+    const back = item("Слой стежков Back");
     back.focus();
     fireEvent.keyDown(back, { key: "ArrowUp", altKey: true });
     expect(layersOf().map((l) => l.id)).toEqual(["front", "back"]);
-    expect(screen.getByRole("status").textContent).toMatch(/Moved layer Back up/);
+    expect(screen.getByRole("status").textContent).toMatch(/Слой Back перемещён вверх/);
     expect(document.activeElement!.getAttribute("data-key")).toBe("layer:back"); // focus stays on the moved layer
     act(() => lastEditor!.actions.undo());
     expect(layersOf().map((l) => l.id)).toEqual(["back", "front"]);
@@ -367,7 +369,7 @@ describe("Layers panel: keyboard", () => {
   it("Space shows or hides the focused row; L locks a layer; Enter selects", async () => {
     renderEditor(<Sequencer />, { design: twoLayerDesign() });
     await loaded();
-    const front = item("Stitch layer Front");
+    const front = item("Слой стежков Front");
     front.focus();
     fireEvent.keyDown(front, { key: " " });
     expect(layersOf()[1].visible).toBe(false);
@@ -385,16 +387,16 @@ describe("Layers panel: keyboard", () => {
     await loaded();
     const tabbable = [...document.querySelectorAll("[role=treeitem]")].filter((e) => e.getAttribute("tabindex") === "0");
     expect(tabbable).toHaveLength(1);
-    expect(screen.getByRole("tree").getAttribute("aria-label")).toMatch(/Layers/);
+    expect(screen.getByRole("tree").getAttribute("aria-label")).toMatch(/Слои/);
     expect(document.querySelectorAll("[role=group]").length).toBeGreaterThan(0);
   });
 
   it("F2 renames the focused layer", async () => {
     renderEditor(<Sequencer />, { design: twoLayerDesign() });
     await loaded();
-    const back = item("Stitch layer Back");
+    const back = item("Слой стежков Back");
     back.focus();
     fireEvent.keyDown(back, { key: "F2" });
-    expect(screen.getByLabelText("Rename layer Back")).toBeTruthy();
+    expect(screen.getByLabelText("Переименовать: слой Back")).toBeTruthy();
   });
 });
