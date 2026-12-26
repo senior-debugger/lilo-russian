@@ -1,4 +1,5 @@
-import { deflateSync } from "node:zlib";
+import { deflateSync, inflateSync } from "node:zlib";
+import type { ImageDataLike } from "../../src/autodigitize/types";
 
 const crcTable = (() => {
   const t = new Uint32Array(256);
@@ -52,4 +53,89 @@ export function encodePng(width: number, height: number, rgba: Uint8Array | Uint
     at += p.length;
   }
   return out;
+}
+
+function readChunk(buf: Uint8Array, at: number): { type: string; data: Uint8Array; next: number } | null {
+  if (at + 8 > buf.length) return null;
+  const dv = new DataView(buf.buffer, buf.byteOffset + at);
+  const len = dv.getUint32(0);
+  const type = String.fromCharCode(buf[at + 4], buf[at + 5], buf[at + 6], buf[at + 7]);
+  const data = buf.subarray(at + 8, at + 8 + len);
+  return { type, data, next: at + 12 + len };
+}
+
+function paeth(a: number, b: number, c: number): number {
+  const p = a + b - c;
+  const pa = Math.abs(p - a);
+  const pb = Math.abs(p - b);
+  const pc = Math.abs(p - c);
+  if (pa <= pb && pa <= pc) return a;
+  if (pb <= pc) return b;
+  return c;
+}
+
+function unfilterScanline(filter: number, row: Uint8Array, bpp: number, prev: Uint8Array | null): Uint8Array {
+  const out = new Uint8Array(row.length);
+  for (let i = 0; i < row.length; i++) {
+    const left = i >= bpp ? out[i - bpp] : 0;
+    const up = prev ? prev[i] : 0;
+    const upLeft = prev && i >= bpp ? prev[i - bpp] : 0;
+    let v = row[i];
+    if (filter === 1) v = (v + left) & 0xff;
+    else if (filter === 2) v = (v + up) & 0xff;
+    else if (filter === 3) v = (v + Math.floor((left + up) / 2)) & 0xff;
+    else if (filter === 4) v = (v + paeth(left, up, upLeft)) & 0xff;
+    out[i] = v;
+  }
+  return out;
+}
+
+/** Decode 8-bit RGB/RGBA PNG (interlace not supported). */
+export function decodePng(bytes: Uint8Array): ImageDataLike {
+  const sig = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+  for (let i = 0; i < sig.length; i++) if (bytes[i] !== sig[i]) throw new Error("Not a PNG");
+  const idats: Uint8Array[] = [];
+  let width = 0;
+  let height = 0;
+  let colorType = 0;
+  for (let at = 8; at < bytes.length; ) {
+    const ch = readChunk(bytes, at);
+    if (!ch) break;
+    if (ch.type === "IHDR") {
+      const dv = new DataView(ch.data.buffer, ch.data.byteOffset, ch.data.byteLength);
+      width = dv.getUint32(0);
+      height = dv.getUint32(4);
+      colorType = ch.data[9];
+      if (ch.data[8] !== 8) throw new Error("PNG: only 8-bit depth supported");
+    } else if (ch.type === "IDAT") idats.push(ch.data);
+    at = ch.next;
+  }
+  const bpp = colorType === 6 ? 4 : colorType === 2 ? 3 : (() => { throw new Error("PNG: need RGB or RGBA"); })();
+  const packed = inflateSync(Buffer.concat(idats.map((d) => Buffer.from(d))));
+  const stride = width * bpp;
+  const rgba = new Uint8ClampedArray(width * height * 4);
+  let prev: Uint8Array | null = null;
+  let rawAt = 0;
+  for (let y = 0; y < height; y++) {
+    const filter = packed[rawAt++];
+    const row = packed.subarray(rawAt, rawAt + stride);
+    rawAt += stride;
+    const decoded = unfilterScanline(filter, row, bpp, prev);
+    prev = decoded;
+    for (let x = 0; x < width; x++) {
+      const di = (y * width + x) * 4;
+      if (bpp === 4) {
+        rgba[di] = decoded[x * 4];
+        rgba[di + 1] = decoded[x * 4 + 1];
+        rgba[di + 2] = decoded[x * 4 + 2];
+        rgba[di + 3] = decoded[x * 4 + 3];
+      } else {
+        rgba[di] = decoded[x * 3];
+        rgba[di + 1] = decoded[x * 3 + 1];
+        rgba[di + 2] = decoded[x * 3 + 2];
+        rgba[di + 3] = 255;
+      }
+    }
+  }
+  return { width, height, data: rgba };
 }

@@ -784,11 +784,22 @@ export function createEditorStore(engine: EngineClient): EditorStore {
       try {
         const d = await decodeFile(file);
         decoded = d;
-        const sourceAnalysis = d.kind === "raster" ? analyzeRasterImage(d.image, get().options.removeBackground) : null;
+        let options = get().options;
+        let sourceAnalysis = d.kind === "raster" ? analyzeRasterImage(d.image, options.removeBackground) : null;
+        if (d.kind === "raster" && sourceAnalysis?.complex) {
+          const patch: Partial<DigitizeUiOptions> = {};
+          if (options.colors === DEFAULT_UI_OPTIONS.colors) patch.colors = 10;
+          if (options.removeBackground === DEFAULT_UI_OPTIONS.removeBackground) patch.removeBackground = false;
+          if (patch.colors !== undefined || patch.removeBackground !== undefined) {
+            options = { ...options, ...patch };
+            sourceAnalysis = analyzeRasterImage(d.image, options.removeBackground);
+          }
+        }
         set({
           source: { name: file.name, kind: d.kind, width: d.kind === "raster" ? d.image.width : 0, height: d.kind === "raster" ? d.image.height : 0, reference: d.reference },
           stages: { quantized: null, palette: [], imageToMm: null },
           projectName: file.name.replace(/\.[^.]+$/, ""),
+          options,
           sourceAnalysis,
         });
         setSel([]);

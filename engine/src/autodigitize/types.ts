@@ -15,7 +15,7 @@ export interface ImageDataLike {
 }
 
 export interface AutoDigitizeOptions {
-  /** Number of thread colours to quantise to (2-12). Default 6. */
+  /** Number of thread colours to quantise to (2-12). Default 6; complex rasters use 10 when this is omitted. */
   colors: number;
   /** Thread catalogue id (see `CATALOGUES`). Default "brother-embroidery". */
   catalogueId: string;
@@ -31,7 +31,7 @@ export interface AutoDigitizeOptions {
   minRegionMm2: number;
   /** Outline simplification tolerance in mm. Default 0.1. */
   simplifyMm: number;
-  /** Key out the dominant corner colour (or transparency). Default true. */
+  /** Key out the dominant corner colour (or transparency). Default true; complex rasters keep the scene when this is omitted. */
   removeBackground: boolean;
   /** Longest side the image is downscaled to before processing. Default 1200. */
   maxImageSide: number;

@@ -47,7 +47,7 @@ export function DigitizePanel({ onOpen, children }: { onOpen: () => void; childr
       {sourceAnalysis?.complex && (
         <div className="digitize-banner" role="status">
           <p className="small">
-            Похоже на рисунок с тенями и текстурой: авто-оцифровка сильно упростит детали. Лучше подходят плоский логотип, SVG или «Щелчок для стежка».
+            Похоже на рисунок с тенями и текстурой: авто-оцифровка построит упрощённый постер из нитей, а не копию картинки. Лучше SVG, больше цветов или «Щелчок для стежка»; режим эскиза/фото — в планах.
           </p>
           <p className="muted small">Попробуйте больше цветов (10–12), Premium, фон «Оставить», увеличить размер.</p>
           <button type="button" className="wide" disabled={working} onClick={() => actions.applyDigitizeRecommendations()}>

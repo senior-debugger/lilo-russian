@@ -42,6 +42,29 @@ export interface TraceConfig {
 
 export const DEFAULT_TRACE_CONFIG: TraceConfig = { filterSpeckle: 6, cornerThreshold: 60, lengthThreshold: 4 };
 
+/** Max `colorPrecision` this vtracer build accepts without panicking (visioncortex 0.8.8). */
+export const FLAT_PALETTE_COLOR_PRECISION = 6;
+
+/**
+ * Well-separated paint colours for an already-flat label map. Thread hexes can sit close together
+ * (skin / snow / brown); vtracer must not re-cluster them. Index = label, last entry = background.
+ */
+const TRACE_SWATCHES: [number, number, number][] = [
+  [255, 0, 0],
+  [0, 255, 0],
+  [0, 0, 255],
+  [255, 255, 0],
+  [255, 0, 255],
+  [0, 255, 255],
+  [255, 128, 0],
+  [128, 0, 255],
+  [0, 128, 255],
+  [255, 0, 128],
+  [128, 255, 0],
+  [0, 255, 128],
+  [32, 32, 32],
+];
+
 const MARKER_CANDIDATES: [number, number, number][] = [
   [0, 255, 0],
   [255, 0, 255],
@@ -51,7 +74,6 @@ const MARKER_CANDIDATES: [number, number, number][] = [
   [255, 128, 0],
 ];
 
-/** A colour far from every palette colour, painted over the background so vtracer sees opaque pixels. */
 function markerColour(palette: [number, number, number][]): [number, number, number] {
   let best = MARKER_CANDIDATES[0];
   let bestD = -1;
@@ -65,17 +87,81 @@ function markerColour(palette: [number, number, number][]): [number, number, num
   return best;
 }
 
+function markerHex(marker: [number, number, number]): string {
+  return ("#" + marker.map((v) => v.toString(16).padStart(2, "0")).join("")).toUpperCase();
+}
+
+function vtracerConfig(config: TraceConfig, opts: { colorPrecision: number; binary: boolean }) {
+  return {
+    binary: opts.binary,
+    mode: "polygon" as const,
+    hierarchical: "cutout" as const,
+    cornerThreshold: config.cornerThreshold,
+    lengthThreshold: config.lengthThreshold,
+    maxIterations: 10,
+    spliceThreshold: 45,
+    filterSpeckle: config.filterSpeckle,
+    colorPrecision: opts.colorPrecision,
+    layerDifference: 16,
+    pathPrecision: 2,
+  };
+}
+
+function parseFill(tag: string): [number, number, number] | null {
+  const fill = /\sfill="([^"]*)"/i.exec(tag)?.[1];
+  if (!fill) return null;
+  const hex = fill.trim();
+  const m = /^#([0-9a-f]{6})$/i.exec(hex);
+  if (!m) return null;
+  const n = Number.parseInt(m[1], 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function nearestIndex(rgb: [number, number, number], colours: [number, number, number][]): number {
+  let best = 0;
+  let bestD = Infinity;
+  for (let i = 0; i < colours.length; i++) {
+    const c = colours[i];
+    const d = (rgb[0] - c[0]) ** 2 + (rgb[1] - c[1]) ** 2 + (rgb[2] - c[2]) ** 2;
+    if (d < bestD) {
+      bestD = d;
+      best = i;
+    }
+  }
+  return best;
+}
+
+function withFill(tag: string, fillHex: string): string {
+  const want = fillHex.startsWith("#") ? fillHex : `#${fillHex}`;
+  if (/\sfill="/i.test(tag)) return tag.replace(/\sfill="[^"]*"/i, ` fill="${want}"`);
+  return tag.replace("<path", `<path fill="${want}"`);
+}
+
+function dropMarkerPaths(svg: string, markerFill: string): string[] {
+  const paths: string[] = [];
+  const re = /<path\b[^>]*>/g;
+  let m: RegExpExecArray | null;
+  const markerUpper = markerFill.toUpperCase();
+  while ((m = re.exec(svg))) {
+    const tag = m[0];
+    const fill = /\sfill="([^"]*)"/i.exec(tag)?.[1];
+    if (fill && fill.toUpperCase() === markerUpper) continue;
+    if (!/\sd="/.test(tag)) continue;
+    paths.push(tag);
+  }
+  return paths;
+}
+
 export interface TraceResult {
   /** SVG with one `<path>` per colour region (cutout mode: no overlaps), background removed. */
   svg: string;
 }
 
 /**
- * Trace the flat-colour label image with vtracer in *cutout* mode: every region is its own shape
- * with holes where other colours sit, so nothing overlaps (no double stitching). The background is
- * painted with a marker colour and dropped from the output.
+ * Single-pass cutout trace of the real thread colours (legacy). Low `colorPrecision` can merge
+ * similar threads — kept for regression tests only.
  */
-export function traceQuantized(q: Quantized, config: TraceConfig = DEFAULT_TRACE_CONFIG): TraceResult {
+export function traceQuantizedSinglePass(q: Quantized, config: TraceConfig, colorPrecision: number): TraceResult {
   if (!isVtracerInitialised()) throw new Error("vtracer is not initialised: call initVtracer() first");
   const { width: w, height: h, labels, palette } = q;
   const colours = palette.map((c) => hexToRgb(c.thread.hex));
@@ -89,23 +175,46 @@ export function traceQuantized(q: Quantized, config: TraceConfig = DEFAULT_TRACE
     px[i * 4 + 2] = c[2];
     px[i * 4 + 3] = 255;
   }
-  const raw = to_svg(px, w, h, {
-    binary: false,
-    mode: "polygon",
-    hierarchical: "cutout",
-    cornerThreshold: config.cornerThreshold,
-    lengthThreshold: config.lengthThreshold,
-    maxIterations: 10,
-    spliceThreshold: 45,
-    filterSpeckle: config.filterSpeckle,
-    colorPrecision: 1,
-    layerDifference: 16,
-    pathPrecision: 2,
-  });
-  const markerHex = "#" + marker.map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase();
-  const svg = raw
-    .split("\n")
-    .filter((line) => !line.toUpperCase().includes(`FILL="${markerHex}"`))
-    .join("\n");
+  const raw = to_svg(px, w, h, vtracerConfig(config, { binary: false, colorPrecision }));
+  const svg = dropMarkerPaths(raw, markerHex(marker)).join("\n");
   return { svg };
+}
+
+/**
+ * Trace the flat-colour label image with vtracer in *cutout* mode: every region is its own shape
+ * with holes where other colours sit, so nothing overlaps (no double stitching). Labels are painted
+ * with well-separated swatches so vtracer cannot merge nearby thread colours; fills are mapped back
+ * to the catalogue hex.
+ */
+export function traceQuantized(q: Quantized, config: TraceConfig = DEFAULT_TRACE_CONFIG): TraceResult {
+  if (!isVtracerInitialised()) throw new Error("vtracer is not initialised: call initVtracer() first");
+  const { width: w, height: h, labels, palette } = q;
+  if (palette.length + 1 > TRACE_SWATCHES.length) {
+    throw new Error(`Too many thread colours to trace (${palette.length}).`);
+  }
+  const swatches = TRACE_SWATCHES.slice(0, palette.length + 1);
+  const bgIndex = palette.length;
+  const px = new Uint8Array(w * h * 4);
+  for (let i = 0; i < w * h; i++) {
+    const l = labels[i];
+    const c = l === NO_LABEL || l >= palette.length ? swatches[bgIndex] : swatches[l];
+    px[i * 4] = c[0];
+    px[i * 4 + 1] = c[1];
+    px[i * 4 + 2] = c[2];
+    px[i * 4 + 3] = 255;
+  }
+  const raw = to_svg(px, w, h, vtracerConfig(config, { binary: false, colorPrecision: FLAT_PALETTE_COLOR_PRECISION }));
+  const paths: string[] = [];
+  const re = /<path\b[^>]*>/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(raw))) {
+    const tag = m[0];
+    if (!/\sd="/.test(tag)) continue;
+    const rgb = parseFill(tag);
+    if (!rgb) continue;
+    const idx = nearestIndex(rgb, swatches);
+    if (idx === bgIndex) continue;
+    paths.push(withFill(tag, palette[idx].thread.hex));
+  }
+  return { svg: paths.join("\n") };
 }

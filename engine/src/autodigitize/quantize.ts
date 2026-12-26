@@ -17,6 +17,14 @@ export interface Quantized {
   image: ImageDataLike;
 }
 
+export interface QuantizeOptions {
+  /**
+   * 3×3 majority filter on label indices. Default true (good for logos). Set false for shaded art so
+   * 1 px strokes and hatching survive.
+   */
+  majorityFilter?: boolean;
+}
+
 /** Pixels whose colour differs from a 4-neighbour by more than this (RGB distance) are "edge" pixels. */
 const EDGE_THRESHOLD = 28;
 const MAX_SAMPLES = 150_000;
@@ -75,7 +83,8 @@ function usedColours(candidates: [number, number, number][], sample: [number, nu
  * thread (CIEDE2000), merge colours that snap to the same thread, assign every pixel, then smooth
  * single-pixel noise with a 3x3 plurality filter.
  */
-export function quantize(p: Prepped, colors: number, threads: readonly ThreadEntry[]): Quantized {
+export function quantize(p: Prepped, colors: number, threads: readonly ThreadEntry[], options: QuantizeOptions = {}): Quantized {
+  const majorityFilter = options.majorityFilter !== false;
   const { width: w, height: h, rgb, fg } = p;
   const n = w * h;
 
@@ -154,26 +163,28 @@ export function quantize(p: Prepped, colors: number, threads: readonly ThreadEnt
     labels[i] = k;
   }
 
-  // 4. 3x3 plurality filter over foreground pixels (kills isolated pixels and 1 px lines).
+  // 4. Optional 3x3 plurality filter (kills isolated pixels and 1 px lines — skip for complex art).
   const smoothed = labels.slice();
-  const counts = new Int32Array(finalThreads.length);
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const i = y * w + x;
-      if (labels[i] === NO_LABEL) continue;
-      counts.fill(0);
-      for (let dy = -1; dy <= 1; dy++) {
-        for (let dx = -1; dx <= 1; dx++) {
-          const xx = x + dx;
-          const yy = y + dy;
-          if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
-          const l = labels[yy * w + xx];
-          if (l !== NO_LABEL) counts[l]++;
+  if (majorityFilter) {
+    const counts = new Int32Array(finalThreads.length);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = y * w + x;
+        if (labels[i] === NO_LABEL) continue;
+        counts.fill(0);
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const xx = x + dx;
+            const yy = y + dy;
+            if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+            const l = labels[yy * w + xx];
+            if (l !== NO_LABEL) counts[l]++;
+          }
         }
+        let best = labels[i];
+        for (let l = 0; l < counts.length; l++) if (counts[l] > counts[best]) best = l;
+        smoothed[i] = best;
       }
-      let best = labels[i];
-      for (let l = 0; l < counts.length; l++) if (counts[l] > counts[best]) best = l;
-      smoothed[i] = best;
     }
   }
 

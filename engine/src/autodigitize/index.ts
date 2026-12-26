@@ -83,8 +83,15 @@ export async function autoDigitize(
   await initStitch(); // loads the straight-skeleton WASM used for satin/run centre lines
 
   const small = downscale(image, o.maxImageSide);
-  const p = prep(small, o.removeBackground);
-  const sourceAnalysis = analyzePrepped(p);
+  let p = prep(small, o.removeBackground);
+  let sourceAnalysis = analyzePrepped(p);
+  // Illustrations often use a light field as part of the scene; keep it unless the caller asked to key.
+  if (options.removeBackground === undefined && sourceAnalysis.complex) {
+    p = prep(small, false);
+    sourceAnalysis = analyzePrepped(p);
+    o.removeBackground = false;
+  }
+  if (options.colors === undefined && sourceAnalysis.complex) o.colors = 10;
   const notices: DigitizeNotice[] = [];
   if (sourceAnalysis.complex) {
     notices.push({ code: "complex-source", message: DIGITIZE_WARN_COMPLEX_RU });
@@ -107,7 +114,7 @@ export async function autoDigitize(
     onProgress?.({ stage: "prep", image: { width: p.width, height: p.height, data: rgba }, background: p.background });
   }
 
-  const q = quantize(work, o.colors, threads);
+  const q = quantize(work, o.colors, threads, { majorityFilter: !sourceAnalysis.complex });
   onProgress?.({ stage: "quantize", image: padImageToParent(q.image, cropped.offset, cropped.parentWidth, cropped.parentHeight), palette: q.palette });
 
   // Speckle filter in pixels: ~1/8 of the minimum region, using the size the image will be stitched at.

@@ -1,6 +1,10 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
 import { initVtracerNode } from "../node";
 import { kLogo } from "../../test/fixtures/fixtures";
+import { decodePng } from "../../test/fixtures/png";
 import { autoDigitize } from "./index";
 
 beforeAll(async () => {
@@ -19,5 +23,27 @@ describe("autoDigitize preview after crop", () => {
     expect(quantized).toEqual({ width: img.width, height: img.height });
     expect(result.sourceAnalysis?.complex).toBe(false);
     expect(result.digitizeNotices?.some((n) => n.code === "complex-source")).toBeFalsy();
+    expect(result.palette.length).toBeLessThanOrEqual(6);
   });
+});
+
+describe("complex raster presets", () => {
+  it("uses more colours and keeps the scene background when options are omitted", async () => {
+    const png = join(dirname(fileURLToPath(import.meta.url)), "../../test/fixtures/illustration-santa-frame.png");
+    const img = decodePng(readFileSync(png));
+    const result = await autoDigitize(img, {});
+    const logoDefaults = await autoDigitize(img, { colors: 6, removeBackground: true });
+    expect(result.sourceAnalysis?.complex).toBe(true);
+    expect(result.palette.length).toBeGreaterThan(logoDefaults.palette.length);
+    expect(result.sourceAnalysis?.fgShare).toBeGreaterThan(0.95);
+    const traced = new Set(result.design.threads.map((t) => t.hex.toLowerCase()));
+    for (const chip of result.palette) expect(traced.has(chip.thread.hex.toLowerCase())).toBe(true);
+  }, 120_000);
+
+  it("honours an explicit colour count on a complex source", async () => {
+    const png = join(dirname(fileURLToPath(import.meta.url)), "../../test/fixtures/illustration-santa-frame.png");
+    const img = decodePng(readFileSync(png));
+    const result = await autoDigitize(img, { colors: 4, removeBackground: false });
+    expect(result.palette.length).toBeLessThanOrEqual(4);
+  }, 120_000);
 });
