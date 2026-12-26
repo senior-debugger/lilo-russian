@@ -49,21 +49,24 @@ export const FLAT_PALETTE_COLOR_PRECISION = 6;
  * Well-separated paint colours for an already-flat label map. Thread hexes can sit close together
  * (skin / snow / brown); vtracer must not re-cluster them. Index = label, last entry = background.
  */
-const TRACE_SWATCHES: [number, number, number][] = [
-  [255, 0, 0],
-  [0, 255, 0],
-  [0, 0, 255],
-  [255, 255, 0],
-  [255, 0, 255],
-  [0, 255, 255],
-  [255, 128, 0],
-  [128, 0, 255],
-  [0, 128, 255],
-  [255, 0, 128],
-  [128, 255, 0],
-  [0, 255, 128],
-  [32, 32, 32],
-];
+/** Hue-spaced swatches (golden-step hues) so vtracer does not merge nearby label slots at precision 6. */
+function buildTraceSwatches(count: number): [number, number, number][] {
+  const out: [number, number, number][] = [];
+  for (let i = 0; i < count; i++) {
+    const h = (i * 137.508) % 360;
+    const c = 255;
+    const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+    if (h < 60) out.push([c, Math.round(x), 0]);
+    else if (h < 120) out.push([Math.round(x), c, 0]);
+    else if (h < 180) out.push([0, c, Math.round(x)]);
+    else if (h < 240) out.push([0, Math.round(x), c]);
+    else if (h < 300) out.push([Math.round(x), 0, c]);
+    else out.push([c, 0, Math.round(x)]);
+  }
+  return out;
+}
+
+const TRACE_SWATCHES: [number, number, number][] = buildTraceSwatches(13);
 
 const MARKER_CANDIDATES: [number, number, number][] = [
   [0, 255, 0],
@@ -117,7 +120,7 @@ function parseFill(tag: string): [number, number, number] | null {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-function nearestIndex(rgb: [number, number, number], colours: [number, number, number][]): number {
+function nearestSwatchIndex(rgb: [number, number, number], colours: [number, number, number][]): number {
   let best = 0;
   let bestD = Infinity;
   for (let i = 0; i < colours.length; i++) {
@@ -212,7 +215,8 @@ export function traceQuantized(q: Quantized, config: TraceConfig = DEFAULT_TRACE
     if (!/\sd="/.test(tag)) continue;
     const rgb = parseFill(tag);
     if (!rgb) continue;
-    const idx = nearestIndex(rgb, swatches);
+    const exact = swatches.findIndex((s) => s[0] === rgb[0] && s[1] === rgb[1] && s[2] === rgb[2]);
+    const idx = exact >= 0 ? exact : nearestSwatchIndex(rgb, swatches);
     if (idx === bgIndex) continue;
     paths.push(withFill(tag, palette[idx].thread.hex));
   }

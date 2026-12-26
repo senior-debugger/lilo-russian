@@ -114,7 +114,10 @@ export async function autoDigitize(
     onProgress?.({ stage: "prep", image: { width: p.width, height: p.height, data: rgba }, background: p.background });
   }
 
-  const q = quantize(work, o.colors, threads, { majorityFilter: !sourceAnalysis.complex });
+  const q = quantize(work, o.colors, threads, {
+    majorityFilter: !sourceAnalysis.complex,
+    minClusterShare: sourceAnalysis.complex && o.colors >= 8 ? 0.001 : 0.003,
+  });
   onProgress?.({ stage: "quantize", image: padImageToParent(q.image, cropped.offset, cropped.parentWidth, cropped.parentHeight), palette: q.palette });
 
   // Speckle filter in pixels: ~1/8 of the minimum region, using the size the image will be stitched at.

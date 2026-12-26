@@ -106,7 +106,7 @@ export function regionsTransform(regions: readonly { geom: Poly }[], opts: Pick<
  * 1. snap region colours to threads (merging regions that share one),
  * 2. scale/centre to the requested size,
  * 3. simplify outlines and fill in tiny holes,
- * 4. merge regions under `minRegionMm2` into their best neighbour (or drop them),
+ * 4. merge regions under `minRegionMm2` into their best same-thread neighbour (or drop them),
  * 5. classify each shape per stroke (see `strokes.ts`): a thick stem becomes a satin column and a
  *    hairline of the same letter a run along its centre; blobs, bowls and shapes the columns cannot
  *    cover become tatami fills,
@@ -164,12 +164,13 @@ export function regionsToDesign(regions: Region[], threads: readonly ThreadEntry
       if (j === i || !o.alive) continue;
       if (!o.geom.getEnvelopeInternal().intersects(hEnv)) continue;
       const share = intersectionArea(halo, o.geom);
+      if (parts[j].threadIdx !== part.threadIdx) continue;
       if (share > bestShare) {
         bestShare = share;
         best = j;
       }
     }
-    if (best < 0) continue; // isolated speck: drop it
+    if (best < 0) continue; // no same-colour neighbour or isolated speck: drop it
     const merged = unionAll([parts[best].geom, part.geom]);
     const pieces = polygonsOf(merged);
     if (pieces.length === 0) continue;

@@ -23,6 +23,8 @@ export interface QuantizeOptions {
    * 1 px strokes and hatching survive.
    */
   majorityFilter?: boolean;
+  /** Min share of palette samples a Wu cluster must reach to stay in the palette. Default 0.003. */
+  minClusterShare?: number;
 }
 
 /** Pixels whose colour differs from a 4-neighbour by more than this (RGB distance) are "edge" pixels. */
@@ -52,7 +54,11 @@ function flatMask(p: Prepped): Uint8Array {
   return flat;
 }
 
-function usedColours(candidates: [number, number, number][], sample: [number, number, number][]): [number, number, number][] {
+function usedColours(
+  candidates: [number, number, number][],
+  sample: [number, number, number][],
+  minClusterShare: number,
+): [number, number, number][] {
   const labs = candidates.map((c) => rgbToLab(...c));
   const counts = new Array<number>(candidates.length).fill(0);
   const cache = new Map<number, number>();
@@ -74,7 +80,7 @@ function usedColours(candidates: [number, number, number][], sample: [number, nu
     }
     counts[k]++;
   }
-  const keep = candidates.filter((_, i) => counts[i] >= Math.max(1, sample.length * 0.003));
+  const keep = candidates.filter((_, i) => counts[i] >= Math.max(1, sample.length * minClusterShare));
   return keep.length ? keep : candidates;
 }
 
@@ -85,6 +91,7 @@ function usedColours(candidates: [number, number, number][], sample: [number, nu
  */
 export function quantize(p: Prepped, colors: number, threads: readonly ThreadEntry[], options: QuantizeOptions = {}): Quantized {
   const majorityFilter = options.majorityFilter !== false;
+  const minClusterShare = options.minClusterShare ?? 0.003;
   const { width: w, height: h, rgb, fg } = p;
   const n = w * h;
 
@@ -119,7 +126,11 @@ export function quantize(p: Prepped, colors: number, threads: readonly ThreadEnt
     .map((pt) => [pt.r, pt.g, pt.b] as [number, number, number]);
   // Wu pads the palette up to `colors` even when the artwork has fewer real colours (it invents
   // entries nobody uses). Keep only colours that at least 0.3% of the sampled pixels are nearest to.
-  const found = usedColours(candidates, sub.map((px) => [rgb[px * 3], rgb[px * 3 + 1], rgb[px * 3 + 2]] as [number, number, number]));
+  const found = usedColours(
+    candidates,
+    sub.map((px) => [rgb[px * 3], rgb[px * 3 + 1], rgb[px * 3 + 2]] as [number, number, number]),
+    minClusterShare,
+  );
 
   // 2. Snap to threads; merge duplicates.
   const threadIndex = new Map<string, number>();

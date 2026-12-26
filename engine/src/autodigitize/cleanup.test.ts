@@ -40,7 +40,7 @@ describe("regionsToDesign", () => {
     expect(fill.kind === "fill" && fill.params).toMatchObject({ angleDeg: 45, rowSpacingMm: 0.4, stitchLengthMm: 4, underlay: true });
   });
 
-  it("merges a speck into its neighbour and drops an isolated one", () => {
+  it("merges a same-colour speck into its neighbour and drops cross-colour specks", () => {
     const d = regionsToDesign(
       [
         { hex: NAVY, geom: polygonFromRings(rect(0, 0, 40, 40)) },

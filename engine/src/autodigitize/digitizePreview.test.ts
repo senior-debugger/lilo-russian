@@ -36,8 +36,9 @@ describe("complex raster presets", () => {
     expect(result.sourceAnalysis?.complex).toBe(true);
     expect(result.palette.length).toBeGreaterThan(logoDefaults.palette.length);
     expect(result.sourceAnalysis?.fgShare).toBeGreaterThan(0.95);
-    const traced = new Set(result.design.threads.map((t) => t.hex.toLowerCase()));
-    for (const chip of result.palette) expect(traced.has(chip.thread.hex.toLowerCase())).toBe(true);
+    const designHex = new Set(result.design.threads.map((t) => t.hex.toLowerCase()));
+    const paletteHex = new Set(result.palette.map((c) => c.thread.hex.toLowerCase()));
+    expect(designHex).toEqual(paletteHex);
   }, 120_000);
 
   it("honours an explicit colour count on a complex source", async () => {

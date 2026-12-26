@@ -811,7 +811,7 @@ export function createEditorStore(engine: EngineClient): EditorStore {
     },
     digitize: runDigitize,
     applyDigitizeRecommendations() {
-      actions.setOptions({ colors: 10, removeBackground: false, minRegionMm2: 4, quality: "premium" });
+      actions.setOptions({ colors: 10, removeBackground: false, minRegionMm2: 2, quality: "premium" });
     },
 
     reorderObject(from, before) {

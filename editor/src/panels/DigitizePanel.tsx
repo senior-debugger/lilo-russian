@@ -12,7 +12,8 @@ const round1 = (n: number) => Math.round(n * 10) / 10;
 /** Left panel: import settings and the live palette. Changing any control re-runs the digitizer. */
 export function DigitizePanel({ onOpen, children }: { onOpen: () => void; children?: ReactNode }) {
   const { state, actions } = useEditor();
-  const { options, source, design, palette, status, sourceAnalysis } = state;
+  const { options, source, design, palette, status, sourceAnalysis, stages } = state;
+  const usedThreadCount = palette.length || stages.palette.length;
   const sewing = useSewing();
   const working = status.kind === "working";
   const { shelf } = useShelf();
@@ -50,6 +51,9 @@ export function DigitizePanel({ onOpen, children }: { onOpen: () => void; childr
             Похоже на рисунок с тенями и текстурой: авто-оцифровка построит упрощённый постер из нитей, а не копию картинки. Лучше SVG, больше цветов или «Щелчок для стежка»; режим эскиза/фото — в планах.
           </p>
           <p className="muted small">Попробуйте больше цветов (10–12), Premium, фон «Оставить», увеличить размер.</p>
+          {options.colors >= 10 && !options.removeBackground && (
+            <p className="muted small">Сейчас: до {options.colors} нитей, фон «Оставить»{usedThreadCount > 0 ? ` (в палитре ${usedThreadCount})` : " (после оцифровки покажем фактическое число)"}.</p>
+          )}
           <button type="button" className="wide" disabled={working} onClick={() => actions.applyDigitizeRecommendations()}>
             Применить рекомендуемые настройки
           </button>
@@ -68,6 +72,11 @@ export function DigitizePanel({ onOpen, children }: { onOpen: () => void; childr
         <span className="field-row">
           Цвета <output>{options.colors}</output> <Hint id="digitize.colours" />
         </span>
+        {usedThreadCount > 0 && (
+          <span className="muted small">
+            Использовано {usedThreadCount} {usedThreadCount === 1 ? "нить" : usedThreadCount < 5 ? "нити" : "нитей"} (лимит {options.colors})
+          </span>
+        )}
         <input
           type="range"
           min={2}
