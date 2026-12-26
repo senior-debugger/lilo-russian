@@ -1,5 +1,5 @@
 import { buildPaletteSync, utils } from "image-q";
-import { hexToRgb, rgbToHex, rgbToLab, type Lab } from "../color";
+import { deltaE2000, hexToRgb, rgbToHex, rgbToLab, type Lab, type RGB } from "../color";
 import { nearestThread, type ThreadEntry } from "../threads";
 import type { Prepped } from "./prep";
 import type { ImageDataLike, PaletteChip } from "./types";
@@ -30,6 +30,49 @@ export interface QuantizeOptions {
 /** Pixels whose colour differs from a 4-neighbour by more than this (RGB distance) are "edge" pixels. */
 const EDGE_THRESHOLD = 28;
 const MAX_SAMPLES = 150_000;
+/** Thread looks achromatic (black, white, pewter). */
+const NEUTRAL_CHROMA = 10;
+/** Source colour is clearly chromatic — do not snap or assign to neutral threads when others exist. */
+const COLORFUL_CHROMA = 18;
+
+function labChroma(lab: Lab): number {
+  return Math.hypot(lab[1], lab[2]);
+}
+
+function isNeutralThread(t: ThreadEntry): boolean {
+  return labChroma(t.lab) < NEUTRAL_CHROMA;
+}
+
+function snapClusterToThread(rgb: RGB, threads: readonly ThreadEntry[]): ThreadEntry {
+  const chroma = labChroma(rgbToLab(rgb[0], rgb[1], rgb[2]));
+  const pool = chroma >= COLORFUL_CHROMA ? threads.filter((t) => !isNeutralThread(t)) : threads;
+  return nearestThread(rgb, pool.length > 0 ? pool : threads).thread;
+}
+
+function nearestPaletteThreadIndex(lab: Lab, palette: readonly ThreadEntry[]): number {
+  const chroma = labChroma(lab);
+  let best = 0;
+  let bestD = Infinity;
+  let matched = false;
+  for (let j = 0; j < palette.length; j++) {
+    if (chroma >= COLORFUL_CHROMA && isNeutralThread(palette[j])) continue;
+    const d = deltaE2000(lab, palette[j].lab);
+    if (d < bestD) {
+      bestD = d;
+      best = j;
+      matched = true;
+    }
+  }
+  if (matched) return best;
+  for (let j = 0; j < palette.length; j++) {
+    const d = deltaE2000(lab, palette[j].lab);
+    if (d < bestD) {
+      bestD = d;
+      best = j;
+    }
+  }
+  return best;
+}
 
 /**
  * Pixels on a colour boundary are blends (anti-aliasing) that would otherwise claim palette slots
@@ -118,7 +161,7 @@ export function quantize(p: Prepped, colors: number, threads: readonly ThreadEnt
   const iqPalette = buildPaletteSync([pc], {
     colors: Math.max(2, Math.min(colors, 64)),
     paletteQuantization: "wuquant",
-    colorDistanceFormula: "euclidean",
+    colorDistanceFormula: "ciede2000",
   });
   const candidates: [number, number, number][] = iqPalette
     .getPointContainer()
@@ -136,21 +179,17 @@ export function quantize(p: Prepped, colors: number, threads: readonly ThreadEnt
   const threadIndex = new Map<string, number>();
   const finalThreads: ThreadEntry[] = [];
   const sourceHex: string[] = [];
-  const foundToFinal: number[] = found.map((c) => {
-    const t = nearestThread(c, threads).thread;
-    let k = threadIndex.get(t.hex);
-    if (k === undefined) {
-      k = finalThreads.length;
+  for (const c of found) {
+    const t = snapClusterToThread(c, threads);
+    if (!threadIndex.has(t.hex)) {
+      const k = finalThreads.length;
       threadIndex.set(t.hex, k);
       finalThreads.push(t);
       sourceHex.push(rgbToHex(...c));
     }
-    return k;
-  });
+  }
 
-  // 3. Assign every foreground pixel to the nearest quantised colour (Lab, CIE76: it's a cheap
-  //    nearest-of-<=12 over up to ~1.4M pixels; ranking is what matters here).
-  const foundLab: Lab[] = found.map((c) => rgbToLab(...c));
+  // 3. Assign every foreground pixel to the nearest thread in the palette (CIEDE2000), not the Wu centroid.
   const cache = new Map<number, number>();
   const labels = new Uint8Array(n).fill(NO_LABEL);
   for (let i = 0; i < n; i++) {
@@ -159,16 +198,7 @@ export function quantize(p: Prepped, colors: number, threads: readonly ThreadEnt
     let k = cache.get(key);
     if (k === undefined) {
       const lab = rgbToLab(rgb[i * 3], rgb[i * 3 + 1], rgb[i * 3 + 2]);
-      let bd = Infinity;
-      k = 0;
-      foundLab.forEach((fl, j) => {
-        const d = (lab[0] - fl[0]) ** 2 + (lab[1] - fl[1]) ** 2 + (lab[2] - fl[2]) ** 2;
-        if (d < bd) {
-          bd = d;
-          k = j;
-        }
-      });
-      k = foundToFinal[k];
+      k = nearestPaletteThreadIndex(lab, finalThreads);
       cache.set(key, k);
     }
     labels[i] = k;
